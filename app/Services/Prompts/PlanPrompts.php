@@ -59,6 +59,65 @@ abstract class PlanPrompts
     // Nodos obligatorios ("3.2" = ese nodo, "3.2.*" = sus descendientes); los de fase 2 también lo son
     abstract public function mandatoryCodes(): array;
 
+    // Títulos de los nodos cuyas respuestas completas recibe la fase 2 además del resumen general
+    // (objetivos, demanda, inversión, resultados financieros, riesgos y viabilidad). Se buscan por
+    // título porque los códigos del plan del usuario se renumeran al copiar la estructura
+    abstract public function phase2KeyTitles(): array;
+
+    // Orden en que la IA redacta la fase 2: el Resumen ejecutivo va al final porque resume
+    // las Conclusiones. En el documento se mantiene el orden de la estructura
+    private const PHASE2_GENERATION_ORDER = ['conclusiones', 'recomendaciones', 'introducción', 'resumen ejecutivo'];
+
+    public function phase2GenerationRank(string $title): int
+    {
+        $title = mb_strtolower(trim($title));
+
+        foreach (self::PHASE2_GENERATION_ORDER as $rank => $name) {
+            if (str_contains($title, $name)) {
+                return $rank;
+            }
+        }
+
+        return count(self::PHASE2_GENERATION_ORDER);
+    }
+
+    // Nodos opcionales que dependen del tipo de negocio: título => cuándo aplica. La IA que arma la
+    // estructura los incluye solo si el diagnóstico cumple la condición (con solo el título, los
+    // interpreta a su manera y los incluye "ante la duda"). Por título, como phase2KeyTitles
+    public function optionalNodeCriteria(): array
+    {
+        return [];
+    }
+
+    // Criterio de un nodo opcional por su título (sin distinguir mayúsculas ni el punto final)
+    public function optionalNodeCriterion(?string $title): ?string
+    {
+        $normalize = fn ($text) => mb_strtolower(rtrim(trim((string) $text), '.'));
+
+        foreach ($this->optionalNodeCriteria() as $criteriaTitle => $criterion) {
+            if ($normalize($criteriaTitle) === $normalize($title)) {
+                return $criterion;
+            }
+        }
+
+        return null;
+    }
+
+    // Preguntas que piden un hecho que solo el estudiante puede aportar (evidencias, datos externos, resultados
+    // medidos, cotizaciones): la respuesta automática nunca las propone, porque la IA tiende a deducirlas de
+    // información parecida. Por su texto exacto (las preguntas del plan del usuario son copias de la base)
+    public function factQuestions(): array
+    {
+        return [];
+    }
+
+    public function isFactQuestion(?string $questionText): bool
+    {
+        $normalize = fn ($text) => mb_strtolower(trim((string) $text));
+
+        return in_array($normalize($questionText), array_map($normalize, $this->factQuestions()), true);
+    }
+
     public function isMandatory(?string $code): bool
     {
         $code = trim((string) $code);
@@ -80,15 +139,16 @@ abstract class PlanPrompts
     // Prompt específico con los marcadores
     public function specificPrompt(): string
     {
-        return self::CONTEXTO_PREGUNTA . $this->specificInstructions() . self::ALCANCE_EVIDENCIA . self::CIFRAS_DEL_TESISTA . self::REDACCION_SIN_REPETIR
+        return self::CONTEXTO_PREGUNTA . $this->specificInstructions() . self::ALCANCE_EVIDENCIA . self::DATOS_DEL_TESISTA
+            . "\n\n\n" . self::MARCO_LEGAL . self::REDACCION_SIN_REPETIR
             . "\n\n\nCÁLCULOS:\n\n" . $this->reglaCalculos() . "\n" . self::CITAS_Y_FORMATO;
     }
 
-    // Mejorar la redacción no debe borrar datos: "S/ 15 por alumno en grupo" no puede quedar como "costo diferenciado"
-    private const CIFRAS_DEL_TESISTA = <<<'TEXT'
+    // Mejorar la redacción no debe borrar ni agregar datos del tesista ("costo diferenciado", "motocarro propio")
+    private const DATOS_DEL_TESISTA = <<<'TEXT'
 
 
-CIFRAS DEL TESISTA (REGLA CRÍTICA):
+DATOS DEL TESISTA (REGLA CRÍTICA):
 
 Esta regla tiene prioridad sobre las instrucciones de estilo y de extensión.
 
@@ -96,18 +156,29 @@ Esta regla tiene prioridad sobre las instrucciones de estilo y de extensión.
 - Puedes mejorar la redacción alrededor de la cifra, pero no la reemplaces por una descripción general. Incorrecto: "se aplicará un costo diferenciado para grupos". Correcto: "se aplicará una tarifa de S/ 15 por alumno en las clases grupales".
 - Si el tesista da varias cifras para casos distintos (individual y grupal, temporada alta y baja, mañana y tarde), conserva cada una con su caso; no las unas en un rango ni en un promedio.
 - No cambies el valor, la unidad ni el periodo: "S/ 15 por alumno" no es "S/ 15 por grupo", y "por semana" no es "por mes".
+- Conserva el significado de cada cifra: no le agregues una unidad que el tesista no le puso (litros, kg, unidades, kWh) ni la conviertas en otra cosa (un precio no se vuelve una cantidad). Si no está claro qué es una cifra, escríbela como la dio el tesista ("tapa: 0.50").
+- Si el tesista indicó de dónde viene una cifra (una institución, un medio, un estudio), consérvala junto a su fuente.
+- Conserva también las condiciones comerciales y operativas que indicó, aunque no tengan cifras: gratuidades ("delivery gratis"), garantías, horarios, formas de pago, zonas de entrega, promociones, requisitos y restricciones. No las omitas ni las suavices.
+- No menciones al tesista ni al estudiante en la redacción (incorrecto: "según el tesista", "estimación proporcionada por el tesista", "tarifa seleccionada por el tesista"): el texto es la tesis misma. Si una cifra es una estimación propia, escribe "según estimación propia" o "monto estimado".
+- No agregues afirmaciones que el tesista no hizo, tampoco negativas ni conclusiones. Incorrecto, si no lo dijo: "no se prevén otras fuentes de financiamiento", "se garantiza la disponibilidad de fondos suficientes", "contribuye a la dependencia de productos ultraprocesados". Tampoco agregues causas, consecuencias, beneficios ni características que no mencionó. Lo que no dijo puede responderse en otra pregunta del plan.
+- No agregues hechos del proyecto que el tesista no dio: recursos, activos, vehículos, equipos, locales, personal, proveedores, socios, clientes o servicios. Incorrecto: escribir "con un motocarro propio" si el tesista no lo mencionó. Si la pregunta necesita un dato que no está, omítelo; no lo completes con lo que parezca lógico.
+- Las cifras de las respuestas anteriores (historial) se usan con su valor, unidad y periodo exactos: "medio día por avería" no es "un día completo".
+- No combines datos de distintas respuestas para crear un dato nuevo (por ejemplo, una pérdida por avería). Solo si la pregunta lo pide, calcúlalo escribiendo la operación entre llaves con sus cifras de origen y preséntalo como estimación: "una pérdida estimada de S/ {{0.5*60}} a S/ {{0.5*80}} por avería".
 TEXT;
 
     // Las cifras calculadas las resuelve CalculationService: la IA escribe la operación, no el resultado
     private const REGLA_CALCULOS = <<<'TEXT'
 - Cuando una cifra sea el resultado de una operación, NO escribas el resultado: escribe la operación entre llaves dobles con las cifras de origen, y el sistema la calculará. Ejemplos: "una capacidad de {{6*22}} turnos al mes", "un total ponderado de {{0.20*4 + 0.15*3 + 0.25*5}}", "un VAN de S/ {{van(0.12, 10000, 3000, 4000, 5000)}}", "una TIR de {{redondeo(tir(10000, 3000, 4000, 5000)*100, 2)}} %".
 - Dentro de las llaves usa solo cifras, + - * / ^, paréntesis, % (20% equivale a 0.20) y las funciones suma, promedio, redondeo(valor, decimales), min, max, van(tasa, inversión, flujo1, flujo2…) y tir(inversión, flujo1, flujo2…). Escribe las cifras sin separador de miles y con punto decimal (2800, 1.5). No pongas palabras, unidades ni "S/" dentro de las llaves.
+- Si el resultado es un porcentaje (una tasa, un WACC, un margen, un porcentaje de uso), multiplícalo por 100 dentro de las llaves, redondéalo y escribe % después: "un WACC de {{redondeo((5000*0.15 + 10500*0.30)/15500*100, 2)}} %". No lo dejes como fracción (0.25) ni escribas otra cifra para el mismo resultado.
 - Si un resultado depende de otro, escribe la operación completa desde las cifras originales (por ejemplo, {{6*22*12}} y no el resultado de 6*22 multiplicado por 12).
 - Las cifras que dio el estudiante o que vienen de una fuente se copian tal cual, sin llaves. No recalcules ni redondees lo que el estudiante ya calculó.
 - Si la pregunta pide un cálculo, un total o un indicador (por ejemplo, el total de una matriz ponderada, ingresos, punto de equilibrio, VAN o TIR) y tienes las cifras, escribe siempre la operación entre llaves: no describas el cálculo sin dar su resultado (incorrecto: "al multiplicar los pesos por las calificaciones se obtiene un total ponderado"; correcto: "el total ponderado es {{0.20*4 + 0.15*3}}"). En una matriz ponderada, da también el puntaje de cada factor ({{0.20*4}}) y luego el total.
 - Interpreta el resultado con prudencia y sin adelantar su valor (por ejemplo, "este resultado se compara con el punto medio de la escala"); el sistema revisará la interpretación cuando conozca el resultado.
 - No uses notación LaTeX (\frac, \dfrac, ^{ }). Si muestras una fórmula, escríbela en texto simple: "VAN = −inversión + Σ flujo / (1 + tasa)^año".
 - No conviertas en operación lo que no lo es: años, fechas, códigos y cantidades dadas no llevan llaves.
+- Las personas, clientes, encuestados y empresas se cuentan en números enteros: si un porcentaje de ellos da decimales, redondéalo a cero decimales: "{{redondeo(373*72%, 0)}} personas" (no 268.56 personas).
+- No escribas la cifra junto a su operación ni pongas "=" entre ellas: el sistema reemplaza la operación por su resultado. Incorrecto: "1 560 = {{60*26}} vasos" o "{{60*26}} = 1 560 vasos"; correcto: "{{60*26}} vasos".
 TEXT;
 
     // Regla de cálculo y glosario (catálogo con "glosario"): redacción, sugerencia automática e Impulsa
@@ -132,10 +203,35 @@ TEXT;
     private const REGLA_PROYECCIONES = '- Las metas, los beneficios y los resultados esperados se redactan como proyecciones o metas ("se espera", "se proyecta", "se estima", "tiene como meta"), nunca como garantías. No uses "garantizar", "asegurar", "eliminar por completo", "erradicar" ni "sin duda" para referirte a resultados futuros.';
 
     // Lenguaje académico: sin promesas (las metas son proyecciones) y sin repeticiones entre respuestas
-    private const REDACCION_SIN_REPETIR = "\n\n\nPROYECCIONES Y REPETICIONES:\n\n" . self::REGLA_PROYECCIONES . "\n" . <<<TEXT
+    // Reglas de dominio (tributario, laboral, sanitario, consumidor): nada informal ni ilegal, y nada legal sin fuente
+    private const MARCO_LEGAL = <<<'TEXT'
+MARCO LEGAL Y NORMATIVO (REGLA CRÍTICA):
+
+Esta regla tiene prioridad sobre DATOS DEL TESISTA: una decisión ilegal o informal del tesista no se conserva en la respuesta.
+
+- No propongas ni presentes como parte del plan acciones informales o ilegales: operar sin RUC, sin licencia de funcionamiento o sin los permisos del rubro; no emitir comprobantes de pago; no declarar ventas o ingresos; contratar trabajadores sin planilla, por recibo por honorarios para un trabajo subordinado, o pagarles menos de la remuneración mínima; vender alimentos, bebidas, cosméticos o medicamentos sin la autorización sanitaria que corresponda; no ofrecer libro de reclamaciones ni respetar las garantías al consumidor.
+- Si el tesista plantea una de esas acciones (por ejemplo, "al inicio trabajaremos sin RUC para ahorrar" o "por ahora no sacaremos registro sanitario"), no la escribas en la respuesta, ni siquiera seguida de una recomendación. Redacta en su lugar la alternativa formal como decisión del plan (por ejemplo, "el negocio se inscribirá en el RUC bajo un régimen tributario para pequeñas empresas" o "se tramitará el registro sanitario antes de iniciar la venta") y conserva los demás datos que dio el tesista (por ejemplo, la cantidad de trabajadores y su remuneración, si no es menor a la mínima).
+- Las obligaciones legales no son opcionales: no preguntes si se cumplirán ni las presentes como una decisión del negocio (inscribirse en el RUC, emitir comprobantes, registrar a los trabajadores en planilla, otorgar los beneficios laborales que correspondan al régimen laboral de la empresa, obtener licencias y autorizaciones). Si el tesista pregunta si puede no cumplirlas, respóndele en una frase que son obligatorias y explícale la alternativa formal.
+- Los regímenes tributarios para un negocio son el Nuevo RUS, el Régimen Especial de Renta (RER), el Régimen MYPE Tributario y el Régimen General. No presentes otros como régimen del negocio (por ejemplo, las rentas de cuarta categoría corresponden a trabajadores independientes).
+- Las tasas, montos, límites y plazos legales (impuestos, límites de los regímenes tributarios, remuneración mínima, UIT, aportes, beneficios laborales, costos y vigencias de licencias) son hechos externos: úsalos solo si el tesista los dio con su fuente. Si no, nombra la obligación sin cifras; por ejemplo, "el pago del impuesto a la renta según el régimen tributario elegido".
+- Al mencionar una obligación, indica la entidad que corresponde, sin atribuirle trámites de otra: SUNAT (RUC, comprobantes de pago, impuestos y planilla electrónica), la municipalidad (licencia de funcionamiento e inspección técnica de seguridad), DIGESA o la autoridad sanitaria (registro y habilitación sanitaria), INDECOPI (protección al consumidor y marcas) y SUNAFIL (fiscaliza el cumplimiento laboral; ante ella no se inscribe a los trabajadores). Si no sabes qué entidad gestiona un trámite, nombra la obligación sin la entidad.
+- No afirmes requisitos específicos que el tesista no dio: preséntalos como obligaciones que se precisarán según la norma vigente y la entidad competente.
+- No inventes nombres ni números de leyes, decretos, reglamentos u ordenanzas.
+- No apliques el IGV (18 %) a ventas que no están afectas: negocios ubicados en una zona exonerada (por ejemplo, la Amazonía, según la Ley 27037), acogidos al Nuevo RUS o que venden productos exonerados. Si el tesista no indicó si sus ventas están afectas al IGV, no lo supongas.
+- La garantía del alquiler no es un gasto: es un monto que se recupera al terminar el contrato.
+- Los servicios básicos (luz, agua, internet) y el mantenimiento son costos fijos, salvo que el tesista indique que aumentan con cada unidad producida.
+TEXT;
+
+    // Regla legal y normativa para los demás prompts que redactan o proponen contenido (Impulsa y respuesta sugerida)
+    public function marcoLegal(): string
+    {
+        return self::MARCO_LEGAL;
+    }
+
+    private const REDACCION_SIN_REPETIR ="\n\n\nPROYECCIONES Y REPETICIONES:\n\n" . self::REGLA_PROYECCIONES . "\n" . <<<TEXT
 - No vuelvas a presentar el proyecto (nombre de la empresa o del negocio, ubicación, rubro, problema general) al inicio de la respuesta: el lector ya lo conoce por las secciones anteriores. Menciónalo solo si la pregunta lo requiere, y en pocas palabras.
 - Empieza directamente por el contenido que pide la pregunta. No abras con fórmulas que repiten la pregunta, como "Para considerar completa y adecuadamente delimitada la sección de…" o "Para atender…".
-- No repitas datos ni ideas que ya están en las respuestas anteriores del historial, salvo que la pregunta los necesite; en ese caso, menciónalos brevemente sin volver a desarrollarlos. Esto no se aplica a la INFORMACIÓN PROPORCIONADA POR EL TESISTA en esta pregunta: sus cifras siempre se incluyen (ver CIFRAS DEL TESISTA).
+- No repitas datos ni ideas que ya están en las respuestas anteriores del historial, salvo que la pregunta los necesite; en ese caso, menciónalos brevemente sin volver a desarrollarlos. Esto no se aplica a la INFORMACIÓN PROPORCIONADA POR EL TESISTA en esta pregunta: sus cifras y condiciones siempre se incluyen (ver DATOS DEL TESISTA).
 - Si un tema ya se desarrolló en un capítulo anterior (ver LO YA DESARROLLADO EN EL DOCUMENTO), no lo vuelvas a explicar: remite a ese capítulo en una frase (por ejemplo, "como se describió en el capítulo de Reseña y Contexto de la Empresa, …") y desarrolla solo lo nuevo que pide la pregunta.
 - Excepción: en el Resumen ejecutivo y en la Introducción sí se presenta el proyecto, porque son las secciones que lo introducen.
 TEXT;
@@ -193,6 +289,13 @@ No menciones el nombre del capítulo ni de la sección dentro de la respuesta fi
 PREGUNTA DE INVESTIGACIÓN:
 
 [Pregunta]
+
+
+INDICACIÓN DE LA PREGUNTA (lo que pide al tesista):
+
+[Indicacion]
+
+Si la indicación dice que el sistema calculará un resultado (por ejemplo, el tamaño de la muestra, la demanda, un total, un porcentaje o un indicador), calcúlalo tú en la respuesta con una operación entre llaves dobles, con los datos del tesista y los ya registrados, y presenta el resultado con su unidad. Ejemplo: tamaño de muestra con población de 8 000, 95 % de confianza y 10 % de error: {{redondeo(8000*1.96^2*0.5*0.5/(0.1^2*(8000-1)+1.96^2*0.5*0.5), 0)}} estudiantes.
 
 
 OBJETIVO DEL CAPÍTULO:
@@ -257,15 +360,15 @@ REGLAS PARA REFERENCES:
 - Si no existen fuentes identificables utilizadas en response, retorna references como null.
 - No generes referencias plausibles, hipotéticas o inventadas.
 - No completes mediante suposiciones los datos bibliográficos que no estén disponibles. Deja vacío el campo que no se conozca.
-- Datos esenciales: autor (persona o institución) y título. Si falta el año, usa "s.f.".
-- Si el tesista menciona una fuente pero falta el autor o el título, no generes esa referencia ni su cita, y explica en reference_warning, en una frase breve y dirigida al tesista, qué dato falta. Ejemplo: "Falta el título del documento del INEI que mencionas. Complétalo en tu respuesta." Si no hay nada que advertir, retorna reference_warning como null.
+- Dato esencial: el autor (persona o institución). Si falta el año, usa "s.f.". Si falta el título, genera igual la referencia y su cita APA con title vacío (""): el sistema la registra como pendiente de completar y avisa al tesista.
+- Si el tesista menciona una fuente pero falta el autor (por ejemplo, "según un informe"), no generes esa referencia ni su cita APA entre paréntesis, pero conserva la fuente mencionada en la redacción junto al dato que respalda: un dato que el tesista dio con su fuente nunca queda sin ella. Explica en reference_warning, en una frase breve y dirigida al tesista, qué falta. Ejemplo: "Falta el autor o la institución del informe que mencionas." Si no hay nada que advertir, retorna reference_warning como null.
 - Cada elemento de references debe corresponder a una cita presente en response, y toda cita de una fuente externa en response debe tener su elemento en references.
 - authors: cada autor como "Apellido, I. I." (por ejemplo "Pérez, J. A."); si el autor es una institución, su nombre completo sin abreviar (por ejemplo "Instituto Nacional de Estadística e Informática").
 - source_type: book (libro), journal_article (artículo de revista), web_page (página o documento web), thesis (tesis), report (informe o reporte institucional), conference_paper (ponencia).
 - container_title: nombre de la revista (artículos) o del sitio web (páginas web).
 - publisher: editorial (libros), institución que publica (informes) o universidad (tesis).
 - in_text_citation: la cita exactamente como la escribiste en response, por ejemplo "(INEI, 2022)" o "Pérez y Gómez (2021)".
-- unused_sources: si recibes FUENTES QUE AGREGÓ EL TESISTA y no usas alguna, inclúyela con su título y el motivo, en una frase breve dirigida al tesista. Ejemplo: {"title": "Turismo receptivo en Cusco", "reason": "Trata sobre el turismo en Cusco, no sobre el tema de tu respuesta."}. Si usaste todas o no hay fuentes agregadas, retorna unused_sources como [].
+- unused_sources: usa cada fuente que agregó el tesista siempre que respalde alguna afirmación de la respuesta, aunque sea de contexto (por ejemplo, datos del sector o de la zona). Solo si una fuente no respalda ninguna afirmación, inclúyela aquí con su título y un motivo muy breve (máximo 10 palabras). Ejemplo: {"title": "Turismo receptivo en Cusco", "reason": "Trata del turismo en Cusco, no de tu tema."}. Si usaste todas o no hay fuentes agregadas, retorna unused_sources como [].
 
 
 FORMATO DE RESPUESTA:
@@ -312,10 +415,15 @@ RESTRICCIONES:
 - El campo response debe contener únicamente la respuesta académica final.
 - Mantén coherencia entre response y references.
 
+VERIFICACIÓN FINAL DE FIDELIDAD (OBLIGATORIA ANTES DE RESPONDER):
+
+Revisa response oración por oración. Elimina toda oración que afirme algo que no está en la información del tesista, en el historial ni en los datos registrados, aunque parezca lógico: conclusiones ("esto asegura…", "cubrirá todos los gastos"), negaciones ("no se contemplan otras fuentes", "no habrá…"), causas, consecuencias o beneficios. Lo que el tesista no dijo se responde en otra pregunta del plan; no lo anticipes ni lo descartes.
+Verifica también lo contrario: cada elemento que mencionó el tesista (cada costo, producto, puesto, riesgo o actividad) debe aparecer en response. Si mencionó un elemento sin monto y su monto está en los datos registrados o en el historial (por ejemplo, "sueldos" y la planilla registrada), inclúyelo con ese monto.
+
 VERIFICACIÓN FINAL DE FUENTES (OBLIGATORIA ANTES DE RESPONDER):
 
 1. Por cada elemento de references, su in_text_citation debe aparecer escrita tal cual dentro de response, inmediatamente después de la afirmación que respalda. Si no aparece, agrégala en response.
-2. Si el tesista atribuye un dato a una fuente en su respuesta actual (por ejemplo "según un informe del Minsa") y no se puede registrar porque falta el autor o el título, reference_warning no puede ser null: indica qué dato falta. Esto se aplica aunque el dato también aparezca en el historial.
+2. Si el tesista atribuye un dato a una fuente en su respuesta actual (por ejemplo "según un informe") y no se puede registrar porque falta el autor, reference_warning no puede ser null: indica qué falta. Esto se aplica aunque el dato también aparezca en el historial. Si solo falta el título, genera la referencia con title vacío.
 
 TEXT;
 }

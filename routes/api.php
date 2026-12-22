@@ -5,6 +5,7 @@ use App\Http\Controllers\Conversation\ConversationController;
 use App\Http\Controllers\Conversation\IaController;
 use App\Http\Controllers\Conversation\AnnexController;
 use App\Http\Controllers\Conversation\SourceController;
+use App\Http\Controllers\Conversation\FinancialDataController;
 use App\Http\Controllers\Conversation\StructureController;
 use App\Http\Controllers\Coupon\CouponController;
 use App\Http\Controllers\Document\DocumentController;
@@ -122,12 +123,31 @@ Route::middleware('auth:api')->group(function ($router) {
     Route::post('/conversation/modification/answer', [ConversationController::class, 'modificationAnswer']);
     Route::post('/conversation/modification/analyze', [ConversationController::class, 'modificationAnalyze']);
     Route::post('/conversation/modification/save', [ConversationController::class, 'modificationSave']);
+    Route::post('/conversation/modification/run', [ConversationController::class, 'modificationRun']);
+    Route::post('/conversation/modification/status', [ConversationController::class, 'modificationStatus']);
+    Route::post('/conversation/modification/chart', [ConversationController::class, 'modificationChart']);
 
     // Anexos del plan (imágenes o Excel al final del documento)
     Route::get('/conversation/annexes', [AnnexController::class, 'index']);
     Route::post('/conversation/annexes', [AnnexController::class, 'store']);
     Route::patch('/conversation/annexes/{id}/move', [AnnexController::class, 'move']);
     Route::delete('/conversation/annexes/{id}', [AnnexController::class, 'destroy']);
+
+    // Motor financiero: datos financieros de la tesis (pantalla "Datos financieros")
+    Route::prefix('/conversation/{conversation}/finanzas')->whereNumber(['conversation', 'row'])->group(function () {
+        Route::get('/', [FinancialDataController::class, 'index']);
+        Route::post('/filas', [FinancialDataController::class, 'store']);
+        Route::patch('/filas/{row}', [FinancialDataController::class, 'update']);
+        Route::delete('/filas/{row}', [FinancialDataController::class, 'destroy']);
+        Route::post('/vista-previa', [FinancialDataController::class, 'preview']);
+        Route::post('/confirmar', [FinancialDataController::class, 'confirm']);
+    });
+
+    // Revisión de cada capítulo al terminarlo
+    Route::get('/conversation/{conversation}/revisiones', [\App\Http\Controllers\Conversation\ChapterReviewController::class, 'index'])->whereNumber('conversation');
+    Route::post('/conversation/{conversation}/revisiones/{chapter}/{index}/descartar', [\App\Http\Controllers\Conversation\ChapterReviewController::class, 'dismiss'])
+        ->whereNumber(['conversation', 'index']);
+    Route::post('/conversation/{conversation}/revisiones/{chapter}/grafico', [\App\Http\Controllers\Conversation\ChapterReviewController::class, 'chart'])->whereNumber('conversation');
 
     // Fuentes de las referencias
     Route::post('/conversation/sources/search', [SourceController::class, 'search']);

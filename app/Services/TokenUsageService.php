@@ -21,6 +21,19 @@ class TokenUsageService
             return;
         }
 
+        // Tokens de entrada, cuántos salieron de la caché de OpenAI (cuestan 75 % menos) y de salida: para medir el
+        // costo real de cada plan en storage/logs/prompts-*.log
+        try {
+            Log::channel('prompts')->info('uso_tokens', [
+                'entrada' => (int) ($usage['input_tokens'] ?? $usage['prompt_tokens'] ?? 0),
+                'en_cache' => (int) ($usage['input_tokens_details']['cached_tokens'] ?? $usage['prompt_tokens_details']['cached_tokens'] ?? 0),
+                'salida' => (int) ($usage['output_tokens'] ?? $usage['completion_tokens'] ?? 0),
+                'ruta' => request()->path(),
+            ]);
+        } catch (\Throwable $e) {
+            // La medición nunca interrumpe el trabajo con la IA
+        }
+
         // La medición nunca debe interrumpir el trabajo con la IA
         try {
             [$subscription, $planId] = $this->resolveOwner();

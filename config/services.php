@@ -36,6 +36,28 @@ return [
     ],
     'openai' => [
         'key' => env('OPENAI_API_KEY'),
+
+        'validation_model' => env('OPENAI_VALIDATION_MODEL', 'gpt-4.1'),
+        'generation_model' => env('OPENAI_GENERATION_MODEL', 'gpt-4.1'),
+        'structure_model' => env('OPENAI_STRUCTURE_MODEL', 'gpt-4.1'),
+        'assistant_opening_model' => env('OPENAI_ASSISTANT_OPENING_MODEL', 'gpt-4.1'),
+        'suggestion_model' => env('OPENAI_SUGGESTION_MODEL', 'gpt-4.1'),
+        'financial_model' => env('OPENAI_FINANCIAL_MODEL', 'gpt-4.1'),
+        // Tareas que el código controla (las cifras y el contenido se verifican)
+        'results_text_model' => env('OPENAI_RESULTS_TEXT_MODEL', 'gpt-4.1-mini'),
+        'table_template_model' => env('OPENAI_TABLE_TEMPLATE_MODEL', 'gpt-4.1-mini'),
+        // Figuras (organigrama, Canvas…): la IA solo reparte el texto y el código verifica cada elemento
+        'figure_model' => env('OPENAI_FIGURE_MODEL', 'gpt-4.1-mini'),
+        // no se puede verificar del todo en código; el mini alteraba datos del estudiante para que cuadren
+        'modification_model' => env('OPENAI_MODIFICATION_MODEL', 'gpt-4.1'),
+        // financiero, con todas las cifras del motor, con el modelo completo
+        // Revisión de los capítulos I a VI: con el modelo completo, el mini marcaba observaciones falsas ("no se adjunta
+        // la encuesta", "estudio previo") y se le escapaban contradicciones. Es una llamada por capítulo
+        'review_model' => env('OPENAI_REVIEW_MODEL', 'gpt-4.1'),
+        'review_financial_model' => env('OPENAI_REVIEW_FINANCIAL_MODEL', 'gpt-4.1'),
+        // Resumen de cada capítulo: es la memoria que usan la validación, la redacción y la revisión de los capítulos
+        // siguientes; resume mucho texto a la vez, donde el mini omite o mezcla datos. Una llamada por capítulo
+        'consolidation_model' => env('OPENAI_CONSOLIDATION_MODEL', 'gpt-4.1'),
     ],
     'mercadopago' => [
         'access_token' => env('MP_ACCESS_TOKEN'),

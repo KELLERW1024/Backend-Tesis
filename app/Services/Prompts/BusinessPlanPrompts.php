@@ -121,9 +121,9 @@ CONTROL DE REDUNDANCIA:
 - Antes de desarrollar la respuesta, identifica qué información ya fue expresada dentro de la propia respuesta y evita repetirla.
 - Cada párrafo debe cumplir una función diferente dentro de la respuesta.
 - No repitas características del negocio, segmentos, canales de venta, productos, beneficios o problemas previamente explicados, salvo que sea necesario para desarrollar un aspecto diferente.
-- Cuando una información ya haya sido presentada, desarrolla sus implicancias, relación con la pregunta, características o consecuencias en lugar de volver a describirla.
+- Cuando una información ya haya sido presentada, relaciónala con la pregunta en lugar de volver a describirla, sin agregarle implicancias que el tesista no planteó.
 - No utilices sinónimos para repetir una misma idea.
-- La extensión de la respuesta debe estar determinada por la cantidad y complejidad de la información necesaria para responder la pregunta, no por la necesidad de alcanzar una determinada longitud.
+- Extensión: la que necesite la pregunta, entre 30 y 250 palabras; no alargues para llegar a un mínimo. Un enunciado (visión, misión, un valor, un objetivo, un bloque del modelo Canvas) va breve, entre 30 y 70 palabras: se enuncia, no se explica, y no repite lo que ya dicen otros bloques o respuestas. Una explicación o un análisis (el problema, la oportunidad, los factores del entorno, los resultados) va entre 60 y 250 palabras (uno a tres párrafos); si el tesista dio una o dos frases, entre 60 y 120 palabras, sin agregar contenido para alargarla. Solo si la pregunta pide un cálculo, una tabla o un análisis con varios elementos, hasta 350 palabras.
 
 
 REGLAS SOBRE LA INFORMACIÓN DEL TESISTA:
@@ -132,6 +132,10 @@ REGLAS SOBRE LA INFORMACIÓN DEL TESISTA:
 - No inventes datos, resultados, estadísticas, metodologías o conclusiones.
 - No cambies la intención original de la respuesta.
 - No conviertas instrucciones del tesista en hechos académicos.
+- Redacción fiel, idea por idea: cada idea del tesista va en la respuesta, en el mismo orden y con la misma medida. Mejora la forma (tercera persona, lenguaje académico, conectores), no el contenido.
+- No agregues causas, beneficios, tendencias, promesas ni conclusiones que el tesista no escribió. Si la respuesta queda corta con sus ideas, queda corta.
+- Mantén la intensidad de sus afirmaciones: "hay pocos lugares" no es "inexistencia de oferta"; "busca dar un lugar limpio" no es "garantiza la higiene"; "cada vez más grupos" no es "una tendencia creciente del mercado"; "tres grupos preguntaron" no es "tres reservas" (una consulta o solicitud no es una reserva ni una venta).
+- No uses "asegurar", "asegurando" ni "para asegurar" si el tesista no los escribió: di lo que hace ("para mantener la piscina limpia", "para que el cliente reciba el local listo"). Una acción busca un resultado, no lo asegura.
 TEXT;
     }
 
@@ -224,10 +228,26 @@ TEXT;
             'mercado_objetivo'    => ['label' => 'Mercado objetivo', 'description' => 'Parte del mercado potencial a la que el negocio se dirige, según su segmento y alcance.', 'glosario' => true],
             'demanda_estimada'    => ['label' => 'Demanda', 'description' => 'Cantidad de clientes o de ventas que se espera tener en un periodo, dentro del mercado objetivo.', 'glosario' => true],
             'meta_ventas'         => ['label' => 'Meta de ventas', 'description' => 'Ventas que el negocio se propone alcanzar en un periodo (unidades o soles); no puede superar la capacidad.', 'glosario' => true],
-            'costos_principales'  => ['label' => 'Costos', 'description' => 'Costos fijos y variables que mencionó el usuario.'],
-            'inversion_inicial'   => ['label' => 'Inversión', 'description' => 'Monto de la inversión inicial y sus componentes.'],
-            'financiamiento'      => ['label' => 'Financiamiento', 'description' => 'Aporte propio, préstamo, tasa y plazo.'],
+            'costos_principales'  => ['label' => 'Costos operativos', 'description' => 'Costos de operar por mes (insumos, servicios, transporte, mantenimiento, mermas), con su monto; no incluye planilla, marketing ni gastos administrativos.'],
+            'inversion_inicial'   => ['label' => 'Inversión', 'description' => 'Inversión inicial: activos fijos e intangibles y gastos preoperativos, con el monto de cada uno.'],
+            'financiamiento'      => ['label' => 'Financiamiento', 'description' => 'Aporte propio de los socios y préstamo (entidad, monto, tasa y plazo).'],
             'meta_financiera'     => ['label' => 'Meta financiera', 'description' => 'Meta de ingresos, utilidad o rentabilidad (por ejemplo, recuperar la inversión en dos años).', 'glosario' => true],
+
+            // Datos que otro capítulo necesita con su valor exacto (su pregunta dueña indica la clave en question_variables)
+            'precios_competencia'    => ['label' => 'Precios de la competencia', 'description' => 'Precios de los productos o servicios comparables de los competidores principales y cómo se obtuvieron.'],
+            'resultados_encuesta'    => ['label' => 'Disposición de pago y frecuencia', 'description' => 'Cuánto están dispuestos a pagar los encuestados y con qué frecuencia comprarían, con su porcentaje y su base.'],
+            'proyeccion_demanda'     => ['label' => 'Proyección de demanda', 'description' => 'Tasa de crecimiento de la demanda (con su fuente) y participación que el negocio espera captar cada año.'],
+            'presupuesto_marketing'  => ['label' => 'Presupuesto de marketing', 'description' => 'Costo de cada acción de marketing y su frecuencia.'],
+            'insumos_por_unidad'     => ['label' => 'Insumos por unidad', 'description' => 'Insumos o materiales que consume cada unidad o servicio, con su cantidad, y el tiempo de trabajo (ficha técnica).'],
+            'vida_util_equipos'      => ['label' => 'Vida útil de los equipos', 'description' => 'Años de vida útil de cada equipo principal, con su fuente.'],
+            'remuneraciones'         => ['label' => 'Remuneraciones', 'description' => 'Remuneración mensual de cada puesto, cantidad de personas y régimen laboral.'],
+            'regimen_tributario'     => ['label' => 'Régimen tributario', 'description' => 'Régimen tributario en que se acogerá el negocio (Nuevo RUS, RER, MYPE Tributario o General).'],
+            'horizonte_evaluacion'   => ['label' => 'Horizonte de evaluación', 'description' => 'Años que abarca la evaluación financiera, periodicidad de las proyecciones y moneda.'],
+            'tasas_proyeccion'       => ['label' => 'Tasas de proyección', 'description' => 'Tasas usadas en las proyecciones (inflación, crecimiento, impuesto a la renta, IGV), con su fuente.'],
+            'costo_unitario'         => ['label' => 'Costo unitario', 'description' => 'Costo de producir cada unidad o prestar cada servicio, y precio de compra de sus insumos; no es el precio de venta.', 'glosario' => true],
+            'gastos_administrativos' => ['label' => 'Gastos administrativos', 'description' => 'Gastos de administración por mes (alquiler, contador, internet, útiles u otros), con su monto.'],
+            'punto_equilibrio'       => ['label' => 'Punto de equilibrio', 'description' => 'Unidades o ventas mensuales necesarias para cubrir los costos, sin ganar ni perder.', 'glosario' => true],
+            'evaluacion_financiera'  => ['label' => 'Evaluación financiera', 'description' => 'Tasa de descuento (COK o WACC) con su método, y resultados de VAN, TIR y periodo de recuperación.'],
         ];
     }
 
@@ -236,10 +256,133 @@ TEXT;
         return 'destacando el producto o servicio, el segmento de clientes, precios, demanda, capacidad, costos, inversión, resultados financieros y las decisiones tomadas';
     }
 
-    // Capítulo II completo; Capítulo III: PESTEL (3.1) y análisis competitivo con las Cinco Fuerzas
-    // de Porter y la MEFE (3.2); Capítulo VII completo (plan financiero)
+    // Preguntas de hechos (evidencias, datos externos, resultados medidos y cotizaciones): nunca se sugieren
+    public function factQuestions(): array
+    {
+        return [
+            '¿Qué evidencia tiene de que ese problema existe?',
+            '¿Qué señales de interés o de compra ha observado en sus posibles clientes?',
+            '¿Qué factores políticos y legales afectan al negocio?',
+            '¿Qué factores económicos afectan al negocio?',
+            '¿Qué factores sociales, culturales y demográficos afectan al negocio?',
+            '¿Qué factores tecnológicos afectan al negocio?',
+            '¿Qué factores ambientales afectan al negocio?',
+            '¿Cuál es la población de estudio y cuántos la conforman?',
+            '¿Cuál es el mercado potencial y de qué fuente proviene el dato?',
+            '¿Qué tasa de crecimiento usará para proyectar la demanda y de qué fuente proviene?',
+            '¿Qué tasas usará en las proyecciones y de qué fuente proviene cada una?',
+            '¿Qué beneficios y aportes asumirá la empresa por cada trabajador?',
+            '¿Quiénes son sus competidores directos e indirectos?',
+            '¿Qué precios cobran sus competidores principales?',
+            '¿En qué son fuertes y en qué son débiles sus competidores frente a su negocio?',
+            '¿Qué productos o servicios puede usar el cliente en lugar del suyo?',
+            '¿Cuántas respuestas válidas obtuvo, y cuándo y dónde aplicó el instrumento?',
+            '¿Cuáles son los principales resultados de la investigación?',
+            '¿Qué disposición de pago y frecuencia de compra mostraron los encuestados?',
+            '¿Cuánto costará cada acción de marketing y con qué frecuencia se realizará?',
+            '¿Qué insumos, materiales y tiempo requiere cada unidad o servicio?',
+            '¿Qué mantenimiento y vida útil tendrá cada equipo?',
+            // Decisiones del estudiante: la sugerencia elegía por él (qué priorizar, cuánto vender, qué porcentaje,
+            // quién aporta qué, en qué orden y plazo) o inventaba el nivel de una fuerza de Porter
+            '¿Cuáles de esas estrategias son prioritarias y por qué?',
+            '¿Con qué indicadores y metas controlará las estrategias priorizadas?',
+            '¿Con qué indicador, meta y plazo medirá cada objetivo?',
+            '¿Qué poder de negociación tienen los clientes frente al negocio?',
+            '¿Qué poder de negociación tienen los proveedores de sus insumos críticos?',
+            '¿Qué tan fácil es que ingresen nuevos competidores al mercado?',
+            '¿Qué porcentajes aplicará para obtener el mercado disponible, efectivo y objetivo?',
+            '¿Qué participación del mercado efectivo espera captar cada año?',
+            '¿Qué acciones concretas realizará para ejecutar su plan de marketing?',
+            '¿Quién será responsable de cada acción y en qué meses se ejecutará?',
+            '¿Cuál es su meta de ventas para el primer año y cómo la distribuirá por mes?',
+            '¿Qué supuestos sustentan esa meta de ventas?',
+            '¿Qué porcentaje de esa capacidad usará el primer año?',
+            '¿Quiénes serán los socios o titulares y qué aportará cada uno?',
+            '¿Qué actividades debe realizar para poner en marcha el negocio?',
+            '¿En qué orden y en cuánto tiempo realizará cada actividad?',
+            '¿Cuántos meses de gastos necesita cubrir antes de que las ventas sean suficientes?',
+            '¿Qué supuestos tendrá cada escenario: pesimista, probable y optimista?',
+            // Decisiones legales: el estudiante las toma con su asesor (la IA confunde conceptos y fuentes)
+            '¿Qué tipo de empresa constituirá y por qué?',
+            '¿En qué régimen tributario se acogerá el negocio y por qué?',
+            '¿Qué obligaciones tributarias y laborales periódicas deberá cumplir?',
+            '¿Qué licencias, registros o permisos necesita para operar?',
+            '¿Qué trámites seguirá para constituirla?',
+            '¿Qué requisitos, costo y plazo tiene cada permiso?',
+            '¿Qué activos fijos e intangibles requiere y cuánto cuesta cada uno?',
+            '¿Qué gastos preoperativos tendrá y cuánto cuesta cada uno?',
+            '¿Qué financiamiento externo usará y con qué condiciones?',
+            '¿Qué costos operativos y logísticos tendrá el negocio cada mes?',
+            '¿Qué gastos administrativos tendrá el negocio cada mes?',
+            '¿Cuánto cuesta cada insumo que se usa en una unidad o servicio?',
+            // Cálculos financieros que reúnen muchos datos: los hace el generador al validar (indicación, datos
+            // registrados y control de cifras); la sugerencia automática omite datos
+            '¿Qué costos del negocio son fijos y cuáles son variables?',
+            '¿Qué nivel de ventas necesita el negocio para cubrir sus costos?',
+            '¿Qué utilidad proyecta el negocio en cada año?',
+            '¿Cómo quedará la situación financiera del negocio al cierre de cada año?',
+            '¿Qué flujo de caja tendrá el negocio en cada periodo?',
+            '¿Qué ratios financieros son relevantes para su negocio y qué resultados muestran?',
+            '¿Qué conclusión obtiene sobre la viabilidad del negocio?',
+            // Decisiones financieras y de análisis del estudiante (la IA las toma con criterios equivocados o genéricos)
+            '¿Qué tasa de descuento usará para evaluar el proyecto y cómo la obtuvo?',
+            '¿Qué supuestos tendrá cada escenario: pesimista, probable y optimista?',
+            '¿Qué riesgos podrían afectar al negocio?',
+            '¿Qué acciones de prevención o contingencia aplicará ante cada riesgo?',
+        ];
+    }
+
     public function mandatoryCodes(): array
     {
-        return ['2', '2.*', '3', '3.1', '3.1.*', '3.2', '3.2.*', '7', '7.*'];
+        // Base de cualquier plan de negocio (57 apartados con preguntas). El Canvas, el PESTEL y las Cinco
+        // Fuerzas van completos: un análisis a medias no sirve. Quedan opcionales (25) los que dependen del
+        // rubro o del tamaño del negocio y los de profundización: oportunidad, MEFI, valores, estrategias,
+        // responsabilidad social, MEFE, instrumento, personas, evidencia física, acciones tácticas, ubicación,
+        // procesos, calidad, logística, despacho, organigrama, perfiles, gestión del personal, implementación,
+        // costos unitarios, ratios y escenarios. Permisos y licencias es obligatorio: casi todo negocio necesita al menos la
+        // licencia de funcionamiento, y el que no la necesita lo dice y explica por qué
+        return [
+            '1', '1.1', '1.2', '1.4', '1.5', '1.5.*',
+            '2', '2.1', '2.3', '2.3.1', '2.3.2', '2.3.4', '2.3.5', '2.4', '2.5',
+            '3', '3.1', '3.1.*', '3.2', '3.2.1', '3.2.1.*', '3.3', '3.3.1', '3.3.2', '3.3.3', '3.3.5', '3.3.6', '3.3.7',
+            '4', '4.1', '4.2', '4.3', '4.7', '4.8',
+            '5', '5.2', '5.4', '5.5',
+            '6', '6.4', '6.5', '6.6', '6.6.1', '6.6.2',
+            '7', '7.1', '7.2', '7.3', '7.4', '7.6', '7.7', '7.8', '7.9', '7.10', '7.12', '7.14',
+        ];
+    }
+
+    // Opcionales que dependen del rubro o del tamaño del negocio: el diagnóstico (preguntas 3 a 8)
+    // permite saber si aplican. Los demás opcionales son de análisis y aplican a cualquier negocio
+    public function optionalNodeCriteria(): array
+    {
+        $buys = 'el negocio comprará insumos, materiales o mercadería, o mantendrá productos en stock';
+        $hires = 'el negocio contratará trabajadores además del titular';
+
+        return [
+            'Ubicación del negocio' => 'el negocio tendrá un local, taller, oficina, planta o punto de venta físico que deba elegir (no aplica si funciona solo en línea, desde la casa del titular o en el domicilio de los clientes)',
+            'Logística de entrada' => $buys,
+            'Compras' => $buys,
+            'Proveedores' => $buys,
+            'Inventarios y almacenamiento' => $buys,
+            'Despacho y entrega' => 'el negocio envía o entrega productos físicos a sus clientes (no aplica a servicios prestados en persona ni a productos digitales)',
+            'Personas' => 'el personal del negocio atiende directamente a los clientes, en persona o por mensajes (no aplica si la venta es automática)',
+            'Evidencia física' => 'los clientes ven un local, un empaque, un uniforme u otro elemento físico del negocio',
+            'Perfiles, funciones y responsabilidades' => $hires,
+            'Gestión del personal' => $hires,
+            'Organigrama y puestos' => 'trabajarán dos o más personas en el negocio (no aplica si el titular trabaja solo)',
+            'Costos unitarios' => 'cada unidad o servicio consume insumos o materiales que deban costearse (no aplica a productos digitales ni a servicios que no consumen insumos por unidad)',
+            'Responsabilidad social y sostenibilidad' => 'la universidad o el asesor lo pidió, o el diagnóstico menciona un impacto social o ambiental del negocio',
+        ];
+    }
+
+    // Objetivos, demanda, inversión, financiamiento, punto de equilibrio, VAN y TIR, riesgos y viabilidad
+    public function phase2KeyTitles(): array
+    {
+        return [
+            'Objetivo general', 'Objetivos específicos', 'Población y muestra', 'Tamaño de mercado y demanda', 'Plan de inversiones',
+            'Fuentes de financiamiento', 'Punto de equilibrio', 'VAN, TIR y periodo de recuperación',
+            'Análisis de riesgos y contingencias', 'Evaluación de viabilidad',
+        ];
     }
 }

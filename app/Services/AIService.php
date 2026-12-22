@@ -186,7 +186,12 @@ PROMPT;
         $contenidoCapitulo = "";
         foreach ($qaList as $item) {
             $contenidoCapitulo .= "P: {$item['pregunta']}\n";
-            $contenidoCapitulo .= "R: {$item['respuesta']}\n\n";
+            if (trim((string) ($item['estudiante'] ?? '')) !== '') {
+                $contenidoCapitulo .= "LO QUE ESCRIBIÓ EL ESTUDIANTE: {$item['estudiante']}\n";
+                $contenidoCapitulo .= "REDACCIÓN EN LA TESIS: {$item['respuesta']}\n\n";
+            } else {
+                $contenidoCapitulo .= "R: {$item['respuesta']}\n\n";
+            }
         }
 
         $planPrompts = $this->planPromptResolver->forConversation($conversation);
@@ -228,7 +233,27 @@ PROMPT;
         );
 
         try {
-            $resultado = $this->openAIService->json($prompt);
+            $model = ['model' => config('services.openai.consolidation_model', 'gpt-4.1')];
+            $resultado = $this->openAIService->json($prompt, $model);
+
+            // Afirmaciones absolutas que el estudiante no hizo: se pide el resumen una vez más, con su medida. Se
+            // queda el reintento solo si tiene menos
+            $calculator = app(CalculationService::class);
+            $writings = app(ConversationService::class)->studentWritings($conversationId);
+            $exaggerationsIn = fn (array $r) => $calculator->exaggerations(($r['resumen_capitulo'] ?? '') . "\n" . ($r['nuevo_resumen_general'] ?? ''), $writings);
+            $exaggerations = $exaggerationsIn($resultado);
+            if ($exaggerations) {
+                \Log::info('RESUMEN DE CAPÍTULO CON AFIRMACIONES EXAGERADAS', ['capitulo' => $numeroCapitulo, 'expresiones' => $exaggerations]);
+                try {
+                    $retry = $this->openAIService->json($prompt . "\n\nIMPORTANTE: en un intento anterior escribiste estas expresiones, que afirman más de lo que dijo el estudiante: «"
+                        . implode('», «', $exaggerations) . '». No las uses: di cada cosa con la medida del estudiante.', $model);
+                    if (trim((string) ($retry['resumen_capitulo'] ?? '')) !== '' && count($exaggerationsIn($retry)) < count($exaggerations)) {
+                        $resultado = $retry;
+                    }
+                } catch (\Throwable $e) {
+                    \Log::warning('Error al moderar el resumen del capítulo: ' . $e->getMessage());
+                }
+            }
 
             $claveCap = "cap_{$numeroCapitulo}";
             $planContext[$claveCap] = $resultado['resumen_capitulo'] ?? '';

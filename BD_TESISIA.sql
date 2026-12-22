@@ -703,3 +703,62 @@ CREATE TABLE annexes (
     FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE,
     INDEX (conversation_id)
 ) ENGINE=InnoDB;
+
+ALTER TABLE user_answers
+ADD COLUMN answer_summary TEXT NULL AFTER answer_text;
+
+ALTER TABLE questions
+ADD COLUMN financial_role JSON NULL AFTER question_variables;
+
+CREATE TABLE financial_data (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    conversation_id BIGINT NOT NULL,
+    grupo VARCHAR(30) NOT NULL,             
+    subgrupo VARCHAR(30) NULL,               
+    concepto VARCHAR(150) NOT NULL,          
+    parent_id BIGINT NULL,                   
+    valor DECIMAL(14,4) NULL,                
+    texto VARCHAR(100) NULL,                 
+    cantidad DECIMAL(14,4) NULL,             
+    unidad VARCHAR(30) NULL,
+    frecuencia VARCHAR(10) NULL,             
+    periodo SMALLINT NULL,                   
+    vida_util_anios DECIMAL(5,2) NULL,
+    horas_dia DECIMAL(5,2) NULL,           
+    dias_mes DECIMAL(5,2) NULL,             
+    tasa DECIMAL(8,4) NULL,                
+    plazo_meses SMALLINT NULL,
+    gracia_meses SMALLINT NULL,
+    fuente VARCHAR(200) NULL,
+    question_id BIGINT NULL,                 
+    estado VARCHAR(20) NOT NULL DEFAULT 'propuesto',   
+    valor_propuesto DECIMAL(14,4) NULL,     
+    orden INT NOT NULL DEFAULT 0,
+    igv VARCHAR(10) NULL,                    
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE,
+    FOREIGN KEY (parent_id) REFERENCES financial_data(id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE SET NULL,
+    INDEX (conversation_id, grupo)
+) ENGINE=InnoDB;
+
+
+CREATE TABLE answer_modifications (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    conversation_id BIGINT NOT NULL,
+    question_id BIGINT NULL,                    
+    estado VARCHAR(20) NOT NULL DEFAULT 'procesando',  
+    paso VARCHAR(150) NULL,                     
+    cambios JSON NULL,                           
+    detalle JSON NULL,                       
+    error TEXT NULL,
+    terminado_en DATETIME NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE,
+    FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE SET NULL,
+    INDEX (conversation_id, estado)
+) ENGINE=InnoDB;

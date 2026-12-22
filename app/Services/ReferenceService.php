@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\DB;
 class ReferenceService
 {
     private const SOURCE_TYPES = ['book', 'journal_article', 'web_page', 'thesis', 'report', 'conference_paper'];
+    // Título que se registra cuando la fuente no lo indica: la referencia se conserva (con aviso) para que el tesista la complete
+    public const NO_TITLE = '[Título no indicado]';
+
     public function normalize(array $ref): ?array
     {
         $authors = array_values(array_filter(
@@ -16,13 +19,24 @@ class ReferenceService
         ));
 
         $title = trim((string) ($ref['title'] ?? ''));
+        $sourceType = in_array($ref['source_type'] ?? null, self::SOURCE_TYPES, true) ? $ref['source_type'] : 'web_page';
 
-        if (empty($authors) || $title === '') {
+        $publisher = trim((string) ($ref['publisher'] ?? ''));
+        if (empty($authors) && $publisher !== '' && in_array($sourceType, ['report', 'web_page'], true)) {
+            $authors = [$publisher];
+            $ref['publisher'] = null;
+        }
+
+        // Sin autor no hay cita posible (la cita APA es «Autor, año»); sin título se registra pendiente de completar
+        if (empty($authors)) {
             return null;
         }
 
+        if ($title === '') {
+            $title = self::NO_TITLE;
+        }
+
         $year = trim((string) ($ref['year'] ?? ''));
-        $sourceType = in_array($ref['source_type'] ?? null, self::SOURCE_TYPES, true) ? $ref['source_type'] : 'web_page';
 
         return [
             'authors' => $authors,
@@ -104,6 +118,27 @@ class ReferenceService
                 ->where('conversation_id', $conversationId)
                 ->where('reference_hash', $hash)
                 ->value('id');
+
+            // La misma obra con otro título ("Censo Nacional 2017" y "Censo Nacional de Población y Vivienda 2017"):
+            // una sola referencia, con el título más completo y los datos que falten
+            if (!$referenceId) {
+                $same = DB::table('references_library')->where('conversation_id', $conversationId)
+                    ->where('publication_year', $ref['year'])->get()
+                    ->first(fn ($row) => $this->sameWork($this->fromRow($row), $ref));
+                if ($same) {
+                    $referenceId = $same->id;
+                    $update = array_filter([
+                        'url' => $same->url ?? $ref['url'],
+                        'doi' => $same->doi ?? $ref['doi'],
+                        'publisher' => $same->publisher ?? $ref['publisher'],
+                    ]);
+                    if (mb_strlen((string) $ref['title']) > mb_strlen((string) $same->title)) {
+                        $update['title'] = $ref['title'];
+                        $update['reference_hash'] = $hash;
+                    }
+                    DB::table('references_library')->where('id', $referenceId)->update([...$update, 'updated_at' => now()]);
+                }
+            }
 
             if (!$referenceId) {
                 $referenceId = DB::table('references_library')->insertGetId([
@@ -369,7 +404,7 @@ class ReferenceService
 
             $unused[] = [
                 'apa_text' => $this->formatPlain($source),
-                'reason' => $reason !== '' ? $reason : 'No se usó porque no respalda lo que escribiste en tu respuesta.',
+                'reason' => $reason !== '' ? $reason : 'No se citó: no respalda lo que escribiste.',
             ];
         }
 
@@ -392,6 +427,65 @@ class ReferenceService
         }
 
         return null;
+    }
+
+    // Misma obra escrita de dos formas: mismo año, mismo primer autor y las palabras del título más corto están
+    // todas en el otro ("Censo Nacional 2017" ⊂ "Censo Nacional de Población y Vivienda 2017")
+    public function sameWork(array $a, array $b): bool
+    {
+        $plain = fn (?string $value) => strtr(mb_strtolower(trim((string) $value)), ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u']);
+        if ($plain((string) ($a['year'] ?? '')) !== $plain((string) ($b['year'] ?? ''))
+            || $plain($a['authors'][0] ?? '') === '' || $plain($a['authors'][0] ?? '') !== $plain($b['authors'][0] ?? '')) {
+            return false;
+        }
+
+        $words = function (?string $title) use ($plain): array {
+            preg_match_all('/\p{L}{3,}/u', $plain($title), $m);
+
+            return array_values(array_diff(array_unique($m[0]), ['del', 'las', 'los', 'para', 'por', 'con', 'una', 'sus']));
+        };
+        [$wa, $wb] = [$words($a['title'] ?? ''), $words($b['title'] ?? '')];
+        if (count($wa) < 2 || count($wb) < 2) {
+            return false;
+        }
+        [$short, $long] = count($wa) <= count($wb) ? [$wa, $wb] : [$wb, $wa];
+
+        return !array_diff($short, $long);
+    }
+
+    // Siglas que no son fuentes (impuestos, indicadores, herramientas del plan)
+    private const SIGLAS_NO_FUENTE = ['IGV', 'RUC', 'RUS', 'MYPE', 'RER', 'ITSE', 'VAN', 'VANE', 'VANF', 'TIR', 'TIRE', 'TIRF', 'COK', 'WACC',
+        'FODA', 'PESTEL', 'MEFI', 'MEFE', 'CAPM', 'UIT', 'RMV', 'SIS', 'TEA', 'TCEA', 'TEM', 'APA', 'PBI', 'IPC', 'CTS', 'ONP', 'AFP', 'SAC', 'EIRL', 'SRL', 'SAA', 'NSE'];
+
+    /**
+     * Instituciones a las que el texto atribuye una cifra ("según el INEI", "la meta del BCRP es 2 %") sin una
+     * referencia que las cite: el dato queda sin fuente en la lista de referencias. Devuelve sus siglas.
+     */
+    public function unreferencedAttributions(string $text, array $references): array
+    {
+        $cited = [];
+        foreach ($references as $ref) {
+            foreach ([...$this->authorKeys($ref['authors'][0] ?? ''), (string) ($ref['in_text_citation'] ?? '')] as $key) {
+                if (preg_match_all('/\b\p{Lu}{3,8}\b/u', $key, $m)) {
+                    array_push($cited, ...$m[0]);
+                }
+            }
+        }
+
+        $missing = [];
+        foreach (preg_split('/(?<=[.;:])\s+/u', $text) as $sentence) {
+            if (!preg_match('/\d/u', $sentence) || !preg_match('/\b(?:seg[uú]n|datos|meta|fuente|establecid|report|publicad|estimad|proyectad|inform)/iu', $sentence)) {
+                continue;
+            }
+            preg_match_all('/\b\p{Lu}{3,8}\b/u', $sentence, $m);
+            foreach ($m[0] as $acronym) {
+                if (!in_array($acronym, self::SIGLAS_NO_FUENTE, true) && !in_array($acronym, $cited, true)) {
+                    $missing[] = $acronym;
+                }
+            }
+        }
+
+        return array_values(array_unique($missing));
     }
 
     // Expresión del año: "2014", o "s.f." en sus formas habituales

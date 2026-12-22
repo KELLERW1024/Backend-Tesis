@@ -14,6 +14,8 @@ class UserAnswers extends Model
         'question_id',
         'conversation_id',
         'answer_text',
+        // Resumen corto de la respuesta: contexto del capítulo 1 mientras no hay resumen general
+        'answer_summary',
     ];
 
     public function section()

@@ -1,3 +1,6 @@
+
+SET NAMES utf8mb4;
+
 -- PREGUNTAS DIAGNOSTICO PLAN NEGOCIO
 INSERT INTO 
 questions (
@@ -7,3723 +10,2033 @@ questions (
     question_example,  
     validation_detail 
 ) VALUES (1,
-    'Cuente brevemente su idea: qué ofrecerá, a quién, cómo funcionará y dónde.',
-    'Explique la idea en sus propias palabras. Incluya oferta, cliente, forma de venta o entrega y etapa actual.',
-    'Deseo ofrecer productos personalizados en mi ciudad, recibir pedidos por medios digitales y entregar mediante recojo o reparto.',
-    'No necesita usar términos técnicos. No invente datos de mercado; basta con describir la idea.'
+    'Cuente brevemente su idea de negocio: ¿qué ofrecerá?',
+    'Explique con sus propias palabras qué producto o servicio ofrecerá. Si ya tiene un nombre provisional para el negocio, inclúyalo. No necesita usar términos técnicos.',
+    '“Quiero abrir una pastelería llamada Dulce Hogar que prepare tortas personalizadas por pedido.”',
+    'La respuesta debe indicar qué producto o servicio ofrecerá el negocio. El nombre es opcional. No invente datos de mercado.'
 ),
 (1,
     '¿Su negocio es una idea, está en preparación, realiza pruebas o ya funciona?',
-    'Elija la etapa que mejor representa la situación y mencione ventas, clientes o pruebas reales si existen.',
-    'El negocio ya realiza ventas ocasionales, pero aún no opera de manera formal ni cuenta con procesos estandarizados.',
-    'Distinga hechos de planes futuros. No presente una prueba limitada como operación consolidada.'
+    'Indique la etapa que mejor describe su situación. Si ya hizo ventas, pruebas o tiene clientes, menciónelo.',
+    '“Ya hago tortas por encargo para familiares y conocidos, pero todavía no tengo un local ni opero de manera formal.”',
+    'La respuesta debe indicar la etapa del negocio. Distinga lo que ya ocurre de lo que está planeado; una prueba limitada no es una operación consolidada.'
 ),
 (1,
     '¿Qué hará principalmente: producir, revender, distribuir, prestar servicios o conectar partes?',
-    'Seleccione una o varias actividades y explique cuál genera el valor principal.',
-    'Producirá el bien principal y lo venderá directamente al consumidor final.',
-    'El usuario debe confirmar la clasificación.'
+    'Elija una o varias actividades y explique cuál genera el ingreso principal. Indique si tendrá que comprar y almacenar insumos o productos (inventario).',
+    '“Produciré las tortas y las venderé directamente a los clientes; compraré y almacenaré insumos de repostería.”',
+    'La respuesta debe indicar la actividad principal del negocio.'
 ),
 (1,
-    '¿Quién compra, quién paga y quién utiliza o consume finalmente?',
-    'Identifique por separado estos roles si no corresponden a la misma persona.',
-    'Una empresa realiza el pedido y paga; sus colaboradores reciben y utilizan el servicio.',
-    'No confunda comprador con usuario final. Esta diferencia afecta marketing, precio y atención.'
+    '¿A quiénes venderá: personas, empresas, instituciones públicas o una combinación?',
+    'Indique el tipo de cliente principal. Si quien compra, quien paga y quien usa el producto o servicio no son la misma persona (por ejemplo, una empresa que contrata un servicio para sus trabajadores), indíquelo.',
+    '“Venderé principalmente a familias y, en menor medida, a pequeñas empresas que piden bocaditos para sus reuniones.”',
+    'La respuesta debe indicar el tipo de cliente principal. La distinción entre quien compra, paga y usa es complementaria.'
 ),
 (1,
     '¿Cómo venderá, cobrará y entregará?',
-    'Mencione canales de contacto, confirmación, pago y entrega.',
-    'El cliente consulta por medios digitales, confirma mediante un adelanto y recibe por recojo o entrega programada.',
-    'Seleccione solo canales que puedan operarse con los recursos iniciales.'
+    'Mencione cómo lo contactarán los clientes, cómo confirmarán la compra, cómo pagarán y cómo recibirán el producto o servicio.',
+    '“Los clientes harán sus pedidos por WhatsApp, confirmarán con un adelanto por Yape y recogerán la torta en el local o la recibirán por delivery.”',
+    'La respuesta debe indicar al menos cómo venderá el negocio. Considere solo canales que pueda operar con sus recursos iniciales.'
 ),
 (1,
     '¿Dónde funcionará y qué alcance tendrá al inicio?',
-    'Use una descripción genérica o la ubicación real confirmada por el usuario. Delimite cobertura.',
-    'Funcionará en mi ciudad y atenderá inicialmente las zonas cercanas al punto de operación.',
-    'No suponga una ciudad. La cobertura debe coincidir con costos y capacidad.'
+    'Indique la ciudad o zona donde funcionará, si tendrá un local físico o venderá solo en línea, y qué zonas atenderá al inicio.',
+    '“Funcionará en un local pequeño de mi distrito y al inicio atenderá solo a los clientes del distrito.”',
+    'La respuesta debe indicar dónde funcionará el negocio. No suponga una ciudad que el estudiante no mencionó.'
 ),
 (1,
-    '¿El negocio atenderá personas, empresas, instituciones públicas o una combinación?',
-    'Seleccione B2C, B2B, B2G o combinación y explique el grupo prioritario.',
-    'Atenderá principalmente personas y, de manera secundaria, pequeños negocios.',
-    'No mezcle segmentos con necesidades muy diferentes sin definir propuestas específicas.'
+    '¿Cuántas personas trabajarán en el negocio al inicio, incluido usted?',
+    'Indique cuántas personas trabajarán al inicio y qué harán, aunque sea de forma aproximada. Si trabajará solo, indíquelo.',
+    '“Al inicio seremos dos: yo, que haré las tortas y atenderé los pedidos, y una ayudante para el despacho.”',
+    'La respuesta debe indicar el número de personas que trabajarán al inicio.'
 ),
 (1,
-    '¿Qué requisitos institucionales o cambios de estructura necesita el documento?',
-    'Indique plantilla, capítulos obligatorios y modificaciones solicitadas.',
-    'Se usará la estructura base y se agregará un subtítulo de impacto social.',
-    'Eliminar un apartado esencial debe generar advertencia y análisis de impacto.'
-),
--- Resumen ejecutivo
-(2,
-    '¿Qué problema, solución y mercado resumen el proyecto?',
-    'Para delimitar qué problema, solución y mercado resumen el proyecto, use una descripción genérica o la ubicación confirmada por el usuario: “mi ciudad”, “mi región” o “la zona atendida”. Indique cobertura y restricciones.',
-    '“Los clientes pierden tiempo porque las alternativas actuales no ofrecen información clara ni entrega dentro del plazo acordado.” En esta respuesta, el foco es: qué problema, solución y mercado resumen el proyecto.',
-    'Toda afirmación externa debe incluir fuente verificable y fecha. Verifique que la respuesta trate qué problema, solución y mercado resumen el proyecto y no sustituya este dato con información de otro apartado.'
-),
-(2,
-    '¿Qué cifras principales muestran operaciones y finanzas?',
-    'Para responder qué cifras principales muestran operaciones y finanzas, mencione los elementos indispensables para resumen ejecutivo y explique brevemente cada uno.',
-    '“Se aplicará una encuesta breve al segmento definido y entrevistas para comprender razones y objeciones.” En esta respuesta, el foco es: qué cifras principales muestran operaciones y finanzas.',
-    'No generalice resultados si la muestra o el método no lo permiten. Registre sesgos, alcance y limitaciones. Control específico: verifique que la respuesta trate qué cifras principales muestran operaciones y finanzas y no sustituya este dato con información de otro apartado.'
-),
-(2,
-    '¿Qué conclusión de viabilidad y riesgos debe conocer el lector?',
-    'Para responder qué conclusión de viabilidad y riesgos debe conocer el lector, mencione los elementos indispensables para resumen ejecutivo y explique brevemente cada uno.',
-    '“El principal riesgo es depender de un solo proveedor; se mitigará homologando una segunda alternativa.” En esta respuesta, el foco es: qué conclusión de viabilidad y riesgos debe conocer el lector.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué conclusión de viabilidad y riesgos debe conocer el lector y no sustituya este dato con información de otro apartado.'
+    '¿Su universidad o su asesor le pidió incluir algún capítulo o apartado específico?',
+    'Si le pidieron incluir algún capítulo, apartado o análisis en particular (por ejemplo, responsabilidad social o un plan de implementación), menciónelo. Si no le pidieron nada especial, indíquelo.',
+    '“Mi asesor me pidió incluir un apartado de responsabilidad social.”',
+    'La respuesta es válida aunque indique que no hay requisitos especiales.'
 ),
 
--- Introduccion
-(3,
-    '¿Qué se investigó y por qué?',
-    'Para fundamentar qué se investigó y por qué, explique la causa y vincúlela con un beneficio, problema o evidencia del proyecto. Si es una opinión, márquela como hipótesis pendiente de validación.',
-    '“Se aplicará una encuesta breve al segmento definido y entrevistas para comprender razones y objeciones.” En esta respuesta, el foco es: qué se investigó y por qué.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué se investigó y por qué y no sustituya este dato con información de otro apartado.'
+-- ==========================================================================
+-- FASE 2 (la redacta la IA al final, con la información de todo el plan)
+-- ==========================================================================
+
+-- Resumen ejecutivo (nodo 2)
+(2,
+    '¿Qué propone el negocio, a qué mercado se dirige y qué lo diferencia?',
+    'Presente en un párrafo la idea de negocio, el problema que atiende, el mercado objetivo y la propuesta de valor, a partir de los capítulos I y III.',
+    '“Dulce Hogar es una pastelería de tortas personalizadas por pedido que atiende a familias del distrito que celebran en casa. Se diferencia por el diseño a elección del cliente y la entrega en 48 horas.”',
+    'La respuesta debe presentar la oferta, el mercado y la diferencia con información del plan. No debe agregar datos que no estén en el plan.'
 ),
-(3,
-    '¿Qué objetivo, método y alcance tuvo el trabajo?',
-    'Para delimitar qué objetivo, método y alcance tuvo el trabajo, use una descripción genérica o la ubicación confirmada por el usuario: “mi ciudad”, “mi región” o “la zona atendida”. Indique cobertura y restricciones.',
-    '“Para introducción, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué objetivo, método y alcance tuvo el trabajo.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué objetivo, método y alcance tuvo el trabajo y no sustituya este dato con información de otro apartado.'
+(2,
+    '¿Qué resultados principales obtuvo el plan en mercado, operaciones y finanzas?',
+    'Presente las cifras clave del plan: demanda objetivo y meta de ventas, capacidad, inversión y financiamiento, punto de equilibrio, VAN, TIR y periodo de recuperación, tal como aparecen en los capítulos correspondientes.',
+    '“La demanda objetivo es de 355 familias y la meta del primer año, de 1 060 tortas. La inversión total se financia con aporte propio y un préstamo, y el proyecto obtiene un VAN positivo con una TIR superior a la tasa de descuento.”',
+    'Las cifras deben ser exactamente las registradas en el plan, con su unidad. No debe incluir cifras que no estén en el plan.'
 ),
-(3,
-    '¿Cómo se organiza el documento?',
-    'Para explicar cómo se organiza el documento, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para introducción.',
-    '“Para introducción, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se organiza el documento.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se organiza el documento y no sustituya este dato con información de otro apartado.'
+(2,
+    '¿Qué conclusión de viabilidad y qué riesgos principales debe conocer el lector?',
+    'Presente la conclusión de viabilidad del plan y los riesgos más importantes con su forma de mitigarlos, a partir de la Evaluación de viabilidad, el Análisis de riesgos y las Conclusiones.',
+    '“El negocio es viable: el VAN es positivo y la TIR supera la tasa de descuento; el principal riesgo es el alza del precio de los insumos, que se mitigará con compras al por mayor.”',
+    'La conclusión debe coincidir con la Evaluación de viabilidad y las Conclusiones del plan. No debe afirmar la viabilidad sin esos resultados.'
 ),
 
--- Formulacion ide de negocio = 5 
-(5,
-    '¿Qué nombre provisional tendrá el negocio y qué desea comunicar?',
-    'Para responder qué nombre provisional tendrá el negocio y qué desea comunicar, mencione los elementos indispensables para formulación de la idea de negocio y explique brevemente cada uno.',
-    '“Origen Vivo” como nombre provisional, porque comunica cercanía, identidad y productos naturales. En esta respuesta, el foco es: qué nombre provisional tendrá el negocio y qué desea comunicar.',
-    'El usuario debe elegir. Verifique disponibilidad legal cuando corresponda. Control específico: verifique que la respuesta trate qué nombre provisional tendrá el negocio y qué desea comunicar y no sustituya este dato con información de otro apartado.'
+-- Introducción (nodo 3)
+(3,
+    '¿Qué problema u oportunidad motivó el plan de negocio y por qué es relevante?',
+    'Presente el contexto del plan: el problema o la necesidad que atiende y la oportunidad que se identificó, y por qué es relevante desarrollarlo, a partir del capítulo I.',
+    '“Las familias del distrito tienen dificultades para conseguir tortas personalizadas a tiempo, y no existen pastelerías que trabajen por pedido en la zona.”',
+    'La respuesta debe presentar el problema u oportunidad con información del plan. No debe agregar datos externos que no estén en el plan.'
 ),
-(5,
-    '¿Qué producto o servicio ofrecerá, a quién y qué resultado entregará?',
-    'Para precisar qué producto o servicio ofrecerá, a quién y qué resultado entregará, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de formulación de la idea de negocio. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“Ofreceré productos personalizados por pedido, con opciones estándar y premium, mediante atención presencial y digital.” En esta respuesta, el foco es: qué producto o servicio ofrecerá, a quién y qué resultado entregará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué producto o servicio ofrecerá, a quién y qué resultado entregará y no sustituya este dato con información de otro apartado.'
+(3,
+    '¿Cuál es el objetivo del plan y cómo se desarrolló?',
+    'Presente el objetivo general del plan y la forma en que se elaboró: la investigación de mercado realizada (método y alcance) y los análisis que se desarrollaron.',
+    '“El plan tiene como objetivo determinar la viabilidad de implementar una pastelería de pedidos personalizados en el distrito. Para ello, se aplicó una encuesta a familias de la zona y se desarrollaron los análisis estratégico, de mercado, operativo, organizacional y financiero.”',
+    'El objetivo debe coincidir con el Objetivo general registrado, y el método, con el de la investigación de mercado.'
 ),
-(5,
-    '¿Cómo funcionará el negocio y cómo generará ingresos?',
-    'Para explicar cómo funcionará el negocio y cómo generará ingresos, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para formulación de la idea de negocio.',
-    '“Consulta, validación de necesidad, cotización, confirmación, preparación, control, entrega y seguimiento.” En esta respuesta, el foco es: cómo funcionará el negocio y cómo generará ingresos.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo funcionará el negocio y cómo generará ingresos y no sustituya este dato con información de otro apartado.'
+(3,
+    '¿Cómo está organizado el documento?',
+    'Describa brevemente el contenido de cada capítulo del documento, según la estructura real de esta tesis.',
+    '“El capítulo I presenta la idea y el modelo de negocio; el capítulo II, el plan estratégico; el capítulo III, el análisis del entorno y del mercado; y los capítulos IV a VII, los planes de marketing, operaciones, organización y finanzas.”',
+    'La descripción debe corresponder a los capítulos que tiene esta tesis, no a una estructura estándar.'
 ),
--- Problema o necesidad = 3
+
+-- ==========================================================================
+-- CAPÍTULO I. IDEA Y MODELO DE NEGOCIO
+-- ==========================================================================
+
+-- 1.1 Formulación de la idea de negocio (nodo 5)
+(5,
+    '¿En qué consiste su idea de negocio?',
+    'Describa qué ofrecerá, a quién, dónde funcionará y, en términos generales, cómo operará. Si ya tiene un nombre provisional para el negocio, inclúyalo.',
+    '“La idea es una pastelería llamada Dulce Hogar que preparará tortas personalizadas por pedido para familias de mi distrito. Los pedidos se recibirán por WhatsApp y se entregarán en el local o por delivery.”',
+    'La respuesta debe explicar qué ofrecerá el negocio y a quién. El nombre provisional, la ubicación y la forma de operar son complementarios y no son obligatorios.'
+),
+
+-- 1.2 Problema o necesidad identificada (nodo 6)
 (6,
-    '¿Qué problema, necesidad o deseo concreto atenderá el negocio?',
-    'Para explicar qué problema, necesidad o deseo concreto atenderá el negocio, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para problema o necesidad identificada.',
-    '“Los clientes pierden tiempo porque las alternativas actuales no ofrecen información clara ni entrega dentro del plazo acordado.” En esta respuesta, el foco es: qué problema, necesidad o deseo concreto atenderá el negocio.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué problema, necesidad o deseo concreto atenderá el negocio y no sustituya este dato con información de otro apartado.'
+    '¿Qué problema o necesidad de sus clientes atenderá el negocio?',
+    'Explique la dificultad o necesidad concreta que tienen sus clientes, cómo la resuelven hoy y qué consecuencias les genera no resolverla bien.',
+    '“Las familias que necesitan una torta personalizada deben encargarla con muchos días de anticipación o comprar una torta estándar que no se ajusta a la ocasión.”',
+    'La respuesta debe describir un problema o necesidad concreta de los clientes, no una característica del negocio. La forma en que lo resuelven hoy y sus consecuencias son complementarias.'
 ),
 (6,
-    '¿Quiénes lo experimentan, con qué frecuencia y qué consecuencias produce?',
-    'Para responder sobre quiénes lo experimentan, con qué frecuencia y qué consecuencias produce, registre una cifra, unidad y período. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en problema o necesidad identificada.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quiénes lo experimentan, con qué frecuencia y qué consecuencias produce.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate quiénes lo experimentan, con qué frecuencia y qué consecuencias produce y no sustituya este dato con información de otro apartado.'
+    '¿Qué evidencia tiene de que ese problema existe?',
+    'Indique de dónde sabe que el problema existe: conversaciones con posibles clientes, encuestas, pedidos o ventas previas, observación directa o datos de una fuente identificable. Mencione cuántas personas o casos y cuándo los obtuvo.',
+    '“Conversé con doce madres de familia de la zona; nueve dijeron que les costó encontrar una torta personalizada para un cumpleaños reciente.”',
+    'La respuesta debe indicar al menos una evidencia con su origen. Si la evidencia es pequeña o informal, se presenta como indicio y no como prueba. Un dato externo debe tener su fuente.'
 ),
-(6,
-    '¿Qué evidencias demuestran que la necesidad existe?',
-    'Para responder qué evidencias demuestran que la necesidad existe, mencione los elementos indispensables para problema o necesidad identificada y explique brevemente cada uno.',
-    '“Los clientes pierden tiempo porque las alternativas actuales no ofrecen información clara ni entrega dentro del plazo acordado.” En esta respuesta, el foco es: qué evidencias demuestran que la necesidad existe.',
-    'No generalice resultados si la muestra o el método no lo permiten. Registre sesgos, alcance y limitaciones. Control específico: verifique que la respuesta trate qué evidencias demuestran que la necesidad existe y no sustituya este dato con información de otro apartado.'
-),
--- analisi de oprpotunidad = 4
+
+-- 1.3 Análisis de la oportunidad (nodo 7)
 (7,
-    '¿Qué condiciones actuales hacen oportuno desarrollar este negocio?',
-    'Para fundamentar qué condiciones actuales hacen oportuno desarrollar este negocio, explique la causa y vincúlela con un beneficio, problema o evidencia del proyecto. Si es una opinión, márquela como hipótesis pendiente de validación.',
-    '“Para análisis de la oportunidad, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué condiciones actuales hacen oportuno desarrollar este negocio.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué condiciones actuales hacen oportuno desarrollar este negocio y no sustituya este dato con información de otro apartado.'
+    '¿Por qué es un buen momento para iniciar este negocio?',
+    'Explique qué condiciones actuales favorecen el negocio: cambios en el mercado, en la zona, en los hábitos de consumo o en la tecnología. Si usa un dato externo, indique su fuente.',
+    '“Cada vez más familias celebran en casa y encargan productos por redes sociales, y en la zona no hay pastelerías que trabajen por pedido personalizado.”',
+    'La respuesta debe mencionar al menos una condición actual que favorezca el negocio. Los datos externos deben tener fuente; si no la tienen, se presentan como apreciación del tesista.'
 ),
 (7,
-    '¿Qué señales muestran interés y capacidad de pago?',
-    'Para responder qué señales muestran interés y capacidad de pago, mencione los elementos indispensables para análisis de la oportunidad y explique brevemente cada uno.',
-    '“En una prueba de dos semanas, 20 personas solicitaron información, 8 pidieron cotización y 4 realizaron una compra.” En esta respuesta, el foco es: qué señales muestran interés y capacidad de pago.',
-    'No generalice resultados si la muestra o el método no lo permiten. Registre sesgos, alcance y limitaciones. Control específico: verifique que la respuesta trate qué señales muestran interés y capacidad de pago y no sustituya este dato con información de otro apartado.'
+    '¿Qué señales de interés o de compra ha observado en sus posibles clientes?',
+    'Mencione consultas, pedidos, ventas de prueba, reservas o comentarios de posibles clientes que muestren que estarían dispuestos a comprar. Esta pregunta no repite la evidencia del problema: busca indicios de que comprarían.',
+    '“En un mes de prueba recibí quince consultas por Instagram y concreté seis pedidos.”',
+    'La respuesta debe indicar al menos una señal de interés o de compra con su origen. No exija cifras si el negocio todavía no hizo pruebas; en ese caso, la respuesta puede describir las consultas o comentarios recibidos.'
 ),
-(7,
-    '¿Qué espacio no cubren las alternativas y qué barreras debe superar?',
-    'Para responder qué espacio no cubren las alternativas y qué barreras debe superar, mencione los elementos indispensables para análisis de la oportunidad y explique brevemente cada uno.',
-    '“Las alternativas ofrecen un servicio básico; queda espacio para una opción con seguimiento, personalización y garantía clara.” En esta respuesta, el foco es: qué espacio no cubren las alternativas y qué barreras debe superar.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué espacio no cubren las alternativas y qué barreras debe superar y no sustituya este dato con información de otro apartado.'
-),
--- descripcion del producto os ervicio = 5
+
+-- 1.4 Descripción del producto o servicio (nodo 8)
 (8,
-    '¿Qué recibirá exactamente el cliente y en qué presentaciones o modalidades?',
-    'Para precisar qué recibirá exactamente el cliente y en qué presentaciones o modalidades, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de descripción del producto o servicio. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué recibirá exactamente el cliente y en qué presentaciones o modalidades.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate qué recibirá exactamente el cliente y en qué presentaciones o modalidades y no sustituya este dato con información de otro apartado.'
+    '¿Qué recibirá exactamente el cliente?',
+    'Describa los productos o servicios que ofrecerá, sus presentaciones o modalidades y sus principales características.',
+    '“Tortas personalizadas en tres tamaños, con diseño a elección del cliente, y cajas de bocaditos para eventos.”',
+    'La respuesta debe describir concretamente lo que recibirá el cliente. Las presentaciones y características son complementarias.'
 ),
 (8,
-    '¿Qué características y beneficios tendrá la oferta?',
-    'Para responder qué características y beneficios tendrá la oferta, mencione los elementos indispensables para descripción del producto o servicio y explique brevemente cada uno.',
-    '“Para descripción del producto o servicio, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué características y beneficios tendrá la oferta.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué características y beneficios tendrá la oferta y no sustituya este dato con información de otro apartado.'
+    '¿Qué estándares de calidad, garantía o seguridad cumplirá su producto o servicio?',
+    'Indique cómo asegurará la calidad de lo que ofrece y qué garantía o condiciones de seguridad tendrá el cliente. El detalle de licencias y registros se desarrolla en Aspectos legales.',
+    '“Se usarán insumos frescos con fecha de vencimiento controlada, y si una torta llega dañada se repondrá sin costo.”',
+    'La respuesta debe indicar al menos un estándar de calidad, garantía o seguridad. No exija normas ni registros específicos, que corresponden a Aspectos legales.'
 ),
-(8,
-    '¿Qué requisitos de calidad, garantía, seguridad o legalidad cumplirá?',
-    'Para responder qué requisitos de calidad, garantía, seguridad o legalidad cumplirá, mencione los elementos indispensables para descripción del producto o servicio y explique brevemente cada uno.',
-    '“La calidad se comprobará mediante especificaciones, entrega puntual, tasa de reclamos y satisfacción del cliente.” En esta respuesta, el foco es: qué requisitos de calidad, garantía, seguridad o legalidad cumplirá.',
-    'Toda afirmación externa debe incluir fuente verificable y fecha. Control específico: verifique que la respuesta trate qué requisitos de calidad, garantía, seguridad o legalidad cumplirá y no sustituya este dato con información de otro apartado.'
+
+-- 1.5.1 Segmentos de clientes (nodo 10)
+(10,
+    '¿Cuál será su cliente principal al inicio?',
+    'Describa al grupo de clientes que atenderá primero: quién compra, quién usa o consume, dónde está y qué lo caracteriza. Si hay otros grupos que atenderá después, menciónelos brevemente. Formato: un resumen breve del bloque del modelo Canvas (entre 30 y 70 palabras), sin repetir lo que ya dicen los otros bloques.',
+    '“Familias del distrito que celebran cumpleaños en casa; al inicio, también se atenderá a pequeñas empresas que piden bocaditos para reuniones.”',
+    'La respuesta debe identificar un cliente principal concreto. Evite aceptar respuestas como “todo público”. Los grupos secundarios son complementarios.'
 ),
--- Propuesta de valor 
-(9,
-    '¿Qué resultado valioso obtendrá el cliente?',
-    'Para precisar qué resultado valioso obtendrá el cliente, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de propuesta de valor. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué resultado valioso obtendrá el cliente.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate qué resultado valioso obtendrá el cliente y no sustituya este dato con información de otro apartado.'
-),
-(9,
-    '¿Qué diferencia relevante ofrecerá frente a las alternativas?',
-    'Para responder qué diferencia relevante ofrecerá frente a las alternativas, mencione los elementos indispensables para propuesta de valor y explique brevemente cada uno.',
-    '“Ofreceré productos personalizados por pedido, con opciones estándar y premium, mediante atención presencial y digital.” En esta respuesta, el foco es: qué diferencia relevante ofrecerá frente a las alternativas.',
-    'Evite afirmaciones absolutas o promocionales sin comparación y evidencia. Explique cómo se demostrará la diferencia. Control específico: verifique que la respuesta trate qué diferencia relevante ofrecerá frente a las alternativas y no sustituya este dato con información de otro apartado.'
-),
-(9,
-    '¿Qué capacidades respaldan la promesa y cómo se medirá?',
-    'Para explicar qué capacidades respaldan la promesa y cómo se medirá, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para propuesta de valor.',
-    '“Puntualidad: confirmar plazos realistas, comunicar cambios y cumplir la fecha acordada.” En esta respuesta, el foco es: qué capacidades respaldan la promesa y cómo se medirá.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué capacidades respaldan la promesa y cómo se medirá y no sustituya este dato con información de otro apartado.'
-),
--- Segmentos de clientes 
+
+-- 1.5.2 Propuesta de valor (nodo 11)
 (11,
-    '¿Qué grupos podrían comprar y cuál será prioritario al inicio?',
-    'Para responder qué grupos podrían comprar y cuál será prioritario al inicio, mencione los elementos indispensables para segmentos de clientes y explique brevemente cada uno.',
-    '“Para segmentos de clientes, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué grupos podrían comprar y cuál será prioritario al inicio.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué grupos podrían comprar y cuál será prioritario al inicio y no sustituya este dato con información de otro apartado.'
-),
-(11,
-    '¿Cómo son, dónde están y cómo deciden una compra?',
-    'Para explicar cómo son, dónde están y cómo deciden una compra, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para segmentos de clientes.',
-    '“El negocio funcionará en mi ciudad y atenderá inicialmente las zonas cercanas mediante recojo y entrega programada.” En esta respuesta, el foco es: cómo son, dónde están y cómo deciden una compra.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo son, dónde están y cómo deciden una compra y no sustituya este dato con información de otro apartado.'
-),
-(11,
-    '¿Qué valoran, con qué frecuencia compran y qué puede impedir la compra?',
-    'Para responder sobre qué valoran, con qué frecuencia compran y qué puede impedir la compra, registre una cifra, unidad y período. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en segmentos de clientes.',
-    '“Para segmentos de clientes, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué valoran, con qué frecuencia compran y qué puede impedir la compra.',
-    'Verifique que la respuesta trate qué valoran, con qué frecuencia compran y qué puede impedir la compra y no sustituya este dato con información de otro apartado.'
+    '¿Por qué un cliente elegiría su oferta en lugar de las alternativas?',
+    'Explique qué beneficio obtiene el cliente y qué diferencia a su oferta de lo que existe hoy. Evite afirmaciones generales como “calidad y buen precio” sin explicar en qué consisten. Formato: un resumen breve del bloque del modelo Canvas (entre 30 y 70 palabras), sin repetir lo que ya dicen los otros bloques.',
+    '“Porque puede diseñar su torta por WhatsApp, recibirla en 48 horas y elegir el tamaño exacto, algo que las pastelerías de la zona no ofrecen.”',
+    'La respuesta debe indicar un beneficio o una diferencia concreta frente a las alternativas.'
 ),
 
--- Canales  
+-- 1.5.3 Canales (nodo 12)
+(12,
+    '¿Por qué canales llegará el negocio a sus clientes?',
+    'Indique brevemente cómo conocerá el cliente el negocio, dónde o cómo comprará, qué medios de pago se aceptarán y cómo recibirá el producto o servicio. Señale cuál será el canal principal. El detalle de la promoción y la distribución se desarrolla en el Plan de Marketing. Formato: un resumen breve del bloque del modelo Canvas (entre 30 y 70 palabras), sin repetir lo que ya dicen los otros bloques.',
+    '“Los clientes conocerán la pastelería por Instagram y por recomendación; harán sus pedidos por WhatsApp; pagarán en efectivo, con tarjeta o por Yape; y recogerán en el local o recibirán por delivery. El canal principal será WhatsApp.”',
+    'La respuesta debe indicar al menos el canal de venta principal. No exija el detalle de promoción, distribución ni atención posventa, que corresponde a otros apartados.'
+),
+
+-- 1.5.4 Relaciones con clientes (nodo 13)
 (13,
-    '¿Por qué medios conocerá y contactará el negocio el cliente?',
-    'Para precisar por qué medios conocerá y contactará el negocio el cliente, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de canales. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: por qué medios conocerá y contactará el negocio el cliente.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate por qué medios conocerá y contactará el negocio el cliente y no sustituya este dato con información de otro apartado.'
-),
-(13,
-    '¿Cómo realizará, confirmará y pagará la compra?',
-    'Para explicar cómo realizará, confirmará y pagará la compra, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para canales.',
-    '“El precio preliminar será de S/ 80 por unidad, sujeto a costo, personalización y validación con clientes.” En esta respuesta, el foco es: cómo realizará, confirmará y pagará la compra.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo realizará, confirmará y pagará la compra y no sustituya este dato con información de otro apartado.'
-),
-(13,
-    '¿Cómo se entregará, se dará seguimiento y se atenderá después?',
-    'Para explicar cómo se entregará, se dará seguimiento y se atenderá después, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para canales.',
-    '“Para canales, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se entregará, se dará seguimiento y se atenderá después.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se entregará, se dará seguimiento y se atenderá después y no sustituya este dato con información de otro apartado.'
-),
--- Relacion con clientes 
-(14,
-    '¿Cómo será la atención antes, durante y después de la compra?',
-    'Para explicar cómo será la atención antes, durante y después de la compra, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para relaciones con clientes.',
-    '“Para relaciones con clientes, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo será la atención antes, durante y después de la compra.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo será la atención antes, durante y después de la compra y no sustituya este dato con información de otro apartado.'
-),
-(14,
-    '¿Qué generará confianza y cómo se manejarán cambios o reclamos?',
-    'Para explicar qué generará confianza y cómo se manejarán cambios o reclamos, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para relaciones con clientes.',
-    '“Para relaciones con clientes, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué generará confianza y cómo se manejarán cambios o reclamos.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué generará confianza y cómo se manejarán cambios o reclamos y no sustituya este dato con información de otro apartado.'
-),
-(14,
-    '¿Cómo se medirá satisfacción, recompra y recomendación?',
-    'Para explicar cómo se medirá satisfacción, recompra y recomendación, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para relaciones con clientes.',
-    '“Para relaciones con clientes, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se medirá satisfacción, recompra y recomendación.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se medirá satisfacción, recompra y recomendación y no sustituya este dato con información de otro apartado.'
+    '¿Cómo mantendrá la relación con sus clientes después de la primera compra?',
+    'Explique cómo atenderá a sus clientes, qué hará para que vuelvan a comprar o lo recomienden y cómo atenderá sus reclamos. Formato: un resumen breve del bloque del modelo Canvas (entre 30 y 70 palabras), sin repetir lo que ya dicen los otros bloques.',
+    '“Se enviará un recordatorio antes de cada fecha especial, se dará un descuento a quien recomiende a otro cliente y los reclamos se atenderán por WhatsApp el mismo día.”',
+    'La respuesta debe describir al menos una forma concreta de atender o fidelizar a los clientes.'
 ),
 
--- Fuentes de ingreso
-(15,
-    '¿Por qué pagará el cliente y cómo se calculará el cobro?',
-    'Para precisar por qué pagará el cliente y cómo se calculará el cobro, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de fuentes de ingresos. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: por qué pagará el cliente y cómo se calculará el cobro.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate por qué pagará el cliente y cómo se calculará el cobro y no sustituya este dato con información de otro apartado.'
-),
-(15,
-    '¿Cuándo y por qué medios pagará, y habrá adelantos, crédito o descuentos?',
-    'Para fundamentar cuándo y por qué medios pagará, y habrá adelantos, crédito o descuentos, explique la causa y vínculela con un beneficio, problema o evidencia del proyecto. Si es una opinión, márquela como hipótesis pendiente de validación.',
-    '“El precio preliminar será de S/ 80 por unidad, sujeto a costo, personalización y validación con clientes.” En esta respuesta, el foco es: cuándo y por qué medios pagará, y habrá adelantos, crédito o descuentos.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuándo y por qué medios pagará, y habrá adelantos, crédito o descuentos y no sustituya este dato con información de otro apartado.'
-),
-(15,
-    '¿Qué ingresos complementarios, comisiones y temporadas deben considerarse?',
-    'Para responder qué ingresos complementarios, comisiones y temporadas deben considerarse, mencione los elementos indispensables para fuentes de ingresos y explique brevemente cada uno.',
-    '“Para fuentes de ingresos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué ingresos complementarios, comisiones y temporadas deben considerarse.',
-    'Verifique que la respuesta trate qué ingresos complementarios, comisiones y temporadas deben considerarse y no sustituya este dato con información de otro apartado.'
-),
--- recursos clave 
-(16,
-    '¿Qué personas, conocimientos, espacios, equipos y dinero son indispensables?',
-    'Para precisar qué personas, conocimientos, espacios, equipos y dinero son indispensables, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de recursos clave. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“Se cuenta con conocimientos técnicos y una computadora; faltan equipos operativos y capital de trabajo.” En esta respuesta, el foco es: qué personas, conocimientos, espacios, equipos y dinero son indispensables.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate qué personas, conocimientos, espacios, equipos y dinero son indispensables y no sustituya este dato con información de otro apartado.'
-),
-(16,
-    '¿Qué recursos ya posee y cuáles debe conseguir?',
-    'Para responder qué recursos ya posee y cuáles debe conseguir, mencione los elementos indispensables para recursos clave y explique brevemente cada uno.',
-    '“Se cuenta con conocimientos técnicos y una computadora; faltan equipos operativos y capital de trabajo.” En esta respuesta, el foco es: qué recursos ya posee y cuáles debe conseguir.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué recursos ya posee y cuáles debe conseguir y no sustituya este dato con información de otro apartado.'
-),
-(16,
-    '¿Qué recursos son críticos, qué capacidad tienen y qué alternativa existe si fallan?',
-    'Para responder qué recursos son críticos, qué capacidad tienen y qué alternativa existe si fallan, mencione los elementos indispensables para recursos clave y explique brevemente cada uno.',
-    '“Las alternativas ofrecen un servicio básico; queda espacio para una opción con seguimiento, personalización y garantía clara.” En esta respuesta, el foco es: qué recursos son críticos, qué capacidad tienen y qué alternativa existe si fallan.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué recursos son críticos, qué capacidad tienen y qué alternativa existe si fallan y no sustituya este dato con información de otro apartado.'
-),
--- Actividades clave 
-(17,
-    '¿Qué actividades debe realizar desde captar hasta atender al cliente?',
-    'Para precisar qué actividades debe realizar desde captar hasta atender al cliente, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de actividades clave. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué actividades debe realizar desde captar hasta atender al cliente.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate qué actividades debe realizar desde captar hasta atender al cliente y no sustituya este dato con información de otro apartado.'
-),
-(17,
-    '¿Cuáles son críticas, en qué orden se ejecutan y quién responde?',
-    'Para precisar cuáles son críticas, en qué orden se ejecutan y quién responde, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de actividades clave. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: cuáles son críticas, en qué orden se ejecutan y quién responde.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuáles son críticas, en qué orden se ejecutan y quién responde y no sustituya este dato con información de otro apartado.'
-),
-(17,
-    '¿Qué controles, tiempos, riesgos y actividades tercerizadas existen?',
-    'Para responder sobre qué controles, tiempos, riesgos y actividades tercerizadas existen, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en actividades clave.',
-    '“El principal riesgo es depender de un solo proveedor; se mitigará homologando una segunda alternativa.” En esta respuesta, el foco es: qué controles, tiempos, riesgos y actividades tercerizadas existen.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué controles, tiempos, riesgos y actividades tercerizadas existen y no sustituya este dato con información de otro apartado.'
-),
--- Socios clave 
-(18,
-    '¿Qué proveedores, aliados o instituciones necesita y qué aportará cada uno?',
-    'Para precisar qué proveedores, aliados o instituciones necesita y qué aportará cada uno, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de socios clave. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“Un proveedor local abastecerá el insumo principal y un servicio externo realizará entregas en horas de alta demanda.” En esta respuesta, el foco es: qué proveedores, aliados o instituciones necesita y qué aportará cada uno.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué proveedores, aliados o instituciones necesita y qué aportará cada uno y no sustituya este dato con información de otro apartado.'
-),
-(18,
-    '¿Por qué cada socio es clave para la propuesta de valor y qué pasaría sin él?',
-    'Para explicar por qué cada socio es clave para la propuesta de valor y qué pasaría sin él, relacione cada socio con el recurso o actividad que aporta y el efecto que tendría su ausencia. No detalle precios, plazos ni condiciones de compra.',
-    '“El taller aliado permite ofrecer personalización sin invertir en maquinaria; sin él, la oferta se limitaría a productos estándar.” En esta respuesta, el foco es: por qué cada socio es clave para la propuesta de valor y qué pasaría sin él.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate por qué cada socio es clave para la propuesta de valor y qué pasaría sin él y no sustituya este dato con condiciones comerciales u operativas de otro apartado.'
-),
-(18,
-    '¿Qué actividades o recursos obtendrá mediante socios en lugar de realizarlos internamente?',
-    'Para responder qué actividades o recursos obtendrá mediante socios en lugar de realizarlos internamente, indique qué se tercerizará, qué se hará con recursos propios y la razón de esa decisión dentro de socios clave.',
-    '“La entrega y el diseño gráfico se tercerizarán para reducir inversión inicial; la producción y la atención al cliente se mantendrán internas.” En esta respuesta, el foco es: qué actividades o recursos obtendrá mediante socios en lugar de realizarlos internamente.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué actividades o recursos obtendrá mediante socios en lugar de realizarlos internamente y no sustituya este dato con información de otro apartado.'
+-- 1.5.5 Fuentes de ingresos (nodo 14)
+(14,
+    '¿Cómo cobrará a sus clientes?',
+    'Indique por qué conceptos cobrará, con qué modalidad (por unidad, por servicio, por suscripción u otra) y, si ya los tiene, los precios referenciales. El precio definitivo se desarrolla en el Plan de Marketing. Formato: un resumen breve del bloque del modelo Canvas (entre 30 y 70 palabras), sin repetir lo que ya dicen los otros bloques. Si ya definió el precio, menciónelo.',
+    '“Se cobrará por torta según su tamaño y por caja de bocaditos; los pedidos para empresas se pagarán con un adelanto del 50 %.”',
+    'La respuesta debe indicar qué se cobra y con qué modalidad. Los precios son complementarios en este apartado.'
 ),
 
--- Estructura de costos 
-(19,
-    '¿Cuáles son las principales categorías de costos del modelo de negocio?',
-    'Para responder cuáles son las principales categorías de costos del modelo de negocio, mencione los grandes grupos de costos (por ejemplo, insumos, personal, local, marketing, logística) sin detallar montos. Las cifras se desarrollarán en el plan financiero.',
-    '“Los principales costos serán insumos, personal de producción, alquiler del local, publicidad digital y reparto.” En esta respuesta, el foco es: cuáles son las principales categorías de costos del modelo de negocio.',
-    'No es necesario registrar cifras en este apartado. Control específico: verifique que la respuesta trate cuáles son las principales categorías de costos del modelo de negocio y no adelante cálculos que corresponden al plan financiero.'
-),
-(19,
-    '¿Qué actividades o recursos clave generan los costos más importantes?',
-    'Para responder qué actividades o recursos clave generan los costos más importantes, relacione cada categoría de costo con la actividad o recurso clave que la origina dentro de estructura de costos.',
-    '“La producción personalizada concentra el mayor costo por insumos y mano de obra; el canal digital genera costos de publicidad.” En esta respuesta, el foco es: qué actividades o recursos clave generan los costos más importantes.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué actividades o recursos clave generan los costos más importantes y no sustituya este dato con información de otro apartado.'
-),
-(19,
-    '¿El modelo se orienta a minimizar costos o a crear valor, y por qué?',
-    'Para responder si el modelo se orienta a minimizar costos o a crear valor, explique cuál es la prioridad del negocio y cómo esa decisión se refleja en sus costos dentro de estructura de costos.',
-    '“El modelo se orienta a crear valor: se aceptan costos mayores en materiales y atención para sostener la personalización y la puntualidad.” En esta respuesta, el foco es: si el modelo se orienta a minimizar costos o a crear valor, y por qué.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate si el modelo se orienta a minimizar costos o a crear valor, y por qué, y que sea coherente con la propuesta de valor.'
+-- 1.5.6 Recursos clave (nodo 15)
+(15,
+    '¿Qué recursos son indispensables para que funcione el negocio?',
+    'Mencione las personas, conocimientos, local, equipos y dinero que necesita, e indique cuáles ya tiene y cuáles debe conseguir. No es necesario indicar montos. Formato: un resumen breve del bloque del modelo Canvas (entre 30 y 70 palabras), sin repetir lo que ya dicen los otros bloques.',
+    '“Un horno industrial, una batidora, un local pequeño con cocina, una repostera con experiencia y capital para los insumos del primer mes. Ya cuento con el horno y la experiencia en repostería.”',
+    'La respuesta debe mencionar los recursos principales. Indicar cuáles ya tiene es complementario. No exija montos.'
 ),
 
--- capitulo II
--- Descripcion de la empresa 
+-- 1.5.7 Actividades clave (nodo 16)
+(16,
+    '¿Qué actividades principales debe realizar el negocio para entregar su oferta?',
+    'Mencione las actividades indispensables, desde conseguir clientes hasta entregar el producto o servicio. El detalle de los procesos se desarrolla en el Plan de Operaciones. Formato: un resumen breve del bloque del modelo Canvas (entre 30 y 70 palabras), sin repetir lo que ya dicen los otros bloques.',
+    '“Atender pedidos, comprar insumos, preparar y decorar las tortas, coordinar las entregas y publicar en redes sociales.”',
+    'La respuesta debe mencionar las actividades principales del negocio. No exija tiempos ni responsables, que corresponden al Plan de Operaciones.'
+),
+
+-- 1.5.8 Socios clave (nodo 17)
+(17,
+    '¿Qué proveedores o aliados necesita el negocio?',
+    'Mencione los proveedores, aliados o instituciones que necesita y qué aporta cada uno al negocio. Formato: un resumen breve del bloque del modelo Canvas (entre 30 y 70 palabras), sin repetir lo que ya dicen los otros bloques.',
+    '“Un proveedor mayorista de harina y azúcar, una empresa de delivery para los pedidos lejanos y una tienda de decoración que recomienda la pastelería a sus clientes.”',
+    'La respuesta debe mencionar al menos un proveedor o aliado y lo que aporta.'
+),
+
+-- 1.5.9 Estructura de costos (nodo 18)
+(18,
+    '¿Cuáles serán los principales costos del negocio?',
+    'Mencione las principales categorías de costos y qué los genera. No es necesario indicar montos: estos se desarrollan en el Plan Financiero. Formato: un resumen breve del bloque del modelo Canvas (entre 30 y 70 palabras), sin repetir lo que ya dicen los otros bloques.',
+    '“Los principales costos serán los insumos de repostería, el alquiler del local, el sueldo de la ayudante y el gas.”',
+    'La respuesta debe mencionar las principales categorías de costos. No exija montos.'
+),
+
+-- ==========================================================================
+-- CAPÍTULO II. PLAN ESTRATÉGICO Y ORGANIZACIONAL
+-- ==========================================================================
+
+-- 2.1 Descripción de la empresa (nodo 20)
+(20,
+    '¿Cómo describiría a la empresa?',
+    'Presente la empresa: a qué se dedica, desde dónde opera, qué alcance tendrá al inicio y qué líneas de negocio prevé incorporar después.',
+    '“Dulce Hogar es una pastelería de pedidos personalizados ubicada en mi distrito, que al inicio atenderá a familias de la zona y luego incorporará una línea de postres para cafeterías.”',
+    'La respuesta debe describir la actividad de la empresa y su alcance inicial. Las líneas futuras son complementarias.'
+),
+(20,
+    '¿Cuáles son los datos de identificación de la empresa?',
+    'Indique el nombre comercial, la razón social (existente o propuesta), el domicilio y la actividad económica. Si alguno todavía no está definido, indíquelo.',
+    '“Nombre comercial: Dulce Hogar. Razón social propuesta: Dulce Hogar E.I.R.L. Domicilio: local en la avenida principal del distrito. Actividad: elaboración y venta de productos de pastelería.”',
+    'La respuesta debe indicar al menos el nombre comercial y la actividad. No invente datos formales (como RUC o código de actividad) que el tesista no haya dado.'
+),
+
+-- 2.2 Matriz MEFI (nodo 21)
 (21,
-    '¿Cómo describiría la empresa en un párrafo claro?',
-    'Para explicar cómo describiría la empresa en un párrafo claro, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para descripción de la empresa.',
-    '“Para descripción de la empresa, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo describiría la empresa en un párrafo claro.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo describiría la empresa en un párrafo claro y no sustituya este dato con información de otro apartado.'
+    '¿Qué peso le asigna a cada fortaleza y debilidad clave?',
+    'Seleccione las fortalezas y debilidades más importantes y asigne a cada una un peso entre 0 y 1 según su importancia para el éxito del negocio. Indique cuáles son fortalezas y cuáles debilidades. La suma de todos los pesos debe ser 1.',
+    '“Fortalezas: experiencia en repostería, 0.20; horno propio, 0.15; red de clientes, 0.15. Debilidades: capital limitado, 0.25; un solo horno, 0.15; poca experiencia administrativa, 0.10.”',
+    'La respuesta debe asignar un peso a cada factor y los pesos deben sumar 1. El sistema verificará la suma.'
 ),
 (21,
-    '¿Cuál será su actividad, ubicación y alcance inicial?',
-    'Para delimitar cuál será su actividad, ubicación y alcance inicial, use una descripción genérica o la ubicación confirmada por el usuario: “mi ciudad”, “mi región” o “la zona atendida”. Indique cobertura y restricciones.',
-    '“El negocio funcionará en mi ciudad y atenderá inicialmente las zonas cercanas mediante recojo y entrega programada.” En esta respuesta, el foco es: cuál será su actividad, ubicación y alcance inicial.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuál será su actividad, ubicación y alcance inicial y no sustituya este dato con información de otro apartado.'
+    '¿Qué calificación de 1 a 4 le da a cada factor y por qué?',
+    'Califique cada factor: 4 = fortaleza mayor, 3 = fortaleza menor, 2 = debilidad menor, 1 = debilidad mayor. Explique brevemente cada calificación. El total ponderado lo calcula el sistema.',
+    '“Experiencia en repostería: 4, porque es la base del producto; capital limitado: 1, porque restringe las compras de insumos.”',
+    'La respuesta debe calificar cada factor con un valor de 1 a 4. Las fortalezas deben tener 3 o 4 y las debilidades 1 o 2.'
 ),
 (21,
-    '¿Qué líneas operarán desde el inicio y cuáles se incorporarán después?',
-    'Para responder qué líneas operarán desde el inicio y cuáles se incorporarán después, mencione los elementos indispensables para descripción de la empresa y explique brevemente cada uno.',
-    '“Para descripción de la empresa, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué líneas operarán desde el inicio y cuáles se incorporarán después.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué líneas operarán desde el inicio y cuáles se incorporarán después y no sustituya este dato con información de otro apartado.'
-),
--- Datos generales del a empresa 
-(22,
-    '¿Qué nombre comercial, razón social, domicilio y actividad se consideran?',
-    'Para fundamentar qué nombre comercial, razón social, domicilio y actividad se consideran, explique la causa y vínculela con un beneficio, problema o evidencia del proyecto. Si es una opinión, márquela como hipótesis pendiente de validación.',
-    '“Origen Vivo” como nombre provisional, porque comunica cercanía, identidad y productos naturales. En esta respuesta, el foco es: qué nombre comercial, razón social, domicilio y actividad se consideran.',
-    'Verifique que la respuesta trate qué nombre comercial, razón social, domicilio y actividad se consideran y no sustituya este dato con información de otro apartado.'
-),
-(22,
-    '¿Quiénes participarán y qué aportará cada uno?',
-    'Para precisar quiénes participarán y qué aportará cada uno, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de datos generales de la empresa. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quiénes participarán y qué aportará cada uno.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate quiénes participarán y qué aportará cada uno y no sustituya este dato con información de otro apartado.'
-),
-(22,
-    '¿Qué forma jurídica y clasificación económica deben verificarse?',
-    'Para responder qué forma jurídica y clasificación económica deben verificarse, mencione los elementos indispensables para datos generales de la empresa y explique brevemente cada uno.',
-    '“Para datos generales de la empresa, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué forma jurídica y clasificación económica deben verificarse.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué forma jurídica y clasificación económica deben verificarse y no sustituya este dato con información de otro apartado.'
-),
--- Fortalezas 
-(24,
-    '¿Qué capacidades internas ayudan realmente a competir?',
-    'Para responder qué capacidades internas ayudan realmente a competir, mencione los elementos indispensables para fortalezas y explique brevemente cada uno.',
-    '“Las alternativas ofrecen un servicio básico; queda espacio para una opción con seguimiento, personalización y garantía clara.” En esta respuesta, el foco es: qué capacidades internas ayudan realmente a competir.',
-    'El cálculo debe ejecutarse con fórmulas deterministas y entradas aprobadas. La IA solo explica resultados; no reemplaza el motor financiero. Control específico: verifique que la respuesta trate qué capacidades internas ayudan realmente a competir y no sustituya este dato con información de otro apartado.'
-),
-(24,
-    '¿Qué evidencia demuestra cada fortaleza?',
-    'Para responder qué evidencia demuestra cada fortaleza, mencione los elementos indispensables para fortalezas y explique brevemente cada uno.',
-    '“En una prueba de dos semanas, 20 personas solicitaron información, 8 pidieron cotización y 4 realizaron una compra.” En esta respuesta, el foco es: qué evidencia demuestra cada fortaleza.',
-    'No generalice resultados si la muestra o el método no lo permiten. Registre sesgos, alcance y limitaciones. Control específico: verifique que la respuesta trate qué evidencia demuestra cada fortaleza y no sustituya este dato con información de otro apartado.'
-),
-(24,
-    '¿Cómo se aprovechará cada fortaleza?',
-    'Para explicar cómo se aprovechará cada fortaleza, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para fortalezas.',
-    '“Para fortalezas, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se aprovechará cada fortaleza.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se aprovechará cada fortaleza y no sustituya este dato con información de otro apartado.'
-),
---  Debilidades 
-(25,
-    '¿Qué limitaciones internas dificultan cumplir la propuesta?',
-    'Para responder qué limitaciones internas dificultan cumplir la propuesta, mencione los elementos indispensables para debilidades y explique brevemente cada uno.',
-    '“El principal riesgo es depender de un solo proveedor; se mitigará homologando una segunda alternativa.” En esta respuesta, el foco es: qué limitaciones internas dificultan cumplir la propuesta.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué limitaciones internas dificultan cumplir la propuesta y no sustituya este dato con información de otro apartado.'
-),
-(25,
-    '¿Qué consecuencia produce cada debilidad?',
-    'Para responder qué consecuencia produce cada debilidad, mencione los elementos indispensables para debilidades y explique brevemente cada uno.',
-    '“Para debilidades, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué consecuencia produce cada debilidad.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué consecuencia produce cada debilidad y no sustituya este dato con información de otro apartado.'
-),
-(25,
-    '¿Qué puede hacer la empresa para reducirla?',
-    'Para responder qué puede hacer la empresa para reducirla, mencione los elementos indispensables para debilidades y explique brevemente cada uno.',
-    '“Para debilidades, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué puede hacer la empresa para reducirla.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué puede hacer la empresa para reducirla y no sustituya este dato con información de otro apartado.'
-),
--- matriz MEFI
-(26,
-    '¿Qué fortalezas y debilidades son más determinantes?',
-    'Para responder qué fortalezas y debilidades son más determinantes, mencione los elementos indispensables para matriz MEFI y explique brevemente cada uno.',
-    '“Para matriz MEFI, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué fortalezas y debilidades son más determinantes.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué fortalezas y debilidades son más determinantes y no sustituya este dato con información de otro apartado.'
-),
-(26,
-    '¿Qué peso y calificación justificable tiene cada factor?',
-    'Para fundamentar qué peso y calificación justificable tiene cada factor, explique la causa y vincúlela con un beneficio, problema o evidencia del proyecto. Si es una opinión, márquela como hipótesis pendiente de validación.',
-    '“Para matriz MEFI, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué peso y calificación justificable tiene cada factor.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué peso y calificación justificable tiene cada factor y no sustituya este dato con información de otro apartado.'
-),
-(26,
-    '¿Qué significa el resultado y qué decisiones orienta?',
-    'Para responder qué significa el resultado y qué decisiones orienta, mencione los elementos indispensables para matriz MEFI y explique brevemente cada uno.',
-    '“Para matriz MEFI, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué significa el resultado y qué decisiones orienta.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué significa el resultado y qué decisiones orienta y no sustituya este dato con información de otro apartado.'
-),
--- Vision
-(28,
-    '¿Cómo desea que sea reconocida la empresa en un horizonte definido?',
-    'Para explicar cómo desea que sea reconocida la empresa en un horizonte definido, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para visión.',
-    '“Ser una empresa reconocida en mi región por su confiabilidad, innovación y aporte sostenible al 2030.” En esta respuesta, el foco es: cómo desea que sea reconocida la empresa en un horizonte definido.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo desea que sea reconocida la empresa en un horizonte definido y no sustituya este dato con información de otro apartado.'
-),
-(28,
-    '¿En qué mercado y por qué logro distintivo?',
-    'Para fundamentar en qué mercado y por qué logro distintivo, explique la causa y vincúlela con un beneficio, problema o evidencia del proyecto. Si es una opinión, márquela como hipótesis pendiente de validación.',
-    '“Ser una empresa reconocida en mi región por su confiabilidad, innovación y aporte sostenible al 2030.” En esta respuesta, el foco es: en qué mercado y por qué logro distintivo.',
-    'Verifique que la respuesta trate en qué mercado y por qué logro distintivo y no sustituya este dato con información de otro apartado.'
-),
-(28,
-    '¿Cómo se comprobará que la visión se alcanzó?',
-    'Para explicar cómo se comprobará que la visión se alcanzó, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para visión.',
-    '“Ser una empresa reconocida en mi región por su confiabilidad, innovación y aporte sostenible al 2030.” En esta respuesta, el foco es: cómo se comprobará que la visión se alcanzó.',
-    'Verifique que la respuesta trate cómo se comprobará que la visión se alcanzó y no sustituya este dato con información de otro apartado.'
+    '¿Qué resultado obtiene el negocio en la matriz MEFI?',
+    'El sistema calcula el peso ponderado de cada factor (peso × calificación), el subtotal de las fortalezas y de las debilidades y el total, y lo compara con el promedio de 2.50. Revise el resultado y su interpretación.',
+    '“La matriz MEFI da un total ponderado de 2.65, por encima del promedio de 2.50: la experiencia en repostería compensa las limitaciones de capital.”',
+    'La respuesta debe presentar el total ponderado calculado e interpretarlo frente al promedio de 2.50.'
 ),
 
--- Mision
+-- 2.3.1 Visión (nodo 23)
+(23,
+    '¿Cuál es la visión de la empresa?',
+    'Indique cómo quiere que sea reconocida la empresa en el futuro, en qué mercado y en qué plazo. Formato: un enunciado de una sola oración, con un horizonte de tiempo (por ejemplo, «al 2031»), sin explicarlo.',
+    '“Ser reconocida en cinco años como la pastelería de pedidos personalizados preferida por las familias de la provincia.”',
+    'La respuesta debe expresar una aspiración futura de la empresa. El plazo y el mercado son complementarios.'
+),
+
+-- 2.3.2 Misión (nodo 24)
+(24,
+    '¿Cuál es la misión de la empresa?',
+    'Indique a quién sirve la empresa, qué le ofrece y cómo crea valor para sus clientes. Formato: un enunciado de una o dos oraciones que diga qué hace la empresa, para quién y cómo, sin explicarlo.',
+    '“Elaborar tortas y postres personalizados para las familias del distrito, con insumos frescos y entregas puntuales, para que cada celebración sea única.”',
+    'La respuesta debe expresar el propósito actual de la empresa: a quién sirve y qué le ofrece.'
+),
+
+-- 2.3.3 Valores (nodo 25)
+(25,
+    '¿Qué valores guiarán a la empresa?',
+    'Mencione los valores principales y cómo se verá cada uno en el trabajo diario. Formato: una lista de valores, cada uno con una frase breve sobre cómo se aplica en el negocio.',
+    '“Puntualidad: entregar cada pedido a la hora acordada. Higiene: limpiar y desinfectar la cocina al final de cada jornada.”',
+    'La respuesta debe mencionar al menos un valor. Cómo se refleja en la conducta diaria es complementario.'
+),
+
+-- 2.3.4 Objetivo general (nodo 26)
+(26,
+    '¿Qué resultado general busca lograr el plan de negocio?',
+    'Indique en una frase el propósito principal del plan; por ejemplo, determinar la viabilidad de implementar el negocio en un lugar y periodo definidos. Formato: el objetivo general en una sola oración que empiece con un verbo en infinitivo (por ejemplo, «Determinar la viabilidad…»), sin explicarlo.',
+    '“Determinar la viabilidad comercial, técnica y económica de implementar una pastelería de pedidos personalizados en mi distrito.”',
+    'La respuesta debe expresar un único objetivo general, coherente con la idea de negocio.'
+),
+
+-- 2.3.5 Objetivos específicos (nodo 27)
+(27,
+    '¿Qué objetivos específicos tendrá el plan?',
+    'Indique los resultados concretos que el plan debe lograr, por ejemplo en mercado, operaciones, organización y finanzas. Cada objetivo debe empezar con un verbo en infinitivo. Formato: una lista de objetivos, cada uno en una oración que empiece con un verbo en infinitivo.',
+    '“Estimar la demanda de tortas personalizadas en el distrito; diseñar el proceso de producción; determinar la inversión y la rentabilidad del negocio.”',
+    'La respuesta debe plantear al menos dos objetivos específicos, cada uno con un verbo en infinitivo y coherentes con el objetivo general.'
+),
+(27,
+    '¿Con qué indicador, meta y plazo medirá cada objetivo?',
+    'Para cada objetivo específico, indique cómo medirá su cumplimiento (indicador), qué valor espera alcanzar (meta) y en qué plazo.',
+    '“Demanda: número de pedidos mensuales, meta de 120 pedidos al sexto mes. Rentabilidad: VAN positivo en un horizonte de cinco años.”',
+    'La respuesta debe indicar un indicador y una meta para al menos un objetivo. Las metas son decisiones del negocio, no datos externos.'
+),
+
+-- 2.4 Matriz FODA cruzada (nodo 28)
+(28,
+    '¿Cuáles son las principales fortalezas, debilidades, oportunidades y amenazas del negocio?',
+    'Mencione las fortalezas y debilidades (capacidades o limitaciones propias del negocio) y las oportunidades y amenazas (condiciones del entorno que lo favorecen o lo perjudican). Si ya identificó fortalezas y debilidades en la Matriz MEFI, úselas. Las oportunidades y amenazas se analizarán con más detalle en el capítulo III.',
+    '“Fortalezas: experiencia de cinco años en repostería y horno propio. Debilidades: capital de trabajo limitado y un solo horno. Oportunidades: crecimiento de las compras por redes sociales. Amenazas: alza del precio de los insumos e ingreso de pastelerías de cadena.”',
+    'La respuesta debe mencionar al menos una fortaleza, una debilidad, una oportunidad y una amenaza. Las fortalezas y debilidades deben ser internas del negocio, y las oportunidades y amenazas, externas. Los datos externos con cifras deben tener fuente.'
+),
+(28,
+    '¿Qué estrategias surgen al cruzar los factores de la FODA?',
+    'Combine fortalezas y debilidades con oportunidades y amenazas para proponer estrategias: FO (usar fortalezas para aprovechar oportunidades), FA (usar fortalezas para enfrentar amenazas), DO (superar debilidades aprovechando oportunidades) y DA (reducir debilidades y evitar amenazas).',
+    '“FO: usar la experiencia en diseño para captar clientes en redes sociales. DA: comprar insumos al por mayor con anticipación para reducir el efecto del alza de precios.”',
+    'La respuesta debe proponer al menos una estrategia en cada cuadrante (FO, FA, DO y DA), y cada estrategia debe nombrar el factor interno y el factor externo que cruza. La acción debe responder a ese factor externo: ante el alza del costo de la luz, informar las fechas libres no responde; reducir el consumo o ajustar el precio sí. Si falta un cuadrante o una estrategia no responde a su factor, indique cuál y pida corregirla.'
+),
+(28,
+    '¿Cuáles de esas estrategias son prioritarias y por qué?',
+    'Elija las estrategias que aplicará primero y explique por qué: su impacto, su costo o la facilidad para ejecutarlas.',
+    '“La prioridad es la estrategia FO de captación en redes sociales, porque tiene bajo costo y genera pedidos desde el primer mes.”',
+    'La respuesta debe priorizar al menos una estrategia y justificar la elección.'
+),
+
+-- 2.5 Ventaja competitiva (nodo 29)
 (29,
-    '¿A quién sirve la empresa y qué necesidad atiende?',
-    'Para precisar a quién sirve la empresa y qué necesidad atiende, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de misión. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: a quién sirve la empresa y qué necesidad atiende.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate a quién sirve la empresa y qué necesidad atiende y no sustituya este dato con información de otro apartado.'
+    '¿Qué ventaja del negocio sería difícil de copiar por la competencia?',
+    'Indique qué hará el negocio mejor o de forma distinta y por qué a la competencia le costaría imitarlo. A diferencia de la propuesta de valor, aquí importa que la ventaja se pueda sostener en el tiempo.',
+    '“Los diseños propios y el registro de las preferencias de cada cliente, construido pedido a pedido, permiten ofrecer una atención personalizada que una pastelería nueva no podría igualar de inmediato.”',
+    'La respuesta debe indicar una ventaja y por qué es difícil de imitar. Evite aceptar afirmaciones genéricas como “mejor calidad” sin sustento. Si en otra respuesta el tesista dijo que la competencia ya tiene ese mismo recurso (por ejemplo, locales o casas propias), no es difícil de imitar: pida que explique qué lo distingue de la competencia.'
 ),
-(29,
-    '¿Qué entrega y cómo crea valor?',
-    'Para explicar qué entrega y cómo crea valor, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para misión.',
-    '“Brindar soluciones útiles y confiables a nuestros clientes mediante atención cercana y procesos responsables.” En esta respuesta, el foco es: qué entrega y cómo crea valor.',
-    'Verifique que la respuesta trate qué entrega y cómo crea valor y no sustituya este dato con información de otro apartado.'
-),
-(29,
-    '¿Qué principios deben reflejarse en su actuación?',
-    'Para responder qué principios deben reflejarse en su actuación, mencione los elementos indispensables para misión y explique brevemente cada uno.',
-    '“Brindar soluciones útiles y confiables a nuestros clientes mediante atención cercana y procesos responsables.” En esta respuesta, el foco es: qué principios deben reflejarse en su actuación.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué principios deben reflejarse en su actuación y no sustituya este dato con información de otro apartado.'
-),
--- Valores 
+
+-- 2.6 Estrategias e indicadores de desempeño (nodo 30)
 (30,
-    '¿Qué valores son indispensables para operar?',
-    'Para responder qué valores son indispensables para operar, mencione los elementos indispensables para valores y explique brevemente cada uno.',
-    '“Puntualidad: confirmar plazos realistas, comunicar cambios y cumplir la fecha acordada.” En esta respuesta, el foco es: qué valores son indispensables para operar.',
-    'Verifique que la respuesta trate qué valores son indispensables para operar y no sustituya este dato con información de otro apartado.'
+    '¿Con qué indicadores y metas controlará las estrategias priorizadas?',
+    'Para cada estrategia priorizada en la FODA cruzada, indique cómo medirá su avance (indicador) y qué valor espera alcanzar (meta), con su plazo.',
+    '“Captación en redes sociales: pedidos recibidos por Instagram al mes, meta de 40 pedidos al cuarto mes.”',
+    'La respuesta debe indicar al menos un indicador con su meta para una estrategia priorizada.'
 ),
-(30,
-    '¿Qué conducta observable representa cada valor?',
-    'Para responder qué conducta observable representa cada valor, mencione los elementos indispensables para valores y explique brevemente cada uno.',
-    '“Puntualidad: confirmar plazos realistas, comunicar cambios y cumplir la fecha acordada.” En esta respuesta, el foco es: qué conducta observable representa cada valor.',
-    'Verifique que la respuesta trate qué conducta observable representa cada valor y no sustituya este dato con información de otro apartado.'
-),
-(30,
-    '¿Cómo se reforzará y evaluará cada conducta?',
-    'Para explicar cómo se reforzará y evaluará cada conducta, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para valores.',
-    '“Puntualidad: confirmar plazos realistas, comunicar cambios y cumplir la fecha acordada.” En esta respuesta, el foco es: cómo se reforzará y evaluará cada conducta.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se reforzará y evaluará cada conducta y no sustituya este dato con información de otro apartado.'
-),
--- Objetivo general y objetivos especificos
+
+-- 2.7 Responsabilidad social y sostenibilidad (nodo 31)
 (31,
-    '¿Qué resultado general busca conseguir el plan?',
-    'Para responder qué resultado general busca conseguir el plan, mencione los elementos indispensables para objetivo general y objetivos específicos y explique brevemente cada uno.',
-    '“Incrementar la recompra del 20 % al 30 % durante el primer año, medida mensualmente por el responsable comercial.” En esta respuesta, el foco es: qué resultado general busca conseguir el plan.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué resultado general busca conseguir el plan y no sustituya este dato con información de otro apartado.'
-),
-(32,
-    '¿Qué resultados concretos deben lograrse en mercado, operaciones y finanzas?',
-    'Para delimitar qué resultados concretos deben lograrse en mercado, operaciones y finanzas, use una descripción genérica o la ubicación confirmada por el usuario: “mi ciudad”, “mi región” o “la zona atendida”. Indique cobertura y restricciones.',
-    '“Incrementar la recompra del 20 % al 30 % durante el primer año, medida mensualmente por el responsable comercial.” En esta respuesta, el foco es: qué resultados concretos deben lograrse en mercado, operaciones y finanzas.',
-    'Verifique que la respuesta trate qué resultados concretos deben lograrse en mercado, operaciones y finanzas y no sustituya este dato con información de otro apartado.'
-),
-(32,
-    '¿Con qué indicador, meta, plazo y responsable se medirá cada resultado?',
-    'Para responder sobre con qué indicador, meta, plazo y responsable se medirá cada resultado, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en objetivo general y objetivos específicos.',
-    '“Incrementar la recompra del 20 % al 30 % durante el primer año, medida mensualmente por el responsable comercial.” En esta respuesta, el foco es: con qué indicador, meta, plazo y responsable se medirá cada resultado.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate con qué indicador, meta, plazo y responsable se medirá cada resultado y no sustituya este dato con información de otro apartado.'
-),
--- Foda y foda cruzado 
-
-(33,
-    '¿Qué factores internos y externos son prioritarios?',
-    'Para responder qué factores internos y externos son prioritarios, mencione los elementos indispensables para FODA y FODA cruzado y explique brevemente cada uno.  ',
-    '“Para FODA y FODA cruzado, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué factores internos y externos son prioritarios.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué factores internos y externos son prioritarios y no sustituya este dato con información de otro apartado.'
-),
-(34,
-    '¿Qué estrategias surgen de combinar F-O, F-A, D-O y D-A?',
-    'Para responder qué estrategias surgen de combinar F-O, F-A, D-O y D-A, mencione los elementos indispensables para FODA y FODA cruzado y explique brevemente cada uno.  ',
-    '“Para FODA y FODA cruzado, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué estrategias surgen de combinar F-O, F-A, D-O y D-A.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué estrategias surgen de combinar F-O, F-A, D-O y D-A y no sustituya este dato con información de otro apartado.'
-),
-(34,
-    '¿Cuáles son viables y prioritarias?',
-    'Para responder cuáles son viables y prioritarias, mencione los elementos indispensables para FODA y FODA cruzado y explique brevemente cada uno.',
-    '“Para FODA y FODA cruzado, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cuáles son viables y prioritarias.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuáles son viables y prioritarias y no sustituya este dato con información de otro apartado.'
+    '¿Qué compromisos sociales y ambientales asumirá el negocio?',
+    'Indique los compromisos del negocio con sus trabajadores, clientes, comunidad y medio ambiente; por ejemplo, condiciones laborales, manejo de residuos o apoyo a proveedores locales.',
+    '“Se usarán empaques reciclables, se comprarán insumos a productores locales y se donarán los productos del día que no se vendan.”',
+    'La respuesta debe indicar al menos un compromiso concreto que el negocio puede cumplir.'
 ),
 
--- Ventaja competitiva, estrategias e indicadores
+-- ==========================================================================
+-- CAPÍTULO III. ANÁLISIS DEL ENTORNO Y DEL MERCADO
+-- ==========================================================================
+
+-- 3.1.1 Factores políticos y legales (nodo 34)
+(34,
+    '¿Qué factores políticos y legales afectan al negocio?',
+    'Mencione las normas, permisos, políticas o decisiones públicas que influyen en el negocio e indique si cada una es una oportunidad o una amenaza. Indique la fuente de cada norma o dato.',
+    '“La exigencia de autorización sanitaria para vender alimentos elaborados (fuente: autoridad sanitaria) es una amenaza por el tiempo del trámite; los programas municipales de apoyo a emprendedores son una oportunidad.”',
+    'La respuesta debe mencionar al menos un factor político o legal y si es oportunidad o amenaza. No invente nombres ni números de normas; si el tesista no los da, el factor se menciona sin ellos.'
+),
+
+-- 3.1.2 Factores económicos (nodo 35)
 (35,
-    '¿Qué hará mejor o distinto de forma relevante para el cliente?',
-    'Para precisar qué hará mejor o distinto de forma relevante para el cliente, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de ventaja competitiva, estrategias e indicadores. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué hará mejor o distinto de forma relevante para el cliente.',
-    'Evite afirmaciones absolutas o promocionales sin comparación y evidencia. Explique cómo se demostrará la diferencia. Control específico: verifique que la respuesta trate qué hará mejor o distinto de forma relevante para el cliente y no sustituya este dato con información de otro apartado.'
+    '¿Qué factores económicos afectan al negocio?',
+    'Mencione las variables económicas que influyen en la demanda, los precios, los costos o el financiamiento (por ejemplo, inflación, ingresos de la población, tasas de interés, precios de insumos) e indique si cada una es una oportunidad o una amenaza, con su fuente.',
+    '“El alza del precio de la harina y el azúcar en el último año (fuente: institución estadística oficial) es una amenaza porque eleva los costos.”',
+    'La respuesta debe mencionar al menos un factor económico y si es oportunidad o amenaza. Las cifras deben tener fuente; sin fuente, el factor se menciona sin cifras.'
 ),
+
+-- 3.1.3 Factores sociales, culturales y demográficos (nodo 36)
 (36,
-    '¿Qué estrategias sostendrán esa ventaja?',
-    'Para responder qué estrategias sostendrán esa ventaja, mencione los elementos indispensables para ventaja competitiva, estrategias e indicadores y explique brevemente cada uno.',
-    '“Para ventaja competitiva, estrategias e indicadores, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué estrategias sostendrán esa ventaja.',
-    'Evite afirmaciones absolutas o promocionales sin comparación y evidencia. Explique cómo se demostrará la diferencia. Control específico: verifique que la respuesta trate qué estrategias sostendrán esa ventaja y no sustituya este dato con información de otro apartado.'
-),
-(36,
-    '¿Qué indicadores y metas permitirán controlar las estrategias?',
-    'Para responder qué indicadores y metas permitirán controlar las estrategias, mencione los elementos indispensables para ventaja competitiva, estrategias e indicadores y explique brevemente cada uno.',
-    '“Incrementar la recompra del 20 % al 30 % durante el primer año, medida mensualmente por el responsable comercial.” En esta respuesta, el foco es: qué indicadores y metas permitirán controlar las estrategias.',
-    'El cálculo debe ejecutarse con fórmulas deterministas y entradas aprobadas. La IA solo explica resultados; no reemplaza el motor financiero. Control específico: verifique que la respuesta trate qué indicadores y metas permitirán controlar las estrategias y no sustituya este dato con información de otro apartado.'
+    '¿Qué factores sociales, culturales y demográficos afectan al negocio?',
+    'Mencione cambios en la población, hábitos, costumbres, valores o preferencias que influyen en la demanda e indique si cada uno es una oportunidad o una amenaza, con su fuente cuando se trate de datos.',
+    '“La costumbre de celebrar cumpleaños en casa con una torta personalizada es una oportunidad; la tendencia a reducir el consumo de azúcar es una amenaza.”',
+    'La respuesta debe mencionar al menos un factor social, cultural o demográfico y si es oportunidad o amenaza. Los datos con cifras deben tener fuente.'
 ),
 
--- CAPITYULO III
--- factores politicos y legales 
-(39,
-    '¿Qué normas, permisos o decisiones públicas afectan el negocio?',
-    'Para responder qué normas, permisos o decisiones públicas afectan el negocio, mencione los elementos indispensables para factores políticos y legales y explique brevemente cada uno.',
-    '“Para factores políticos y legales, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué normas, permisos o decisiones públicas afectan el negocio.',
-    'Verifique que la respuesta trate qué normas, permisos o decisiones públicas afectan el negocio y no sustituya este dato con información de otro apartado.'
-),
-(39,
-    '¿Cómo representan una oportunidad o amenaza?',
-    'Para explicar cómo representan una oportunidad o amenaza, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para factores políticos y legales.',
-    '“Para factores políticos y legales, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo representan una oportunidad o amenaza.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo representan una oportunidad o amenaza y no sustituya este dato con información de otro apartado.'
-),
-(39,
-    '¿Qué acción debe adoptar la empresa?',
-    'Para responder qué acción debe adoptar la empresa, mencione los elementos indispensables para factores políticos y legales y explique brevemente cada uno.',
-    '“Para factores políticos y legales, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué acción debe adoptar la empresa.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué acción debe adoptar la empresa y no sustituya este dato con información de otro apartado.'
+-- 3.1.4 Factores tecnológicos (nodo 37)
+(37,
+    '¿Qué factores tecnológicos afectan al negocio?',
+    'Mencione las tecnologías que cambian el sector o que el negocio puede aprovechar (equipos, aplicaciones, medios de pago, comercio electrónico) e indique si cada una es una oportunidad o una amenaza.',
+    '“El uso extendido de pagos por aplicativos y de pedidos por WhatsApp es una oportunidad para vender sin un local grande.”',
+    'La respuesta debe mencionar al menos un factor tecnológico y si es oportunidad o amenaza.'
 ),
 
--- factores economicos 
-(40,
-    '¿Qué variables económicas afectan demanda, precios, costos o financiamiento?',
-    'Para responder sobre qué variables económicas afectan demanda, precios, costos o financiamiento, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en factores económicos.',
-    '“El precio preliminar será de S/ 80 por unidad, sujeto a costo, personalización y validación con clientes.” En esta respuesta, el foco es: qué variables económicas afectan demanda, precios, costos o financiamiento.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué variables económicas afectan demanda, precios, costos o financiamiento y no sustituya este dato con información de otro apartado.'
+-- 3.1.5 Factores ambientales (nodo 38)
+(38,
+    '¿Qué factores ambientales afectan al negocio?',
+    'Mencione las condiciones ambientales o las exigencias de cuidado del ambiente que influyen en el negocio (clima, residuos, uso de recursos, preferencia por productos sostenibles) e indique si cada una es una oportunidad o una amenaza.',
+    '“La preferencia de los clientes por empaques reciclables es una oportunidad; las restricciones municipales al uso de plásticos son una amenaza si no se adapta el empaque.”',
+    'La respuesta debe mencionar al menos un factor ambiental y si es oportunidad o amenaza.'
 ),
-(40,
-    '¿Cuál es su tendencia y fuente?',
-    'Para responder cuál es su tendencia y fuente, mencione los elementos indispensables para factores económicos y explique brevemente cada uno.',
-    '“Para factores económicos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cuál es su tendencia y fuente.',
-    'Verifique que la respuesta trate cuál es su tendencia y fuente y no sustituya este dato con información de otro apartado.'
-),
-(40,
-    '¿Qué escenario económico usará el plan?',
-    'Para responder qué escenario económico usará el plan, mencione los elementos indispensables para factores económicos y explique brevemente cada uno.',
-    '“Para factores económicos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué escenario económico usará el plan.',
-    'Verifique que la respuesta trate qué escenario económico usará el plan y no sustituya este dato con información de otro apartado.'
-),
- -- fcatores sociales ,  culturales y demografocos 
-  (41,
-    '¿Qué cambios sociales o demográficos influyen en la demanda?',
-    'Para responder qué cambios sociales o demográficos influyen en la demanda, mencione los elementos indispensables para factores sociales, culturales y demográficos y explique brevemente cada uno.',
-    '“La proyección parte de 40 ventas mensuales, precio promedio de S/ 80 y crecimiento sujeto a capacidad y evidencia.” En esta respuesta, el foco es: qué cambios sociales o demográficos influyen en la demanda.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué cambios sociales o demográficos influyen en la demanda y no sustituya este dato con información de otro apartado.'
-),
+
+-- 3.2.1.1 Clientes (nodo 41)
 (41,
-    '¿Qué hábitos, valores o preferencias son relevantes?',
-    'Para responder qué hábitos, valores o preferencias son relevantes, mencione los elementos indispensables para factores sociales, culturales y demográficos y explique brevemente cada uno.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: qué hábitos, valores o preferencias son relevantes.',
-    'El cálculo debe ejecutarse con fórmulas deterministas y entradas aprobadas. La IA solo explica resultados; no reemplaza el motor financiero. Control específico: verifique que la respuesta trate qué hábitos, valores o preferencias son relevantes y no sustituya este dato con información de otro apartado.'
-),
-(41,
-    '¿Cómo se adaptará la oferta y comunicación?',
-    'Para explicar cómo se adaptará la oferta y comunicación, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para factores sociales, culturales y demográficos.',
-    '“Para factores sociales, culturales y demográficos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se adaptará la oferta y comunicación.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se adaptará la oferta y comunicación y no sustituya este dato con información de otro apartado.'
+    '¿Qué poder de negociación tienen los clientes frente al negocio?',
+    'Explique si los clientes pueden imponer condiciones o precios: cuántos son, qué tan fácil les resulta cambiar de proveedor y qué tan sensibles son al precio. Concluya si su poder es alto, medio o bajo.',
+    '“El poder de los clientes es medio: hay muchas pastelerías, pero el cliente que busca un diseño personalizado tiene pocas opciones.”',
+    'La respuesta debe concluir el nivel de poder de los clientes (alto, medio o bajo) y explicar por qué.'
 ),
 
--- factopres tecnologicos 
+-- 3.2.1.2 Competidores (nodo 42)
 (42,
-    '¿Qué tecnología necesita el negocio y qué tecnología cambia el sector?',
-    'Para responder qué tecnología necesita el negocio y qué tecnología cambia el sector, mencione los elementos indispensables para factores tecnológicos y explique brevemente cada uno.',
-    '“Para factores tecnológicos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué tecnología necesita el negocio y qué tecnología cambia el sector.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué tecnología necesita el negocio y qué tecnología cambia el sector y no sustituya este dato con información de otro apartado.'
+    '¿Quiénes son sus competidores directos e indirectos?',
+    'Mencione los negocios que ofrecen lo mismo (directos) o que satisfacen la misma necesidad de otra forma (indirectos), con lo que ofrecen, su canal de venta y su reputación.',
+    '“Directos: dos pastelerías del distrito que venden tortas estándar. Indirectos: supermercados que venden tortas listas y reposteras que venden por redes sociales.”',
+    'La respuesta debe identificar al menos un competidor directo. No invente nombres de negocios que el tesista no haya mencionado.'
 ),
 (42,
-    '¿Qué costo, madurez y adopción tiene?',
-    'Para responder sobre qué costo, madurez y adopción tiene, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en factores tecnológicos.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué costo, madurez y adopción tiene.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué costo, madurez y adopción tiene y no sustituya este dato con información de otro apartado.'
+    '¿En qué son fuertes y en qué son débiles sus competidores frente a su negocio?',
+    'Compare a sus competidores principales con su negocio: qué hacen mejor y qué hacen peor.',
+    '“Las pastelerías del distrito tienen local amplio y marca conocida, pero no aceptan pedidos personalizados con menos de una semana de anticipación.”',
+    'La respuesta debe indicar al menos una fortaleza y una debilidad de los competidores.'
 ),
 (42,
-    '¿Qué riesgo de falla, seguridad u obsolescencia existe?',
-    'Para responder qué riesgo de falla, seguridad u obsolescencia existe, mencione los elementos indispensables para factores tecnológicos y explique brevemente cada uno.',
-    '“El principal riesgo es depender de un solo proveedor; se mitigará homologando una segunda alternativa.” En esta respuesta, el foco es: qué riesgo de falla, seguridad u obsolescencia existe.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué riesgo de falla, seguridad u obsolescencia existe y no sustituya este dato con información de otro apartado.'
+    '¿Qué precios cobran sus competidores principales?',
+    'Indique los precios de los productos o servicios comparables de sus competidores principales y cómo obtuvo cada dato (visita, consulta, página web, catálogo). Este dato se usará para sustentar su precio.',
+    '“Una torta para 20 personas cuesta entre S/ 90 y S/ 120 en las pastelerías del distrito, según la consulta realizada en cada local.”',
+    'La respuesta debe indicar al menos un precio de un competidor y cómo se obtuvo.'
 ),
 
--- factores ambientales 
+-- 3.2.1.3 Proveedores (nodo 43)
 (43,
-    '¿Qué factores ambientales afectan demanda u operación?',
-    'Para responder qué factores ambientales afectan demanda u operación, mencione los elementos indispensables para factores ambientales y explique brevemente cada uno.',
-    '“La proyección parte de 40 ventas mensuales, precio promedio de S/ 80 y crecimiento sujeto a capacidad y evidencia.” En esta respuesta, el foco es: qué factores ambientales afectan demanda u operación.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué factores ambientales afectan demanda u operación y no sustituya este dato con información de otro apartado.'
-),
-(43,
-    '¿Qué recursos, residuos o impactos genera el negocio?',
-    'Para responder qué recursos, residuos o impactos genera el negocio, mencione los elementos indispensables para factores ambientales y explique brevemente cada uno.',
-    '“Se cuenta con conocimientos técnicos y una computadora; faltan equipos operativos y capital de trabajo.” En esta respuesta, el foco es: qué recursos, residuos o impactos genera el negocio.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué recursos, residuos o impactos genera el negocio y no sustituya este dato con información de otro apartado.'
-),
-(43,
-    '¿Qué medidas preventivas o sostenibles aplicará?',
-    'Para responder qué medidas preventivas o sostenibles aplicará, mencione los elementos indispensables para factores ambientales y explique brevemente cada uno.',
-    '“Para factores ambientales, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué medidas preventivas o sostenibles aplicará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué medidas preventivas o sostenibles aplicará y no sustituya este dato con información de otro apartado.'
+    '¿Qué poder de negociación tienen los proveedores de sus insumos críticos?',
+    'Explique si los proveedores pueden imponer precios o condiciones: cuántos ofrecen los insumos críticos y qué tan difícil sería cambiar de proveedor. Concluya si su poder es alto, medio o bajo.',
+    '“El poder de los proveedores es bajo: hay varios mayoristas de insumos de repostería en la ciudad y cambiar de uno a otro no tiene costo.”',
+    'La respuesta debe concluir el nivel de poder de los proveedores (alto, medio o bajo) y explicar por qué.'
 ),
 
+-- 3.2.1.4 Productos sustitutos (nodo 44)
+(44,
+    '¿Qué productos o servicios puede usar el cliente en lugar del suyo?',
+    'Mencione las alternativas que satisfacen la misma necesidad de otra forma, qué ventaja tienen y qué tan fácil le resulta al cliente cambiarse a ellas. Concluya si la amenaza de sustitutos es alta, media o baja.',
+    '“Los postres de supermercado y las tortas caseras son sustitutos; la amenaza es media porque son más baratos, pero no se personalizan.”',
+    'La respuesta debe mencionar al menos un sustituto y concluir el nivel de amenaza.'
+),
 
-
--- Cinco fuerzas de porter 
+-- 3.2.1.5 Nuevos competidores (nodo 45)
 (45,
-    '¿Qué factores determinan cada fuerza competitiva?',
-    'Para responder qué factores determinan cada fuerza competitiva, mencione los elementos indispensables para cinco fuerzas de Porter y explique brevemente cada uno.',
-    '“Las alternativas ofrecen un servicio básico; queda espacio para una opción con seguimiento, personalización y garantía clara.” En esta respuesta, el foco es: qué factores determinan cada fuerza competitiva.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué factores determinan cada fuerza competitiva y no sustituya este dato con información de otro apartado.'
-),
-(45,
-    '¿Qué peso y calificación obtiene cada factor?',
-    'Para responder qué peso y calificación obtiene cada factor, mencione los elementos indispensables para cinco fuerzas de Porter y explique brevemente cada uno.',
-    '“Para cinco fuerzas de Porter, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué peso y calificación obtiene cada factor.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué peso y calificación obtiene cada factor y no sustituya este dato con información de otro apartado.'
-),
-(45,
-    '¿Qué muestra el resultado sobre el atractivo del sector?',
-    'Para responder qué muestra el resultado sobre el atractivo del sector, mencione los elementos indispensables para cinco fuerzas de Porter y explique brevemente cada uno.',
-    '“Se aplicará una encuesta breve al segmento definido y entrevistas para comprender razones y objeciones.” En esta respuesta, el foco es: qué muestra el resultado sobre el atractivo del sector.',
-    'No generalice resultados si la muestra o el método no lo permiten. Registre sesgos, alcance y limitaciones. Control específico: verifique que la respuesta trate qué muestra el resultado sobre el atractivo del sector y no sustituya este dato con información de otro apartado.'
+    '¿Qué tan fácil es que ingresen nuevos competidores al mercado?',
+    'Explique qué barreras dificultan o facilitan la entrada de nuevos negocios: inversión necesaria, permisos, experiencia, acceso a clientes o a proveedores. Concluya si la amenaza de nuevos competidores es alta, media o baja.',
+    '“La amenaza es alta: la inversión para vender tortas por redes sociales es baja y no se necesita un local para empezar.”',
+    'La respuesta debe mencionar al menos una barrera de entrada y concluir el nivel de amenaza.'
 ),
 
--- Clientes
+-- 3.2.2 Matriz MEFE (nodo 46)
 (46,
-    '¿Quiénes son los clientes principales y qué tan concentradas están las compras?',
-    'Para precisar quiénes son los clientes principales y qué tan concentradas están las compras, identifique al tipo de cliente concreto e indique si las ventas dependen de pocos compradores grandes o de muchos compradores pequeños dentro de clientes. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“Las ventas se reparten entre muchos consumidores finales de mi ciudad; ningún cliente representa más del 5 % de los pedidos mensuales.” En esta respuesta, el foco es: quiénes son los clientes principales y qué tan concentradas están las compras.',
-    'No use porcentajes sin periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate quiénes son los clientes principales y qué tan concentradas están las compras y no sustituya este dato con información de otro apartado.'
+    '¿Qué peso le asigna a cada oportunidad y amenaza clave?',
+    'Seleccione las oportunidades y amenazas más importantes del análisis del entorno y asigne a cada una un peso entre 0 y 1 según su importancia para el éxito en el sector. Indique cuáles son oportunidades y cuáles amenazas. La suma de todos los pesos debe ser 1.',
+    '“Oportunidades: crecimiento de las compras por redes sociales, 0.25; ausencia de pastelerías personalizadas, 0.20. Amenazas: alza de insumos, 0.30; ingreso de cadenas, 0.25.”',
+    'La respuesta debe asignar un peso a cada factor y los pesos deben sumar 1. El sistema verificará la suma.'
 ),
 (46,
-    '¿Qué tan fácil les resulta cambiar de proveedor y cuánto influye el precio en su decisión?',
-    'Para responder qué tan fácil les resulta cambiar de proveedor y cuánto influye el precio en su decisión, mencione el costo de cambio, la información que tienen para comparar y la sensibilidad al precio. Indique si el dato es real, observado o estimado, y anote la fuente o supuesto utilizado en clientes.',
-    '“El cliente puede comparar opciones por Internet y cambiar sin costo; sin embargo, valora la puntualidad y acepta pagar un poco más por una entrega confiable.” En esta respuesta, el foco es: qué tan fácil les resulta cambiar de proveedor y cuánto influye el precio en su decisión.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué tan fácil les resulta cambiar de proveedor y cuánto influye el precio en su decisión y no sustituya este dato con información de otro apartado.'
+    '¿Qué calificación de 1 a 4 le da a la respuesta del negocio ante cada factor?',
+    'Califique qué tan bien responde el negocio a cada oportunidad o amenaza: 4 = respuesta superior, 3 = arriba del promedio, 2 = promedio, 1 = deficiente. Explique brevemente cada calificación. El total ponderado lo calcula el sistema.',
+    '“Alza de insumos: 2, porque se comprará al por mayor pero no hay contratos de precio fijo.”',
+    'La respuesta debe calificar cada factor con un valor de 1 a 4.'
 ),
 (46,
-    '¿Qué poder de negociación tienen los clientes y cómo lo gestionará la empresa?',
-    'Para responder qué poder de negociación tienen los clientes y cómo lo gestionará la empresa, califique el poder como bajo, medio o alto, explique los factores que lo determinan y describa las acciones concretas que aplicará la empresa para clientes.',
-    '“El poder de negociación de los clientes es medio: hay alternativas disponibles, pero pocas ofrecen personalización; se fidelizará con seguimiento posventa y beneficios por recompra.” En esta respuesta, el foco es: qué poder de negociación tienen los clientes y cómo lo gestionará la empresa.',
-    'La calificación debe sustentarse en los factores descritos y ser coherente con el análisis de las demás fuerzas. Control específico: verifique que la respuesta trate qué poder de negociación tienen los clientes y cómo lo gestionará la empresa y no sustituya este dato con información de otro apartado.'
+    '¿Qué resultado obtiene el negocio en la matriz MEFE?',
+    'El sistema calcula el peso ponderado de cada factor (peso × calificación), el subtotal de las oportunidades y de las amenazas y el total, y lo compara con el promedio de 2.50. Revise el resultado y su interpretación.',
+    '“La matriz MEFE da un total ponderado de 2.45, por debajo del promedio de 2.50: el negocio debe prepararse mejor frente al alza de los insumos.”',
+    'La respuesta debe presentar el total ponderado calculado e interpretarlo frente al promedio de 2.50.'
 ),
 
--- Competidores\
-(47,
-    '¿Quiénes compiten directa e indirectamente?',
-    'Para precisar quiénes compiten directa e indirectamente, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de competidores. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quiénes compiten directa e indirectamente.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate quiénes compiten directa e indirectamente y no sustituya este dato con información de otro apartado.'
-),
-(47,
-    '¿Qué ofrecen, a qué precio, por qué canal y con qué reputación?',
-    'Para responder sobre qué ofrecen, a qué precio, por qué canal y con qué reputación, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en competidores.',
-    '“Ofreceré productos personalizados por pedido, con opciones estándar y premium, mediante atención presencial y digital.” En esta respuesta, el foco es: qué ofrecen, a qué precio, por qué canal y con qué reputación.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué ofrecen, a qué precio, por qué canal y con qué reputación y no sustituya este dato con información de otro apartado.'
-),
-(47,
-    '¿En qué son fuertes, débiles y dónde queda espacio?',
-    'Para delimitar en qué son fuertes, débiles y dónde queda espacio, use una descripción genérica o la ubicación confirmada por el usuario: “mi ciudad”, “mi región” o “la zona atendida”. Indique cobertura y restricciones.',
-    '“El negocio funcionará en mi ciudad y atenderá inicialmente las zonas cercanas mediante recojo y entrega programada.” En esta respuesta, el foco es: en qué son fuertes, débiles y dónde queda espacio.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate en qué son fuertes, débiles y dónde queda espacio y no sustituya este dato con información de otro apartado.'
-),
-
--- Proveedores 
+-- 3.3.1 Mercado meta y segmentación (nodo 48)
 (48,
-    '¿Cuántos proveedores ofrecen los insumos críticos y qué tan concentrado está ese mercado?',
-    'Para precisar cuántos proveedores ofrecen los insumos críticos y qué tan concentrado está ese mercado, indique si existen muchos o pocos proveedores en el sector y si alguno domina la oferta. No detalle el proveedor elegido ni sus condiciones de compra.',
-    '“El insumo principal es ofrecido por al menos seis distribuidores en la región; ninguno concentra la mayor parte del mercado.” En esta respuesta, el foco es: cuántos proveedores ofrecen los insumos críticos y qué tan concentrado está ese mercado.',
-    'Distinga datos verificados de estimaciones. Control específico: verifique que la respuesta trate cuántos proveedores ofrecen los insumos críticos y qué tan concentrado está ese mercado y no sustituya este dato con información de otro apartado.'
+    '¿Cuál es el mercado meta del negocio?',
+    'Delimite el mercado que analizará: la zona geográfica y el tipo de cliente al que se dirige.',
+    '“Familias con hijos que viven en el distrito y celebran cumpleaños en casa.”',
+    'La respuesta debe delimitar una zona geográfica y un tipo de cliente.'
 ),
 (48,
-    '¿Qué costo o dificultad implica cambiar de proveedor en el sector?',
-    'Para responder qué costo o dificultad implica cambiar de proveedor en el sector, mencione si los insumos son estándar o diferenciados, si hay contratos, adaptaciones técnicas o tiempos de prueba que encarecen el cambio dentro de proveedores.',
-    '“Los insumos son estándar y pueden cambiarse sin costo; solo el material importado requiere pedidos anticipados y pruebas de calidad.” En esta respuesta, el foco es: qué costo o dificultad implica cambiar de proveedor en el sector.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué costo o dificultad implica cambiar de proveedor en el sector y no sustituya este dato con información de otro apartado.'
-),
-(48,
-    '¿Qué poder de negociación tienen los proveedores y cómo afecta al sector?',
-    'Para responder qué poder de negociación tienen los proveedores y cómo afecta al sector, califique el poder como bajo, medio o alto y explique los factores que lo determinan dentro de proveedores.',
-    '“El poder de negociación de los proveedores es bajo: hay varias alternativas y los insumos son estándar, por lo que no pueden imponer precios.” En esta respuesta, el foco es: qué poder de negociación tienen los proveedores y cómo afecta al sector.',
-    'La calificación debe sustentarse en los factores descritos y ser coherente con el análisis de las demás fuerzas. Control específico: verifique que la respuesta trate qué poder de negociación tienen los proveedores y cómo afecta al sector y no sustituya este dato con información de otro apartado.'
+    '¿Con qué criterios segmentará ese mercado?',
+    'Indique los criterios que usará para dividir el mercado en grupos (por ejemplo, edad, nivel de ingresos, ubicación, hábitos de compra) y qué segmento priorizará.',
+    '“Por nivel socioeconómico y por frecuencia de celebraciones; se priorizarán las familias de nivel medio que celebran al menos tres cumpleaños al año.”',
+    'La respuesta debe indicar al menos un criterio de segmentación y el segmento priorizado.'
 ),
 
--- productos sustitutos
+-- 3.3.2 Método de investigación (nodo 49)
 (49,
-    '¿Qué puede usar el cliente en lugar de la oferta?',
-    'Para precisar qué puede usar el cliente en lugar de la oferta, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de productos sustitutos. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué puede usar el cliente en lugar de la oferta.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate qué puede usar el cliente en lugar de la oferta y no sustituya este dato con información de otro apartado.'
+    '¿Qué necesita averiguar con la investigación de mercado?',
+    'Indique qué información necesita obtener de sus posibles clientes; por ejemplo, su interés en comprar, la frecuencia de compra, el precio que pagarían y lo que más valoran.',
+    '“Averiguar cuántas familias comprarían una torta personalizada, cada cuánto la comprarían y cuánto estarían dispuestas a pagar.”',
+    'La respuesta debe indicar al menos un aspecto concreto que la investigación busca averiguar.'
 ),
 (49,
-    '¿Qué ventaja y costo de cambio tiene cada sustituto?',
-    'Para responder sobre qué ventaja y costo de cambio tiene cada sustituto, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en productos sustitutos.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué ventaja y costo de cambio tiene cada sustituto.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué ventaja y costo de cambio tiene cada sustituto y no sustituya este dato con información de otro apartado.'
-),
-(49,
-    '¿Cómo responderá la empresa?',
-    'Para explicar cómo responderá la empresa, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para productos sustitutos.',
-    '“Para productos sustitutos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo responderá la empresa.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo responderá la empresa y no sustituya este dato con información de otro apartado.'
+    '¿Qué método y técnica usará para la investigación?',
+    'Indique el enfoque (cuantitativo, cualitativo o mixto), la técnica (encuesta, entrevista, observación, prueba de venta) y cómo cuidará la calidad de los datos y el consentimiento de los participantes.',
+    '“Enfoque cuantitativo, con una encuesta presencial y en línea a familias del distrito; se explicará el propósito de la encuesta y se pedirá su consentimiento.”',
+    'La respuesta debe indicar el método o la técnica de investigación.'
 ),
 
--- nuevos competidopres 
+-- 3.3.3 Población y muestra (nodo 50)
 (50,
-    '¿Qué tan fácil es ingresar al mercado?',
-    'Para delimitar qué tan fácil es ingresar al mercado, use una descripción genérica o la ubicación confirmada por el usuario: “mi ciudad”, “mi región” o “la zona atendida”. Indique cobertura y restricciones.',
-    '“Para nuevos competidores, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué tan fácil es ingresar al mercado.',
-    'Verifique que la respuesta trate qué tan fácil es ingresar al mercado y no sustituya este dato con información de otro apartado.'
+    '¿Cuál es la población de estudio y cuántos la conforman?',
+    'Indique a quiénes estudiará y cuántos son, con la fuente del dato (por ejemplo, un censo, un registro municipal o un informe institucional).',
+    '“Hogares del distrito con hijos menores de 12 años; según el censo nacional más reciente, son 8 500 hogares.”',
+    'La respuesta debe indicar quiénes forman la población. Si da una cifra, debe tener su fuente; sin fuente, la cifra no se usa.'
 ),
 (50,
-    '¿Qué barreras, capacidades o regulaciones influyen?',
-    'Para responder qué barreras, capacidades o regulaciones influyen, mencione los elementos indispensables para nuevos competidores y explique brevemente cada uno.',
-    '“El principal riesgo es depender de un solo proveedor; se mitigará homologando una segunda alternativa.” En esta respuesta, el foco es: qué barreras, capacidades o regulaciones influyen.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué barreras, capacidades o regulaciones influyen y no sustituya este dato con información de otro apartado.'
+    '¿Qué nivel de confianza y margen de error usará para calcular la muestra?',
+    'Indique el nivel de confianza (por ejemplo, 95 %), el margen de error (por ejemplo, 5 %) y el tipo de muestreo. Si un estudio previo da la proporción esperada (p), indíquela; si no, se usa 50 %. El sistema calculará el tamaño de la muestra con la población indicada.',
+    '“Nivel de confianza del 95 %, margen de error del 5 % y muestreo aleatorio simple.”',
+    'La respuesta debe indicar el nivel de confianza y el margen de error, con cifras, y el tipo de muestreo.'
 ),
 (50,
-    '¿Qué defensa legítima puede construir la empresa?',
-    'Para responder qué defensa legítima puede construir la empresa, mencione los elementos indispensables para nuevos competidores y explique brevemente cada uno.',
-    '“Para nuevos competidores, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué defensa legítima puede construir la empresa.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué defensa legítima puede construir la empresa y no sustituya este dato con información de otro apartado.'
+    '¿Cuál es el tamaño de la muestra?',
+    'El sistema calcula el tamaño de la muestra con la fórmula para poblaciones finitas, con la población, el nivel de confianza y el margen de error indicados. Revise el resultado y su interpretación.',
+    '“Con una población de 8 500 hogares, un nivel de confianza del 95 % y un margen de error del 5 %, la muestra es de 368 hogares.”',
+    'La respuesta debe presentar el tamaño de la muestra calculado con los datos indicados.'
 ),
 
--- matriz MEFE
+-- 3.3.4 Instrumento de recolección (nodo 51)
 (51,
-    '¿Cuáles son las oportunidades y amenazas prioritarias?',
-    'Para responder sobre cuáles son las oportunidades y amenazas prioritarias, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en matriz mefe.',
-    '“Para matriz mefe, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cuáles son las oportunidades y amenazas prioritarias.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuáles son las oportunidades y amenazas prioritarias y no sustituya este dato con información de otro apartado.'
+    '¿Qué preguntas incluirá el instrumento de recolección?',
+    'Indique las preguntas principales del cuestionario o de la guía de entrevista, en especial las que miden la necesidad, la frecuencia de compra y el precio que pagarían. Si hizo una prueba piloto, indíquelo. Puede adjuntar el instrumento.',
+    '“¿Con qué frecuencia compra tortas para celebraciones? ¿Compraría una torta personalizada por pedido? ¿Cuánto estaría dispuesto a pagar por una torta para 20 personas?”',
+    'La respuesta debe incluir las preguntas principales del instrumento.'
 ),
-(51,
-    '¿Qué importancia y capacidad de respuesta tiene cada una?',
-    'Para responder qué importancia y capacidad de respuesta tiene cada una, mencione los elementos indispensables para matriz mefe y explique brevemente cada uno.',
-    '“Para matriz mefe, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué importancia y capacidad de respuesta tiene cada una.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué importancia y capacidad de respuesta tiene cada una y no sustituya este dato con información de otro apartado.'
+
+-- 3.3.5 Resultados (nodo 52)
+(52,
+    '¿Cuántas respuestas válidas obtuvo, y cuándo y dónde aplicó el instrumento?',
+    'Indique el número de respuestas válidas, las fechas y los lugares o medios en que aplicó el instrumento, y si descartó respuestas incompletas.',
+    '“Se obtuvieron 368 respuestas válidas entre el 3 y el 15 de marzo, de forma presencial en el mercado del distrito y por un formulario en línea; se descartaron 12 respuestas incompletas.”',
+    'La respuesta debe indicar el número de respuestas válidas.'
 ),
-(51,
-    '¿Qué significa el puntaje y qué acciones prioriza?',
-    'Para responder qué significa el puntaje y qué acciones prioriza, mencione los elementos indispensables para matriz mefe y explique brevemente cada uno.',
-    '“Para matriz mefe, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué significa el puntaje y qué acciones prioriza.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué significa el puntaje y qué acciones prioriza y no sustituya este dato con información de otro apartado.'
+(52,
+    '¿Cuáles son los principales resultados de la investigación?',
+    'Presente los resultados más relevantes con su porcentaje y su base (sobre cuántas respuestas), por ejemplo, el interés en comprar o lo que más valoran los clientes.',
+    '“El 72 % de los 368 encuestados compraría una torta personalizada por pedido; lo que más valoran es el diseño (45 %) y la puntualidad (30 %).”',
+    'La respuesta debe presentar resultados con su base. No generalice los resultados más allá de quienes respondieron.'
 ),
--- mercado meta 
+(52,
+    '¿Qué disposición de pago y frecuencia de compra mostraron los encuestados?',
+    'Indique cuánto están dispuestos a pagar los encuestados y con qué frecuencia comprarían, con el porcentaje y la base de cada resultado. Indique también, con cifras, cuántas unidades compra un cliente y cada cuánto (por ejemplo, 2 vasos por semana o 3 tortas al año): con ese dato se calcula la demanda en unidades.',
+    '“El 58 % pagaría entre S/ 80 y S/ 100 por una torta para 20 personas; en promedio, cada cliente compraría 3 tortas al año.”',
+    'La respuesta debe indicar la disposición de pago o la frecuencia de compra, con su base. Si la investigación no midió alguno de los dos, debe indicarse.'
+),
+
+-- 3.3.6 Tamaño de mercado y demanda (nodo 53)
 (53,
-    '¿Qué mercado geográfico y tipo de cliente analizará?',
-    'Para precisar qué mercado geográfico y tipo de cliente analizará, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de mercado meta. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué mercado geográfico y tipo de cliente analizará.',
-    'Verifique que la respuesta trate qué mercado geográfico y tipo de cliente analizará y no sustituya este dato con información de otro apartado.'
+    '¿Cuál es el mercado potencial y de qué fuente proviene el dato?',
+    'Indique el total de personas, hogares o empresas que podrían necesitar su producto o servicio en la zona definida, con su fuente. Si tiene un rango, indique el valor que usará en los cálculos.',
+    '“El mercado potencial son los 8 500 hogares con hijos menores de 12 años del distrito, según el censo nacional más reciente.”',
+    'La respuesta debe indicar el mercado potencial como una sola cifra (no un rango) con su fuente. Sin fuente, la cifra no se usa.'
 ),
 (53,
-    '¿Qué filtros permiten delimitarlo y localizarlo?',
-    'Para responder qué filtros permiten delimitarlo y localizarlo, mencione los elementos indispensables para mercado meta y explique brevemente cada uno.',
-    '“Para mercado meta, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué filtros permiten delimitarlo y localizarlo.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué filtros permiten delimitarlo y localizarlo y no sustituya este dato con información de otro apartado.'
+    '¿Qué porcentajes aplicará para obtener el mercado disponible, efectivo y objetivo?',
+    'Indique el porcentaje que aplicará en cada paso y de dónde proviene: el disponible (quienes muestran interés), el efectivo (quienes tienen intención de compra) y el objetivo (la parte que el negocio atenderá). El sistema calculará la demanda con esos porcentajes.',
+    '“Disponible: 72 % (interés en la encuesta). Efectivo: 58 % (disposición de pago). Objetivo: 10 % (participación que el negocio puede atender según su capacidad).”',
+    'La respuesta debe indicar un solo porcentaje (no un rango) para cada paso, con su origen. El porcentaje objetivo debe ser realista para lo que el negocio podrá atender.'
 ),
 (53,
-    '¿Por qué ese mercado es prioritario y alcanzable?',
-    'Para fundamentar por qué ese mercado es prioritario y alcanzable, explique la causa y vincúlela con un beneficio, problema o evidencia del proyecto. Si es una opinión, márquela como hipótesis pendiente de validación.',
-    '“Para mercado meta, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: por qué ese mercado es prioritario y alcanzable.',
-    'Verifique que la respuesta trate por qué ese mercado es prioritario y alcanzable y no sustituya este dato con información de otro apartado.'
+    '¿Cuál es la demanda objetivo del negocio?',
+    'El sistema calcula el mercado disponible, efectivo y objetivo con el mercado potencial y los porcentajes indicados y, si se conoce el consumo por cliente, la demanda en unidades. Revise el resultado y su interpretación.',
+    '“De 8 500 hogares, 6 120 forman el mercado disponible, 3 550 el efectivo y 355 el objetivo, que comprarían unas 1 065 tortas al año.”',
+    'La respuesta debe presentar el mercado disponible, efectivo y objetivo calculados con los datos indicados.'
 ),
 
--- Metodo de inverstigacion
-(55,
-    '¿Qué necesita comprobar sobre clientes y demanda?',
-    'Para precisar qué necesita comprobar sobre clientes y demanda, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de método de investigación. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué necesita comprobar sobre clientes y demanda.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué necesita comprobar sobre clientes y demanda y no sustituya este dato con información de otro apartado.'
+-- 3.3.7 Proyección de demanda (nodo 54)
+(54,
+    '¿Qué tasa de crecimiento usará para proyectar la demanda y de qué fuente proviene?',
+    'Indique la tasa de crecimiento anual que usará (por ejemplo, el crecimiento de la población o del sector) y su fuente. Si las ventas varían por temporadas, indíquelo.',
+    '“Se usará el crecimiento anual de hogares del distrito según el instituto estadístico; las ventas aumentan en diciembre y en las fiestas escolares.”',
+    'La respuesta debe indicar una sola tasa de crecimiento (no un rango) con su fuente. Sin fuente, debe indicarse que es un supuesto del tesista.'
 ),
-(55,
-    '¿Qué método, técnica y muestra usará?',
-    'Para responder qué método, técnica y muestra usará, mencione los elementos indispensables para método de investigación y explique brevemente cada uno.',
-    '“Se aplicará una encuesta breve al segmento definido y entrevistas para comprender razones y objeciones.” En esta respuesta, el foco es: qué método, técnica y muestra usará.',
-    'No generalice resultados si la muestra o el método no lo permiten. Registre sesgos, alcance y limitaciones. Control específico: verifique que la respuesta trate qué método, técnica y muestra usará y no sustituya este dato con información de otro apartado.'
+(54,
+    '¿Qué participación del mercado efectivo espera captar cada año?',
+    'Indique el porcentaje del mercado efectivo que espera atender en cada año y por qué; el del primer año es el porcentaje del mercado objetivo. Debe ser coherente con su capacidad y con la competencia.',
+    '“10 % el primer año, 12 % el segundo y 15 % del tercer año en adelante, a medida que se incorpore un segundo horno.”',
+    'La respuesta debe indicar la participación esperada de cada año, con cifras, y su justificación. Debe ser realista para lo que el negocio podrá atender; la capacidad se verifica en el Plan de Operaciones.'
 ),
-(55,
-    '¿Cómo controlará calidad, sesgos y consentimiento?',
-    'Para explicar cómo controlará calidad, sesgos y consentimiento, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para método de investigación.',
-    '“La calidad se comprobará mediante especificaciones, entrega puntual, tasa de reclamos y satisfacción del cliente.” En esta respuesta, el foco es: cómo controlará calidad, sesgos y consentimiento.',
-    'Evite afirmaciones absolutas o promocionales sin comparación y evidencia. Explique cómo se demostrará la diferencia. Control específico: verifique que la respuesta trate cómo controlará calidad, sesgos y consentimiento y no sustituya este dato con información de otro apartado.'
+(54,
+    '¿Cuál es la demanda proyectada para cada año?',
+    'El sistema proyecta el mercado efectivo con la tasa de crecimiento y le aplica la participación de cada año. Revise la proyección y su coherencia con la meta de ventas.',
+    '“La demanda objetivo pasa de 355 hogares en el primer año a 554 en el tercero, por el crecimiento del mercado y la mayor participación.”',
+    'La respuesta debe presentar la demanda proyectada de cada año calculada con los datos indicados.'
 ),
 
--- Poblacion y muestra 
+-- ==========================================================================
+-- CAPÍTULO IV. PLAN DE MARKETING
+-- ==========================================================================
+
+-- 4.1 Precio (nodo 56)
 (56,
-    '¿Quiénes forman la población y cómo se cuantifican?',
-    'Para precisar quiénes forman la población y cómo se cuantifican, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de población y muestra. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quiénes forman la población y cómo se cuantifican.',
-    'Verifique que la respuesta trate quiénes forman la población y cómo se cuantifican y no sustituya este dato con información de otro apartado.'
-),
-(56,
-    '¿Qué nivel de confianza, error y muestreo se usarán?',
-    'Para responder qué nivel de confianza, error y muestreo se usarán, mencione los elementos indispensables para población y muestra y explique brevemente cada uno.',
-    '“Para población y muestra, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué nivel de confianza, error y muestreo se usarán.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué nivel de confianza, error y muestreo se usarán y no sustituya este dato con información de otro apartado.'
+    '¿Qué precio cobrará por cada producto o servicio?',
+    'Indique el precio de venta de cada producto, presentación o servicio, con su unidad (por unidad, por servicio, por kilo, por mes). Indique si el precio incluye el IGV o si sus ventas no están afectas al IGV (por ejemplo, por ubicarse en una zona exonerada de la Amazonía, por estar en el Nuevo RUS o por vender un producto exonerado).',
+    '“Torta para 10 personas: S/ 60; torta para 20 personas: S/ 95; caja de 50 bocaditos: S/ 70. Los precios incluyen IGV.”',
+    'La respuesta debe indicar al menos un precio con su unidad. Los precios son decisiones del negocio y no requieren fuente externa.'
 ),
 (56,
-    '¿Qué muestra resulta y cómo se distribuirá?',
-    'Para explicar qué muestra resulta y cómo se distribuirá, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para población y muestra.',
-    '“Se aplicará una encuesta breve al segmento definido y entrevistas para comprender razones y objeciones.” En esta respuesta, el foco es: qué muestra resulta y cómo se distribuirá.',
-    'No generalice resultados si la muestra o el método no lo permiten. Registre sesgos, alcance y limitaciones. Control específico: verifique que la respuesta trate qué muestra resulta y cómo se distribuirá y no sustituya este dato con información de otro apartado.'
+    '¿Cómo definió ese precio?',
+    'Explique en qué se basa el precio: el costo y el margen que espera, los precios de la competencia, la disposición de pago que mostró la investigación de mercado y la estrategia de precio que aplicará (por ejemplo, de penetración, de prestigio o de igualación a la competencia).',
+    '“El precio de la torta para 20 personas está dentro del rango de la competencia y del rango que el 58 % de los encuestados estaría dispuesto a pagar. Se aplicará una estrategia de igualación a la competencia, con un diseño personalizado como diferencia.”',
+    'La respuesta debe indicar al menos una base para el precio (costo, competencia o disposición de pago). Si menciona datos de la competencia o de la encuesta, deben coincidir con lo registrado en el capítulo III.'
+),
+(56,
+    '¿Qué descuentos o condiciones de pago aplicará?',
+    'Indique los descuentos, promociones, adelantos o facilidades de pago que ofrecerá y en qué casos. Si no aplicará descuentos, indíquelo.',
+    '“Los pedidos se confirman con un adelanto del 50 % y el saldo se paga al recoger. Los clientes que recomienden a otro reciben un 10 % de descuento en su siguiente pedido.”',
+    'La respuesta debe indicar las condiciones de pago o los descuentos, o señalar que no los habrá.'
 ),
 
--- Instrumento de recoleccion 
+-- 4.2 Plaza y canales (nodo 57)
 (57,
-    '¿Qué decisiones debe apoyar el instrumento?',
-    'Para responder qué decisiones debe apoyar el instrumento, mencione los elementos indispensables para instrumento de recolección y explique brevemente cada uno.',
-    '“Para instrumento de recolección, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué decisiones debe apoyar el instrumento.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué decisiones debe apoyar el instrumento y no sustituya este dato con información de otro apartado.'
-),
-(57,
-    '¿Qué preguntas medirán necesidad, conducta, frecuencia y pago?',
-    'Para responder sobre qué preguntas medirán necesidad, conducta, frecuencia y pago, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en instrumento de recolección.',
-    '“Los clientes pierden tiempo porque las alternativas actuales no ofrecen información clara ni entrega dentro del plazo acordado.” En esta respuesta, el foco es: qué preguntas medirán necesidad, conducta, frecuencia y pago.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué preguntas medirán necesidad, conducta, frecuencia y pago y no sustituya este dato con información de otro apartado.'
-),
-(57,
-    '¿Cómo se piloteará y validará?',
-    'Para explicar cómo se piloteará y validará, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para instrumento de recolección.',
-    '“Para instrumento de recolección, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se piloteará y validará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se piloteará y validará y no sustituya este dato con información de otro apartado.'
+    '¿Cómo distribuirá su producto o servicio hasta el cliente?',
+    'Indique los puntos de venta, las zonas de cobertura, los intermediarios si los hay, y el tiempo y el costo de entrega para el cliente. Los canales en general ya se resumieron en el Modelo de negocio.',
+    '“Los pedidos se recogen en el local o se entregan por delivery propio dentro del distrito en un plazo de 48 horas, con un costo de envío de S/ 5. No se trabajará con intermediarios.”',
+    'La respuesta debe indicar cómo llega el producto o servicio al cliente y la zona que se atenderá.'
 ),
 
--- resultados y tamna de mercado 
+-- 4.3 Promoción (nodo 58)
 (58,
-    '¿Cuántas respuestas válidas obtuvo y cómo limpio los datos?',
-    'Para explicar cuántas respuestas válidas obtuvo y cómo limpio los datos, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para resultados y tamaño del mercado.',
-    '“Para resultados y tamaño del mercado, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cuántas respuestas válidas obtuvo y cómo limpio los datos.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate cuántas respuestas válidas obtuvo y cómo limpio los datos y no sustituya este dato con información de otro apartado.'
+    '¿Qué acciones de promoción realizará?',
+    'Indique el mensaje que quiere transmitir, los medios que usará (redes sociales, volantes, alianzas, ferias, publicidad pagada) y la frecuencia de cada acción. El costo se registra en Presupuesto de marketing.',
+    '“Mensaje: tu celebración, a tu manera. Publicaciones en Instagram y Facebook tres veces por semana, una campaña pagada en fechas festivas y una alianza con tiendas de decoración del distrito.”',
+    'La respuesta debe indicar al menos una acción de promoción con su medio.'
 ),
 (58,
-    '¿Qué resultados y cruces son relevantes?',
-    'Para responder qué resultados y cruces son relevantes, mencione los elementos indispensables para resultados y tamaño del mercado y explique brevemente cada uno.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: qué resultados y cruces son relevantes.',
-    'El cálculo debe ejecutarse con fórmulas deterministas y entradas aprobadas. La IA solo explica resultados; no reemplaza el motor financiero. Control específico: verifique que la respuesta trate qué resultados y cruces son relevantes y no sustituya este dato con información de otro apartado.'
+    '¿Cómo medirá los resultados de la promoción?',
+    'Indique qué medirá para saber si la promoción funciona (por ejemplo, consultas recibidas, pedidos generados, seguidores, alcance) y cada cuánto lo revisará.',
+    '“Se medirán cada mes los pedidos que llegan por Instagram y la cantidad de consultas generadas por cada campaña.”',
+    'La respuesta debe indicar al menos un indicador para medir la promoción.'
 ),
+
+-- 4.4 Personas (nodo 59)
 (59,
-    '¿Qué mercado potencial, disponible y objetivo resulta?',
-    'Para delimitar qué mercado potencial, disponible y objetivo resulta, use una descripción genérica o la ubicación confirmada por el usuario: “mi ciudad”, “mi región” o “la zona atendida”. Indique cobertura y restricciones.',
-    '“Para resultados y tamaño del mercado, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué mercado potencial, disponible y objetivo resulta.',
-    'Verifique que la respuesta trate qué mercado potencial, disponible y objetivo resulta y no sustituya este dato con información de otro apartado.'
+    '¿Qué estándar de atención seguirá el personal que trata con los clientes?',
+    'Indique quiénes atienden a los clientes y cómo deben hacerlo: el trato, el tiempo de respuesta y la información que deben dar.',
+    '“La persona que atiende los pedidos responderá los mensajes en menos de una hora, confirmará por escrito el diseño, el precio y la fecha de entrega, y enviará una foto de la torta antes de entregarla.”',
+    'La respuesta debe describir al menos una pauta concreta de atención al cliente.'
 ),
 
--- proyeccion de demandas y muestras 
-(61,
-    '¿Qué demanda base en unidades se estima para el mercado objetivo y de dónde proviene el dato?',
-    'Para responder sobre qué demanda base en unidades se estima para el mercado objetivo, registre una cifra, unidad y periodo. Indique si el valor es real, calculado o estimado, y anote la fuente o supuesto utilizado en proyección de demanda. No incluya precios ni ingresos; esos se calcularán en el plan financiero.',
-    '“La demanda objetivo se estima en 1 200 unidades anuales, a partir de la encuesta aplicada y del tamaño de mercado calculado.” En esta respuesta, el foco es: qué demanda base en unidades se estima para el mercado objetivo y de dónde proviene el dato.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué demanda base en unidades se estima para el mercado objetivo y no sustituya este dato con información de otro apartado.'
-),
-(61,
-    '¿Qué crecimiento y estacionalidad tendrá la demanda en el horizonte del proyecto?',
-    'Para responder qué crecimiento y estacionalidad tendrá la demanda en el horizonte del proyecto, indique la tasa de crecimiento esperada, los meses de mayor y menor demanda y el sustento de cada supuesto dentro de proyección de demanda.',
-    '“Se proyecta un crecimiento de 8 % anual según la tendencia del sector; la demanda aumenta en diciembre y baja en febrero.” En esta respuesta, el foco es: qué crecimiento y estacionalidad tendrá la demanda en el horizonte del proyecto.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué crecimiento y estacionalidad tendrá la demanda en el horizonte del proyecto y no sustituya este dato con información de otro apartado.'
-),
-(61,
-    '¿Qué participación de la demanda objetivo espera captar y con qué sustento?',
-    'Para responder qué participación de la demanda objetivo espera captar, indique el porcentaje o las unidades que atenderá el negocio y justifíquelo con la capacidad, la competencia y la intención de compra observada en proyección de demanda.',
-    '“Se espera captar el 10 % de la demanda objetivo el primer año, limitado por la capacidad instalada y la presencia de tres competidores directos.” En esta respuesta, el foco es: qué participación de la demanda objetivo espera captar y con qué sustento.',
-    'La participación debe ser coherente con la capacidad operativa y el análisis competitivo. Control específico: verifique que la respuesta trate qué participación de la demanda objetivo espera captar y con qué sustento y no sustituya este dato con información de otro apartado.'
+-- 4.5 Evidencia física (nodo 60)
+(60,
+    '¿Qué elementos visibles transmitirán calidad y confianza al cliente?',
+    'Indique los elementos que el cliente puede ver y que respaldan la calidad del negocio: el local, el empaque, el uniforme del personal, las fotografías, las redes sociales o los comprobantes.',
+    '“Un catálogo de fotos de tortas reales en Instagram, cajas con la marca, el personal con uniforme y gorro, y la cocina visible desde el mostrador.”',
+    'La respuesta debe mencionar al menos un elemento visible que transmita calidad o confianza.'
 ),
 
--- CAPITULO 4
- -- producto o servicio 
- (63,
-    '¿Qué oferta comercializará inicialmente y para qué segmento?',
-    'Para responder qué oferta comercializará inicialmente y para qué segmento, mencione los elementos indispensables para producto o servicio y explique brevemente cada uno.',
-    '“Para producto o servicio, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué oferta comercializará inicialmente y para qué segmento.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué oferta comercializará inicialmente y para qué segmento y no sustituya este dato con información de otro apartado.'
+-- 4.6 Programa de acciones tácticas (nodo 61)
+(61,
+    '¿Qué acciones concretas realizará para ejecutar su plan de marketing?',
+    'Mencione las acciones que pondrá en marcha para aplicar las decisiones de producto, precio, distribución y promoción.',
+    '“Diseñar el logotipo y las cajas, crear las cuentas de Instagram y Facebook, publicar el catálogo, lanzar una promoción de apertura y cerrar la alianza con las tiendas de decoración.”',
+    'La respuesta debe mencionar al menos dos acciones concretas de marketing.'
+),
+(61,
+    '¿Quién será responsable de cada acción y en qué meses se ejecutará?',
+    'Para cada acción, indique quién la realizará y en qué mes o periodo se llevará a cabo.',
+    '“Logotipo y cajas: la titular, en el mes 1. Promoción de apertura: la titular y la ayudante, en el mes 2.”',
+    'La respuesta debe indicar el responsable y el periodo de al menos una acción. Los responsables deben ser personas o puestos del propio negocio.'
+),
+
+-- 4.7 Presupuesto de marketing (nodo 62)
+(62,
+    '¿Cuánto costará cada acción de marketing y con qué frecuencia se realizará?',
+    'Indique el costo de cada acción y cada cuánto se repetirá (una sola vez, mensual, por campaña), con la fuente del costo (cotización, tarifa publicada). El sistema calculará los totales mensual y anual.',
+    '“Diseño del logotipo: S/ 300, una sola vez (cotización de un diseñador). Publicidad pagada en redes: S/ 150 al mes. Impresión de cajas: S/ 0.80 por caja.”',
+    'La respuesta debe indicar el costo de al menos una acción con su frecuencia. Los costos deben tener una cotización o fuente, o indicarse como estimación del tesista.'
+),
+
+-- 4.8 Programa y pronóstico de ventas (nodo 63)
+(63,
+    '¿Cuál es su meta de ventas para el primer año y cómo la distribuirá por mes?',
+    'Indique cuántas unidades o servicios espera vender en el primer año, por producto o canal si corresponde, y cómo se repartirán por mes según la temporada. La meta debe ser coherente con la demanda que captará; la capacidad se compara en el Plan de Operaciones.',
+    '“Se espera vender unas 1 060 tortas el primer año: unas 80 por mes en temporada regular y hasta 150 en diciembre.”',
+    'La respuesta debe indicar una meta de ventas con su unidad y periodo. La meta no puede superar la demanda objetivo.'
 ),
 (63,
-    '¿Qué atributos, beneficios, marca y presentación tendrá?',
-    'Para responder qué atributos, beneficios, marca y presentación tendrá, mencione los elementos indispensables para producto o servicio y explique brevemente cada uno.',
-    '“Para producto o servicio, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué atributos, beneficios, marca y presentación tendrá.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué atributos, beneficios, marca y presentación tendrá y no sustituya este dato con información de otro apartado.'
+    '¿Qué supuestos sustentan esa meta de ventas?',
+    'Explique de dónde sale la meta: el número de clientes que espera atender, la frecuencia con que comprarán y la proporción de consultas que se convertirán en ventas.',
+    '“La meta corresponde a las 355 familias de la demanda objetivo, que compran tres tortas al año según la frecuencia de compra de la encuesta.”',
+    'La respuesta debe explicar al menos un supuesto que sustenta la meta. Los supuestos deben ser coherentes con los resultados de la investigación de mercado.'
 ),
-(63,
-    '¿Qué garantía, complemento y evolución se prevén?',
-    'Para responder qué garantía, complemento y evolución se prevén, mencione los elementos indispensables para producto o servicio y explique brevemente cada uno.',
-    '“Para producto o servicio, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué garantía, complemento y evolución se prevén.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué garantía, complemento y evolución se prevén y no sustituya este dato con información de otro apartado.'
-),
--- Precio 
-(64,
-    '¿Qué costo, margen y referencia de mercado tiene cada oferta?',
-    'Para responder sobre qué costo, margen y referencia de mercado tiene cada oferta, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en precio.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué costo, margen y referencia de mercado tiene cada oferta.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué costo, margen y referencia de mercado tiene cada oferta y no sustituya este dato con información de otro apartado.'
-),
-(64,
-    '¿Qué precio y estrategia aplicará a cada segmento?',
-    'Para responder sobre qué precio y estrategia aplicará a cada segmento, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en precio.',
-    '“El precio preliminar será de S/ 80 por unidad, sujeto a costo, personalización y validación con clientes.” En esta respuesta, el foco es: qué precio y estrategia aplicará a cada segmento.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué precio y estrategia aplicará a cada segmento y no sustituya este dato con información de otro apartado.'
-),
-(64,
-    '¿Qué descuentos y condiciones respetarán el margen?',
-    'Para responder qué descuentos y condiciones respetarán el margen, mencione los elementos indispensables para precio y explique brevemente cada uno.',
-    '“Para precio, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué descuentos y condiciones respetarán el margen.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué descuentos y condiciones respetarán el margen y no sustituya este dato con información de otro apartado.'
-),
--- Plaza y canales 
+
+-- ==========================================================================
+-- CAPÍTULO V. PLAN DE OPERACIONES
+-- ==========================================================================
+
+-- 5.1 Ubicación del negocio (nodo 65)
 (65,
-    '¿Dónde y por qué canal comprará cada segmento?',
-    'Para fundamentar dónde y por qué canal comprará cada segmento, explique la causa y vincúlela con un beneficio, problema o evidencia del proyecto. Si es una opinión, márquela como hipótesis pendiente de validación.',
-    '“El negocio funcionará en mi ciudad y atenderá inicialmente las zonas cercanas mediante recojo y entrega programada.” En esta respuesta, el foco es: dónde y por qué canal comprará cada segmento.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate dónde y por qué canal comprará cada segmento y no sustituya este dato con información de otro apartado.'
+    '¿Qué criterios usará para elegir la ubicación del negocio?',
+    'Indique qué necesita el negocio de una ubicación (por ejemplo, costo del alquiler, cercanía a los clientes, acceso, espacio, servicios) y qué alternativas de ubicación evaluó.',
+    '“Se evaluaron dos locales: uno en la avenida principal y otro en una calle interior. Los criterios fueron el costo del alquiler, la cercanía a los clientes, el espacio para la cocina y el acceso para el delivery.”',
+    'La respuesta debe indicar al menos un criterio de ubicación. Las alternativas evaluadas son complementarias.'
 ),
 (65,
-    '¿Cómo se entregará, con qué cobertura, tiempo y costo?',
-    'Para responder sobre cómo se entregará, con qué cobertura, tiempo y costo, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en plaza y canales.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: cómo se entregará, con qué cobertura, tiempo y costo.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate cómo se entregará, con qué cobertura, tiempo y costo y no sustituya este dato con información de otro apartado.'
-),
-(65,
-    '¿Qué intermediarios y capacidad requiere?',
-    'Para responder qué intermediarios y capacidad requiere, mencione los elementos indispensables para plaza y canales y explique brevemente cada uno.',
-    '“Para plaza y canales, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué intermediarios y capacidad requiere.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué intermediarios y capacidad requiere y no sustituya este dato con información de otro apartado.'
-),
--- promocion 
-(66,
-    '¿Qué comportamiento desea generar en cada segmento?',
-    'Para responder qué comportamiento desea generar en cada segmento, mencione los elementos indispensables para promoción y explique brevemente cada uno.',
-    '“Para promoción, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué comportamiento desea generar en cada segmento.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué comportamiento desea generar en cada segmento y no sustituya este dato con información de otro apartado.'
-),
-(66,
-    '¿Qué mensaje, medio y acción utilizará?',
-    'Para responder qué mensaje, medio y acción utilizará, mencione los elementos indispensables para promoción y explique brevemente cada uno.',
-    '“Para promoción, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué mensaje, medio y acción utilizará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué mensaje, medio y acción utilizará y no sustituya este dato con información de otro apartado.'
-),
-(66,
-    '¿Cuándo, cuánto costará y cómo medirá resultados?',
-    'Para responder sobre cuándo, cuánto costará y cómo medirá resultados, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en promoción.',
-    '“Para promoción, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cuándo, cuánto costará y cómo medirá resultados.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuándo, cuánto costará y cómo medirá resultados y no sustituya este dato con información de otro apartado.'
+    '¿Qué ubicación eligió y cómo se compara con las otras alternativas?',
+    'Indique la ubicación elegida y por qué es mejor que las otras alternativas según los criterios definidos. Puede usar una calificación por criterio (método de factores ponderados); el sistema calculará los puntajes.',
+    '“Se eligió el local de la calle interior: aunque tiene menos visibilidad, su alquiler es menor y tiene espacio para la cocina; como la venta es por pedido, la visibilidad pesa menos.”',
+    'La respuesta debe indicar la ubicación elegida y justificar la elección.'
 ),
 
--- Personas 
+-- 5.2 Producción de bienes o prestación de servicios (nodo 66)
+(66,
+    '¿Qué insumos, materiales y tiempo requiere cada unidad o servicio?',
+    'Para cada producto o servicio principal, indique los insumos o materiales que consume, en qué cantidad, y el tiempo de trabajo que requiere (ficha técnica). Estos datos se usarán para calcular el costo unitario.',
+    '“Una torta para 20 personas requiere 1 kg de harina, 12 huevos, 800 g de azúcar, 500 g de mantequilla y 1 kg de crema, y 4 horas de trabajo entre preparación, horneado y decoración.”',
+    'La respuesta debe indicar los insumos y sus cantidades para al menos un producto o servicio principal.'
+),
+
+-- 5.3 Procesos operativos (nodo 67)
 (67,
-    '¿Quiénes interactúan con el cliente y en qué momentos?',
-    'Para precisar quiénes interactúan con el cliente y en qué momentos, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de personas. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quiénes interactúan con el cliente y en qué momentos.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate quiénes interactúan con el cliente y en qué momentos y no sustituya este dato con información de otro apartado.'
+    '¿Cuáles son las etapas del proceso, desde el pedido o el insumo hasta la entrega?',
+    'Describa en orden las etapas del proceso principal: qué se hace, quién lo hace y cuánto tarda cada etapa. Puede adjuntar un diagrama de flujo.',
+    '“Recepción del pedido (atención, 15 minutos), compra de insumos (titular, 1 hora), preparación y horneado (repostera, 2 horas), decoración (repostera, 2 horas), empaque y entrega (ayudante, 30 minutos).”',
+    'La respuesta debe describir las etapas del proceso en orden.'
 ),
 (67,
-    '¿Qué competencias y protocolo de servicio necesitan?',
-    'Para responder qué competencias y protocolo de servicio necesitan, mencione los elementos indispensables para personas y explique brevemente cada uno.',
-    '“Ofreceré productos personalizados por pedido, con opciones estándar y premium, mediante atención presencial y digital.” En esta respuesta, el foco es: qué competencias y protocolo de servicio necesitan.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué competencias y protocolo de servicio necesitan y no sustituya este dato con información de otro apartado.'
-),
-(67,
-    '¿Cómo se capacitarán, evaluarán e incentivarán?',
-    'Para explicar cómo se capacitarán, evaluarán e incentivarán, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para personas.',
-    '“Para personas, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se capacitarán, evaluarán e incentivarán.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se capacitarán, evaluarán e incentivarán y no sustituya este dato con información de otro apartado.'
+    '¿Qué punto crítico tiene el proceso y cómo lo controlará?',
+    'Identifique la etapa que más limita el proceso o donde es más probable un error (cuello de botella) y explique cómo la controlará.',
+    '“La decoración es el cuello de botella porque solo la hace la repostera; se programarán los pedidos por orden de entrega y se prepararán las bases el día anterior.”',
+    'La respuesta debe identificar al menos un punto crítico y la forma de controlarlo.'
 ),
 
--- Procesos 
+-- 5.4 Capacidad instalada y utilizada (nodo 68)
 (68,
-    '¿Qué pasos sigue el cliente desde descubrir hasta posventa?',
-    'Para precisar qué pasos sigue el cliente desde descubrir hasta posventa, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de procesos. Evite respuestas amplias como “todos” o “el publico en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué pasos sigue el cliente desde descubrir hasta posventa.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate qué pasos sigue el cliente desde descubrir hasta posventa y no sustituya este dato con información de otro apartado.'
+    '¿Cuánto puede producir o atender el negocio por día o por mes con sus recursos?',
+    'Indique la capacidad máxima del negocio en un periodo (unidades, servicios o clientes) y qué recurso la limita (personal, equipos, espacio, horario). Si la indica por día, indique también cuántos días al mes atiende.',
+    '“Con un horno y una repostera, se pueden producir hasta 6 tortas por día, es decir, 156 al mes trabajando 26 días.”',
+    'La respuesta debe indicar la capacidad máxima con su unidad y periodo, y el recurso que la limita. Si es el resultado de una operación, se escribe la operación para que el sistema la calcule.'
 ),
 (68,
-    '¿Dónde puede frustrarse o abandonar?',
-    'Para delimitar dónde puede frustrarse o abandonar, use una descripción genérica o la ubicación confirmada por el usuario: “mi ciudad”, “mi región” o “la zona atendida”. Indique cobertura y restricciones.',
-    '“El negocio funcionará en mi ciudad y atenderá inicialmente las zonas cercanas mediante recojo y entrega programada.” En esta respuesta, el foco es: dónde puede frustrarse o abandonar.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate dónde puede frustrarse o abandonar y no sustituya este dato con información de otro apartado.'
+    '¿Qué porcentaje de esa capacidad usará el primer año?',
+    'El sistema compara la meta de ventas mensual del primer año con la capacidad máxima y calcula el porcentaje de uso, en promedio y en el mes de mayor venta. Revise el resultado y si queda holgura para crecer.',
+    '“Con una meta promedio de 88 tortas al mes y una capacidad de 156, se usará alrededor del 56 % de la capacidad, lo que deja margen para la temporada alta.”',
+    'La respuesta debe presentar el uso de la capacidad calculado e indicar si la meta de ventas cabe en la capacidad.'
 ),
-(68,
-    '¿Qué estándar y mejora se aplicará en cada punto?',
-    'Para responder qué estándar y mejora se aplicará en cada punto, mencione los elementos indispensables para procesos y explique brevemente cada uno.',
-    '“Para procesos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué estándar y mejora se aplicará en cada punto.',
-    'Evite afirmaciones absolutas o promocionales sin comparación y evidencia. Explique cómo se demostrará la diferencia. Control específico: verifique que la respuesta trate qué estándar y mejora se aplicará en cada punto y no sustituya este dato con información de otro apartado.'
-),
--- Evidencia fisica 
+
+-- 5.5 Equipos, infraestructura y tecnología (nodo 69)
 (69,
-    '¿Qué elementos visibles demostrarán calidad y confianza?',
-    'Para responder qué elementos visibles demostrarán calidad y confianza, mencione los elementos indispensables para evidencia física y explique brevemente cada uno.',
-    '“La calidad se comprobará mediante especificaciones, entrega puntual, tasa de reclamos y satisfacción del cliente.” En esta respuesta, el foco es: qué elementos visibles demostrarán calidad y confianza.',
-    'Evite afirmaciones absolutas o promocionales sin comparación y evidencia. Explique cómo se demostrará la diferencia. Control específico: verifique que la respuesta trate qué elementos visibles demostrarán calidad y confianza y no sustituya este dato con información de otro apartado.'
+    '¿Qué equipos, mobiliario, infraestructura y tecnología necesita?',
+    'Mencione lo que necesita para operar, con la cantidad y las características principales de cada elemento. El costo se registra en el Plan de inversiones.',
+    '“Un horno industrial de 3 bandejas, una batidora de 20 litros, una refrigeradora, una mesa de acero inoxidable, estantes y un celular para los pedidos.”',
+    'La respuesta debe mencionar los equipos principales con su cantidad. No exija costos, que corresponden al Plan de inversiones.'
 ),
 (69,
-    '¿Cómo se presentarán local, empaque, personal y canales digitales?',
-    'Para precisar cómo se presentarán local, empaque, personal y canales digitales, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de evidencia física. Evite respuestas amplias como “todos” o “el publico en general”.',
-    '“Para evidencia física, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se presentarán local, empaque, personal y canales digitales.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate cómo se presentarán local, empaque, personal y canales digitales y no sustituya este dato con información de otro apartado.'
-),
-(69,
-    '¿Qué evidencia necesita cada segmento?',
-    'Para responder qué evidencia necesita cada segmento, mencione los elementos indispensables para evidencia física y explique brevemente cada uno.',
-    '“En una prueba de dos semanas, 20 personas solicitaron información, 8 pidieron cotización y 4 realizaron una compra.” En esta respuesta, el foco es: qué evidencia necesita cada segmento.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué evidencia necesita cada segmento y no sustituya este dato con información de otro apartado.'
+    '¿Qué mantenimiento y vida útil tendrá cada equipo?',
+    'Indique cada cuánto se dará mantenimiento a los equipos principales y cuántos años de vida útil tendrá cada uno, con su fuente (ficha del fabricante, cotización o norma tributaria). La vida útil se usa para calcular la depreciación.',
+    '“El horno tendrá mantenimiento cada seis meses y una vida útil de 10 años, según la ficha técnica del fabricante.”',
+    'La respuesta debe indicar la vida útil de al menos un equipo principal. La vida útil debe tener fuente o indicarse como estimación del tesista.'
 ),
 
--- Experiencia del cliente 
+-- 5.6 Gestión de calidad (nodo 70)
 (70,
-    '¿Qué etapas recorre el cliente y qué espera en cada una?',
-    'Para precisar qué etapas recorre el cliente y qué espera en cada una, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de experiencia del cliente. Evite respuestas amplias como “todos” o “el publico en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué etapas recorre el cliente y qué espera en cada una.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate qué etapas recorre el cliente y qué espera en cada una y no sustituya este dato con información de otro apartado.'
+    '¿Qué controles de calidad aplicará y en qué etapas?',
+    'Indique qué revisará en cada etapa del proceso (recepción de insumos, producción, producto terminado, entrega), cómo lo revisará y quién lo hará.',
+    '“Al recibir los insumos se revisará la fecha de vencimiento; antes del empaque, la repostera verificará el diseño contra la foto del pedido.”',
+    'La respuesta debe indicar al menos un control de calidad con la etapa en que se aplica.'
 ),
 (70,
-    '¿Qué dificultades puede encontrar y cómo se resolverán?',
-    'Para explicar qué dificultades puede encontrar y cómo se resolverán, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para experiencia del cliente.',
-    '“El principal riesgo es depender de un solo proveedor; se mitigará homologando una segunda alternativa.” En esta respuesta, el foco es: qué dificultades puede encontrar y cómo se resolverán.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué dificultades puede encontrar y cómo se resolverán y no sustituya este dato con información de otro apartado.'
-),
-(70,
-    '¿Qué experiencia se asegurará y cómo se medirá?',
-    'Para explicar qué experiencia se asegurará y cómo se medirá, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para experiencia del cliente.',
-    '“Para experiencia del cliente, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué experiencia se asegurará y cómo se medirá.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué experiencia se asegurará y cómo se medirá y no sustituya este dato con información de otro apartado.'
-),
--- Marketing MIx integrado 
-(71,
-    '¿Las decisiones de producto, precio, plaza y promoción apuntan al mismo cliente?',
-    'Para responder sobre si las decisiones de producto, precio, plaza y promoción apuntan al mismo cliente, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en marketing mix integrado.',
-    '“Ofreceré productos personalizados por pedido, con opciones estándar y premium, mediante atención presencial y digital.” En esta respuesta, el foco es: las decisiones de producto, precio, plaza y promoción apuntan al mismo cliente.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate si las decisiones de producto, precio, plaza y promoción apuntan al mismo cliente y no sustituya este dato con información de otro apartado.'
-),
-(71,
-    '¿Personas, procesos y evidencia respaldan la promesa?',
-    'Para precisar si personas, procesos y evidencia respaldan la promesa, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de marketing mix integrado. Evite respuestas amplias como “todos” o “el publico en general”.',
-    '“En una prueba de dos semanas, 20 personas solicitaron información, 8 pidieron cotización y 4 realizaron una compra.” En esta respuesta, el foco es: personas, procesos y evidencia respaldan la promesa.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate si personas, procesos y evidencia respaldan la promesa y no sustituya este dato con información de otro apartado.'
-),
-(71,
-    '¿Qué componente es más débil y qué ajuste requiere?',
-    'Para responder qué componente es más débil y qué ajuste requiere, mencione los elementos indispensables para marketing mix integrado y explique brevemente cada uno.',
-    '“Para marketing mix integrado, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué componente es más débil y qué ajuste requiere.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué componente es más débil y qué ajuste requiere y no sustituya este dato con información de otro apartado.'
+    '¿Cómo corregirá lo que no cumpla el estándar?',
+    'Explique qué hará cuando un producto, servicio o insumo no cumpla el estándar de calidad: cómo lo registrará, cómo lo corregirá y cómo evitará que se repita. La atención de reclamos del cliente se describió en el Modelo de negocio.',
+    '“Si una torta no cumple el diseño, se rehará antes de la entrega; los errores se anotarán en un registro semanal para identificar la causa.”',
+    'La respuesta debe indicar al menos una acción correctiva.'
 ),
 
--- Programa de acciones atacticas 
+-- 5.7.1 Compras (nodo 72)
 (72,
-    '¿Qué acciones concretas ejecutarán cada estrategia?',
-    'Para responder qué acciones concretas ejecutarán cada estrategia, mencione los elementos indispensables para programa de acciones tácticas y explique brevemente cada uno.',
-    '“Para programa de acciones tácticas, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué acciones concretas ejecutarán cada estrategia.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué acciones concretas ejecutarán cada estrategia y no sustituya este dato con información de otro apartado.'
-),
-(72,
-    '¿Quién, cuándo, con qué presupuesto y dependencia?',
-    'Para precisar quién, cuándo, con qué presupuesto y dependencia, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de programa de acciones tácticas. Evite respuestas amplias como “todos” o “el publico en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quién, cuándo, con qué presupuesto y dependencia.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate quién, cuándo, con qué presupuesto y dependencia y no sustituya este dato con información de otro apartado.'
-),
-(72,
-    '¿Qué entregable y meta cierran cada acción?',
-    'Para responder qué entregable y meta cierran cada acción, mencione los elementos indispensables para programa de acciones tácticas y explique brevemente cada uno.',
-    '“Incrementar la recompra del 20 % al 30 % durante el primer año, medida mensualmente por el responsable comercial.” En esta respuesta, el foco es: qué entregable y meta cierran cada acción.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué entregable y meta cierran cada acción y no sustituya este dato con información de otro apartado.'
+    '¿Qué insumos comprará, en qué cantidad y cada cuánto tiempo?',
+    'Mencione los insumos principales, la cantidad que comprará y la frecuencia de compra. Puede indicar cómo cotizará, aprobará y recibirá las compras.',
+    '“Harina, azúcar y mantequilla se comprarán cada semana para unas 25 tortas; la crema y los huevos, cada dos días para mantenerlos frescos.”',
+    'La respuesta debe indicar los insumos principales con su cantidad o frecuencia de compra.'
 ),
 
--- Prwesupuesto de marketing 
+-- 5.7.2 Proveedores (nodo 73)
 (73,
-    '¿Cuánto cuesta cada acción y con qué frecuencia se realiza?',
-    'Para responder sobre cuánto cuesta cada acción y con qué frecuencia se realiza, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en presupuesto de marketing.',
-    '“Para presupuesto de marketing, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cuánto cuesta cada acción y con qué frecuencia se realiza.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuánto cuesta cada acción y con qué frecuencia se realiza y no sustituya este dato con información de otro apartado.'
-),
-(73,
-    '¿Qué costo mensual, anual y contingencia resultan?',
-    'Para responder sobre qué costo mensual, anual y contingencia resultan, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en presupuesto de marketing.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué costo mensual, anual y contingencia resultan.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué costo mensual, anual y contingencia resultan y no sustituya este dato con información de otro apartado.'
-),
-(73,
-    '¿Qué ventas o indicadores justificarán la inversión?',
-    'Para fundamentar qué ventas o indicadores justificarán la inversión, explique la causa y vincúlela con un beneficio, problema o evidencia del proyecto. Si es una opinión, márquela como hipótesis pendiente de validación.',
-    '“Incrementar la recompra del 20 % al 30 % durante el primer año, medida mensualmente por el responsable comercial.” En esta respuesta, el foco es: qué ventas o indicadores justificarán la inversión.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué ventas o indicadores justificarán la inversión y no sustituya este dato con información de otro apartado.'
+    '¿Qué proveedor abastecerá cada insumo principal y qué alternativa tiene?',
+    'Para cada insumo principal, indique el proveedor que lo abastecerá y un proveedor alternativo por si el principal falla. El análisis del poder de los proveedores se hizo en el capítulo III.',
+    '“Los insumos secos se comprarán a un mayorista del mercado central, con una distribuidora de la zona como alternativa; la crema, a una distribuidora de lácteos.”',
+    'La respuesta debe indicar el proveedor de al menos un insumo principal. No invente nombres de empresas que el tesista no haya mencionado.'
 ),
 
--- Programa y pronostico de ventas 
+-- 5.7.3 Inventarios y almacenamiento (nodo 74)
 (74,
-    '¿Cómo distribuirá la meta de ventas entre canales y meses del primer año?',
-    'Para responder cómo distribuirá la meta de ventas entre canales y meses del primer año, indique qué porcentaje de las ventas corresponde a cada canal y cómo se reparte en el año según temporadas y acciones comerciales. No es necesario calcular ingresos; eso se realizará en el plan financiero.',
-    '“El 60 % de las ventas se realizará por canal digital y el 40 % en tienda; los meses de mayor venta serán noviembre y diciembre por campañas de fin de año.” En esta respuesta, el foco es: cómo distribuirá la meta de ventas entre canales y meses del primer año.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo distribuirá la meta de ventas entre canales y meses del primer año y no sustituya este dato con información de otro apartado.'
+    '¿Qué almacenará y en qué condiciones?',
+    'Indique los insumos o productos que almacenará y las condiciones que necesitan (refrigeración, temperatura, humedad, espacio) y cómo controlará su rotación y su vencimiento.',
+    '“La crema y la mantequilla se guardarán refrigeradas; la harina y el azúcar, en recipientes cerrados en un estante. Se usará primero lo que entró primero.”',
+    'La respuesta debe indicar qué se almacenará y sus condiciones.'
 ),
 (74,
-    '¿Qué clientes, frecuencia y conversión sustentan la meta?',
-    'Para responder sobre qué clientes, frecuencia y conversión sustentan la meta, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en programa y pronóstico de ventas.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué clientes, frecuencia y conversión sustentan la meta.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate qué clientes, frecuencia y conversión sustentan la meta y no sustituya este dato con información de otro apartado.'
-),
-(74,
-    '¿Qué responsables, acciones y escenarios requiere?',
-    'Para precisar qué responsables, acciones y escenarios requiere, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de programa y pronóstico de ventas. Evite respuestas amplias como “todos” o “el publico en general”.',
-    '“Para programa y pronóstico de ventas, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué responsables, acciones y escenarios requiere.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué responsables, acciones y escenarios requiere y no sustituya este dato con información de otro apartado.'
+    '¿Qué stock mínimo y de seguridad mantendrá?',
+    'Indique la cantidad mínima de cada insumo principal que debe haber siempre en el almacén y la cantidad adicional de reserva para imprevistos.',
+    '“Se mantendrá un mínimo de insumos para 10 tortas y una reserva de insumos para 5 tortas más.”',
+    'La respuesta debe indicar el stock mínimo o de seguridad de al menos un insumo principal. Si el negocio no maneja inventario, debe indicarse.'
 ),
 
+-- 5.8 Despacho y entrega (nodo 75)
+(75,
+    '¿Cómo será el proceso de despacho y entrega de los pedidos?',
+    'Describa cómo se preparará y verificará cada pedido antes de salir, cómo se transportará, cómo se confirmará la entrega y qué se hará ante una incidencia (retraso, daño o dirección incorrecta).',
+    '“Antes de salir, se revisa el pedido contra la orden y se toma una foto; el repartidor lleva la torta en una caja térmica y el cliente confirma la recepción por WhatsApp. Si la torta llega dañada, se repone el mismo día.”',
+    'La respuesta debe describir cómo llega el pedido al cliente. Si el negocio no hace entregas (el cliente recoge o el servicio se presta en el local), debe indicarse.'
+),
 
--- CAPITULO V 
--- Ubicacion del negocio
-(76,
-    '¿Qué ubicaciones evalúa y qué necesita el negocio de una ubicación?',
-    'Para responder sobre qué ubicaciones evalúa y qué necesita el negocio de una ubicación, indique las alternativas de ubicación consideradas, describa las necesidades que debe cumplir cada una y señale la cobertura geográfica y las restricciones relevantes. Puede utilizar una descripción genérica como “mi ciudad”, “mi región” o “la zona atendida”, o la ubicación confirmada por el usuario. Distinga si la información es real, propuesta o estimada.',
-    '“Se evaluarán dos ubicaciones en mi ciudad. La primera está cerca de la zona comercial y facilita el acceso de clientes; la segunda ofrece un menor costo de alquiler y mejor espacio para almacenamiento. El negocio requiere una ubicación con fácil acceso, servicios básicos y cobertura para atender las zonas cercanas.” En esta respuesta, el foco es: qué ubicaciones evalúa y qué necesita el negocio de una ubicación.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué ubicaciones evalúa y qué necesita el negocio de una ubicación y no sustituya este dato con información de otro apartado.'
-),
-(76,
-    '¿Qué criterios, costos y riesgos tiene cada alternativa?',
-    'Para responder sobre qué criterios, costos y riesgos tiene cada alternativa, describa los criterios utilizados para evaluar cada opción, registre los costos con su cifra, unidad y periodo, e identifique los riesgos asociados. Indique si los datos son reales, cotizados, calculados o estimados, y anote la fuente o supuesto utilizado en ubicación del negocio.',
-    '“La primera alternativa tiene un alquiler de S/ 1,500 por mes y ofrece mayor afluencia de clientes, aunque presenta un mayor riesgo de congestión vehicular. La segunda alternativa cuesta S/ 1,000 por mes, dispone de mayor espacio y menor costo operativo, pero tiene menor visibilidad comercial.” En esta respuesta, el foco es: qué criterios, costos y riesgos tiene cada alternativa.',
-    'No use cifras sin unidad, periodo y origen. Toda estimación debe identificarse claramente y no presentarse como un dato comprobado. Control específico: verifique que la respuesta trate qué criterios, costos y riesgos tiene cada alternativa y no sustituya este dato con información de otro apartado.'
-),
-(76,
-    '¿Cuál se selecciona y qué evidencia la sustenta?',
-    'Para responder sobre cuál se selecciona y qué evidencia la sustenta, indique la alternativa elegida, explique las razones de la selección y describa las evidencias que respaldan la decisión.',
-    '“Se seleccionó la primera ubicación porque ofrece mayor flujo de clientes, mejor accesibilidad y un costo compatible con el presupuesto. La decisión se sustenta en cotizaciones de alquiler, visitas al lugar, análisis del tránsito peatonal y la comparación de costos operativos entre las alternativas.” En esta respuesta, el foco es: cuál se selecciona y qué evidencia la sustenta.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuál se selecciona y qué evidencia la sustenta y no sustituya este dato con información de otro apartado.'
-),
--- Produccion de bienes o prestacion de servicios
+-- ==========================================================================
+-- CAPÍTULO VI. ORGANIZACIÓN DE LA EMPRESA
+-- ==========================================================================
+
+-- 6.1 Organigrama y puestos (nodo 77)
 (77,
-    '¿Qué bienes o servicios debe entregar y en qué volumen?',
-    'Para responder sobre qué bienes o servicios debe entregar y en qué volumen, describa los bienes o servicios que ofrecerá, indique el volumen previsto de producción o prestación utilizando una cifra, unidad y periodo.',
-    '“Se producirán 300 unidades de polos personalizados por mes para venta directa y pedidos empresariales. El volumen se estimó considerando la capacidad instalada y la demanda proyectada.” En esta respuesta, el foco es: qué bienes o servicios debe entregar y en qué volumen.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué bienes o servicios debe entregar y en qué volumen y no sustituya este dato con información de otro apartado.'
+    '¿Qué puestos necesita la empresa y cuántas personas ocupará cada uno?',
+    'Mencione los puestos indispensables para operar, cuántas personas ocupará cada uno, con qué jornada (completa o parcial) y desde qué momento se incorporarán.',
+    '“Administradora (la titular), una persona a tiempo completo desde el inicio; repostera, una persona a tiempo completo desde el inicio; ayudante de despacho, una persona a tiempo parcial desde el tercer mes.”',
+    'La respuesta debe indicar los puestos con la cantidad de personas.'
 ),
 (77,
-    '¿Qué estándar de calidad y nivel de servicio cumplirá?',
-    'Para responder sobre qué estándar de calidad y nivel de servicio cumplirá, describa los criterios de calidad que aplicará a los bienes o servicios y explique los compromisos de atención, tiempos de respuesta, entrega o garantía.',
-    '“Todos los productos serán revisados antes de la entrega para verificar su estado y cumplimiento de las especificaciones del cliente. Los pedidos se entregarán en un plazo máximo de 48 horas dentro de la zona de atención y contarán con garantía por defectos de fabricación.” En esta respuesta, el foco es: qué estándar de calidad y nivel de servicio cumplirá.',
-    'Evite afirmaciones absolutas o promocionales sin comparación ni evidencia. Explique cómo se demostrará el cumplimiento del estándar de calidad y del nivel de servicio. Control específico: verifique que la respuesta trate qué estándar de calidad y nivel de servicio cumplirá y no sustituya este dato con información de otro apartado.'
+    '¿A quién reporta cada puesto?',
+    'Indique la línea de mando: a quién reporta cada puesto. Con esto se arma el organigrama; puede adjuntarlo.',
+    '“La repostera y la ayudante de despacho reportan a la administradora. El contador externo coordina con la administradora.”',
+    'La respuesta debe indicar a quién reporta cada puesto.'
 ),
-(77,
-    '¿Qué merma, error o devolución es tolerable?',
-    'Para responder sobre qué merma, error o devolución es tolerable, indique los niveles máximos aceptables utilizando cifras, unidades y periodos cuando corresponda. Explique las causas previstas y las medidas de control.',
-    '“Se considera aceptable una merma de hasta el 2 % mensual en materias primas y una tasa máxima de devoluciones del 1 % de los pedidos entregados. Estos valores se controlarán mediante inspecciones de calidad y seguimiento de incidencias.” En esta respuesta, el foco es: qué merma, error o devolución es tolerable.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué merma, error o devolución es tolerable y no sustituya este dato con información de otro apartado.'
-),
--- Procesos operativos
+
+-- 6.2 Perfiles, funciones y responsabilidades (nodo 78)
 (78,
-    '¿Cuál es el proceso completo desde entrada hasta entrega?',
-    'Para responder sobre cuál es el proceso completo desde entrada hasta entrega, describa la secuencia de actividades en orden cronológico indicando quién interviene, qué recibe, qué actividad realiza y qué resultado entrega en cada etapa. Incluya las excepciones o situaciones especiales relevantes para los procesos operativos y distinga entre procedimientos confirmados, propuestos o estimados.',
-    '“El proceso inicia con la recepción del pedido, continúa con la validación de la información, la preparación del producto, el control de calidad, el despacho y la entrega al cliente. Si se detecta un error durante el control de calidad, el producto regresa a la etapa de preparación antes de ser despachado.” En esta respuesta, el foco es: cuál es el proceso completo desde entrada hasta entrega.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuál es el proceso completo desde entrada hasta entrega y no sustituya este dato con información de otro apartado.'
+    '¿Qué funciones cumplirá cada puesto?',
+    'Para cada puesto, indique su propósito y sus funciones y responsabilidades principales.',
+    '“Repostera: elaborar y decorar las tortas según los pedidos, controlar la calidad del producto terminado y mantener limpia la cocina.”',
+    'La respuesta debe indicar las funciones principales de cada puesto.'
 ),
 (78,
-    '¿Qué entra, quién actúa, cuánto tarda y qué sale en cada etapa?',
-    'Para responder sobre qué entra, quién actúa, cuánto tarda y qué sale en cada etapa, describa los insumos o información de entrada, identifique al responsable, indique el tiempo requerido utilizando una cifra, unidad y periodo cuando corresponda, y especifique el resultado generado en cada etapa. Distinga si los tiempos son reales, calculados o estimados e indique la fuente o supuesto utilizado en procesos operativos.',
-    '“En la etapa de recepción ingresa el pedido del cliente, el asesor comercial verifica la información en aproximadamente 10 minutos y genera la orden de trabajo. En la etapa de producción, el operario recibe la orden, fabrica el producto en un plazo estimado de 2 horas y entrega el producto terminado para control de calidad.” En esta respuesta, el foco es: qué entra, quién actúa, cuánto tarda y qué sale en cada etapa.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué entra, quién actúa, cuánto tarda y qué sale en cada etapa y no sustituya este dato con información de otro apartado.'
+    '¿Qué perfil requiere cada puesto?',
+    'Para cada puesto, indique los estudios, la experiencia y las competencias que debe tener quien lo ocupe.',
+    '“Repostera: estudios técnicos en pastelería, dos años de experiencia en decoración de tortas, creatividad y orden.”',
+    'La respuesta debe indicar el perfil de al menos un puesto clave.'
 ),
-(78,
-    '¿Qué control y cuello de botella existe?',
-    'Para responder sobre qué control y cuello de botella existe, describa los controles aplicados para asegurar el correcto funcionamiento del proceso e identifique las etapas que podrían limitar la capacidad, generar retrasos o afectar la calidad. Explique brevemente cada uno.',
-    '“Se realizará un control de calidad antes del despacho para verificar que el producto cumpla las especificaciones del cliente. El principal cuello de botella se presenta en la etapa de producción cuando coinciden varios pedidos, por lo que se priorizarán los pedidos según su fecha de entrega y se programará capacidad adicional en periodos de alta demanda.” En esta respuesta, el foco es: qué control y cuello de botella existe.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué control y cuello de botella existe y no sustituya este dato con información de otro apartado.'
-),
--- Capacidad instalada y utilizada
+
+-- 6.3 Gestión del personal (nodo 79)
 (79,
-    '¿Qué capacidad tiene cada recurso por hora, día o mes?',
-    'Para responder sobre qué capacidad tiene cada recurso por hora, día o mes, identifique cada recurso relevante (personal, maquinaria, equipos, instalaciones u otros), indique su capacidad utilizando una cifra, unidad y periodo, y explique brevemente cómo contribuye al proceso.',
-    '“La máquina principal puede producir 50 unidades por hora, el operario procesa hasta 350 unidades por día y el almacén tiene capacidad para 2,000 unidades. Estos valores se basan en pruebas de operación y especificaciones técnicas.” En esta respuesta, el foco es: qué capacidad tiene cada recurso por hora, día o mes.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué capacidad tiene cada recurso por hora, día o mes y no sustituya este dato con información de otro apartado.'
+    '¿Cómo incorporará al personal a la empresa?',
+    'Explique cómo buscará y seleccionará a los candidatos, cómo los contratará y qué inducción recibirán al ingresar.',
+    '“Se publicará la convocatoria en redes sociales, se tomará una prueba práctica de decoración y se contratará con contrato escrito; el primer día se explicarán los procesos, las normas de higiene y la atención de pedidos.”',
+    'La respuesta debe describir al menos cómo se seleccionará y contratará al personal. La contratación debe ser formal.'
 ),
 (79,
-    '¿Qué restricciones reducen la capacidad teórica?',
-    'Para responder sobre qué restricciones reducen la capacidad teórica, identifique los factores que limitan el aprovechamiento máximo de los recursos, como horarios, mantenimiento, disponibilidad de personal, abastecimiento, espacio, tiempos de preparación u otras restricciones operativas. Explique brevemente cada una.',
-    '“La capacidad teórica se reduce por los tiempos de mantenimiento preventivo de la maquinaria, la disponibilidad de personal durante un solo turno de trabajo y los tiempos de espera por abastecimiento de insumos. Estas restricciones disminuyen las horas efectivas de producción.” En esta respuesta, el foco es: qué restricciones reducen la capacidad teórica.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué restricciones reducen la capacidad teórica y no sustituya este dato con información de otro apartado.'
+    '¿Cómo capacitará y motivará al personal?',
+    'Indique qué capacitación recibirá cada puesto, cada cuánto, cómo se evaluará su desempeño y qué hará la empresa para motivar y retener al personal.',
+    '“Se dará una capacitación trimestral en nuevas técnicas de decoración y una evaluación semestral; se reconocerá al trabajador del mes con un bono y se otorgará un día libre en su cumpleaños.”',
+    'La respuesta debe indicar al menos una acción de capacitación o de motivación.'
 ),
-(79,
-    '¿Qué porcentaje se utilizará y existe holgura?',
-    'Para responder sobre qué porcentaje se utilizará y si existe holgura, indique el porcentaje estimado o real de utilización de la capacidad, utilizando una cifra, unidad y periodo. Explique el nivel de capacidad disponible para absorber incrementos de demanda e indique si los datos son reales, calculados o estimados, registrando la fuente o supuesto utilizado en capacidad instalada y utilizada.',
-    '“Durante el primer año se utilizará aproximadamente el 70 % de la capacidad instalada, lo que dejará una holgura del 30 % para atender incrementos de demanda sin necesidad de ampliar los recursos disponibles.” En esta respuesta, el foco es: qué porcentaje se utilizará y si existe holgura.',
-    'No use cifras sin unidad, periodo y origen. Toda estimación debe identificarse claramente y no presentarse como un dato comprobado. Control específico: verifique que la respuesta trate qué porcentaje se utilizará y si existe holgura y no sustituya este dato con información de otro apartado.'
-),
--- Plan de produccion o prestacion
+
+-- 6.4 Planilla y presupuesto de remuneraciones (nodo 80)
 (80,
-    '¿Qué volumen debe producir o atender por periodo?',
-    'Para responder sobre qué volumen debe producir o atender por periodo, indique el volumen previsto de producción o prestación utilizando una cifra, unidad y periodo. Explique brevemente cómo se determinó dicho volumen.',
-    '“Se proyecta producir 1,200 unidades por mes durante el primer año. Este volumen se calculó considerando la demanda estimada, la capacidad instalada y el programa de producción previsto.” En esta respuesta, el foco es: qué volumen debe producir o atender por periodo.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué volumen debe producir o atender por periodo y no sustituya este dato con información de otro apartado.'
+    '¿Qué remuneración mensual tendrá cada puesto?',
+    'Indique la remuneración mensual de cada puesto. La remuneración de un puesto a tiempo completo no puede ser menor a la remuneración mínima vigente. El sistema calculará el costo mensual y anual de la planilla.',
+    '“Administradora: S/ 1 800; repostera: S/ 1 600; ayudante de despacho a tiempo parcial: S/ 700.”',
+    'La respuesta debe indicar la remuneración de cada puesto. Las remuneraciones son decisiones del negocio, pero no pueden estar por debajo de lo que exige la ley.'
 ),
 (80,
-    '¿Cómo se programarán lotes, turnos, inventario y recursos?',
-    'Para responder sobre cómo se programarán lotes, turnos, inventario y recursos, describa la secuencia de planificación indicando quién es responsable, qué información recibe, cómo organiza los lotes de producción o prestación, los turnos de trabajo, el inventario y la asignación de recursos, y qué resultado genera. Incluya las excepciones relevantes para el plan de producción o prestación.',
-    '“El responsable de operaciones revisa el pronóstico de ventas semanal, programa los lotes de producción según la demanda, asigna el personal y los equipos disponibles, verifica el inventario de insumos y genera el cronograma de trabajo. Si existe escasez de materiales, se ajusta el plan y se priorizan los pedidos con fecha de entrega más próxima.” En esta respuesta, el foco es: cómo se programarán lotes, turnos, inventario y recursos.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se programarán lotes, turnos, inventario y recursos y no sustituya este dato con información de otro apartado.'
+    '¿Qué beneficios y aportes asumirá la empresa por cada trabajador?',
+    'Indique el régimen laboral en que contratará al personal y los beneficios y aportes que corresponden a ese régimen (por ejemplo, vacaciones, gratificaciones, compensación por tiempo de servicios y seguro de salud), con la fuente de cada porcentaje o monto.',
+    '“Se contratará en el régimen laboral de la microempresa; los beneficios y el aporte de salud se calcularán según lo que establece ese régimen (fuente: portal del Ministerio de Trabajo).”',
+    'La respuesta debe indicar el régimen laboral y los beneficios que corresponden. Los porcentajes y montos legales deben tener su fuente; sin fuente, se nombran sin cifras.'
 ),
-(80,
-    '¿Qué cambiará en temporada alta o contingencia?',
-    'Para responder sobre qué cambiará en temporada alta o contingencia, describa los ajustes previstos en producción o prestación, personal, turnos, inventarios, recursos o logística para atender incrementos de demanda o situaciones imprevistas.',
-    '“Durante la temporada alta se incrementará la producción mediante un turno adicional y un mayor nivel de inventario de insumos. En caso de contingencias, se priorizarán los pedidos pendientes, se reprogramarán las actividades y se utilizarán proveedores alternativos para mantener la continuidad de las operaciones.” En esta respuesta, el foco es: qué cambiará en temporada alta o contingencia.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué cambiará en temporada alta o contingencia y no sustituya este dato con información de otro apartado.'
-),
--- Equipos, infraestructura y tecnologia
+
+-- 6.5 Constitución de la empresa (nodo 81)
 (81,
-    '¿Qué equipo e infraestructura necesita cada proceso?',
-    'Para responder sobre qué equipo e infraestructura necesita cada proceso, describa cada etapa del proceso e identifique los equipos, instalaciones, herramientas o tecnologías requeridas para su ejecución. Indique quién utiliza cada recurso, cuál es su función dentro del proceso y el resultado que permite obtener. Incluya las excepciones relevantes para equipos, infraestructura y tecnología y distinga entre recursos existentes, propuestos o estimados.',
-    '“En la etapa de producción, el operario utiliza una máquina de corte y una mesa de trabajo para elaborar el producto. En la etapa de control de calidad se emplean equipos de medición para verificar el cumplimiento de las especificaciones. Finalmente, en la etapa de despacho se utilizan equipos de embalaje y transporte para preparar la entrega al cliente.” En esta respuesta, el foco es: qué equipo e infraestructura necesita cada proceso.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué equipo e infraestructura necesita cada proceso y no sustituya este dato con información de otro apartado.'
+    '¿Quiénes serán los socios o titulares y qué aportará cada uno?',
+    'Indique las personas que participarán como dueños o socios y lo que aportará cada una: dinero, bienes, conocimientos o trabajo.',
+    '“La titular será la fundadora, que aportará el horno, sus conocimientos de repostería y el capital inicial.”',
+    'La respuesta debe indicar quién o quiénes serán los titulares y su aporte. La forma jurídica se desarrolla en la pregunta siguiente.'
 ),
 (81,
-    '¿Qué cantidad, capacidad, especificación y costo requiere?',
-    'Para responder sobre qué cantidad, capacidad, especificación y costo requiere, identifique cada equipo, infraestructura o recurso tecnológico necesario e indique su cantidad, capacidad, especificaciones técnicas y costo utilizando una cifra, unidad y periodo cuando corresponda. Distinga si los valores son reales, cotizados, calculados o estimados e indique la fuente o supuesto utilizado en equipos, infraestructura y tecnología.',
-    '“Se requiere una máquina de producción con capacidad de 100 unidades por hora, dos computadoras para gestión administrativa y un área de trabajo de 80 m². La máquina tiene un costo cotizado de S/ 18,000 por unidad y las computadoras un costo estimado de S/ 2,500 cada una.” En esta respuesta, el foco es: qué cantidad, capacidad, especificación y costo requiere.',
-    'No use cifras sin unidad, periodo y origen. Toda estimación debe identificarse claramente y no presentarse como un dato comprobado. Control específico: verifique que la respuesta trate qué cantidad, capacidad, especificación y costo requiere y no sustituya este dato con información de otro apartado.'
+    '¿Qué tipo de empresa constituirá y por qué?',
+    'Indique la forma legal que tendrá el negocio (por ejemplo, persona natural con negocio, EIRL o SAC) y por qué la eligió. Debe ser coherente con los socios indicados en la pregunta anterior.',
+    '“Se constituirá una EIRL, porque hay una sola titular y así se separa el patrimonio personal del de la empresa.”',
+    'La respuesta debe indicar la forma legal y la razón de la elección.'
 ),
 (81,
-    '¿Qué mantenimiento, vida útil y respaldo tendrá?',
-    'Para responder sobre qué mantenimiento, vida útil y respaldo tendrá, describa el mantenimiento previsto para cada equipo o infraestructura, indique su vida útil estimada o confirmada y explique las medidas de respaldo, continuidad o reemplazo en caso de fallas.',
-    '“La maquinaria recibirá mantenimiento preventivo cada seis meses y mantenimiento correctivo cuando sea necesario. Se estima una vida útil de 10 años según las especificaciones del fabricante. Como respaldo, se contará con copias de seguridad de la información, equipos alternativos y proveedores de servicio técnico autorizados.” En esta respuesta, el foco es: qué mantenimiento, vida útil y respaldo tendrá.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué mantenimiento, vida útil y respaldo tendrá y no sustituya este dato con información de otro apartado.'
+    '¿Qué trámites seguirá para constituirla?',
+    'Mencione los trámites para constituir la empresa (por ejemplo, reserva de nombre, minuta, escritura pública, inscripción registral e inscripción en el RUC), con el costo y el plazo de cada uno y su fuente. Estos costos se sumarán a los gastos preoperativos.',
+    '“Reserva de nombre, elaboración de la minuta, escritura pública ante notario, inscripción en Registros Públicos e inscripción en el RUC. Los costos y plazos se tomaron del tarifario de la notaría y del portal de registros.”',
+    'La respuesta debe mencionar los trámites principales. Los costos y plazos deben tener fuente; sin fuente, los trámites se mencionan sin cifras.'
 ),
--- Gestion de calidad
-(82,
-    '¿Qué significa calidad en cada etapa?',
-    'Para responder qué significa calidad en cada etapa, mencione los elementos indispensables para gestión de calidad y explique brevemente cada uno.',
-    '“La calidad se comprobará mediante especificaciones, entrega puntual, tasa de reclamos y satisfacción del cliente.” En esta respuesta, el foco es: qué significa calidad en cada etapa.',
-    'Evite afirmaciones absolutas o promocionales sin comparación y evidencia. Explique cómo se demostrará la diferencia. Control específico: verifique que la respuesta trate qué significa calidad en cada etapa y no sustituya este dato con información de otro apartado.'
+
+-- 6.6.1 Aspectos laborales y tributarios (nodo 83)
+(83,
+    '¿En qué régimen tributario se acogerá el negocio y por qué?',
+    'Indique el régimen tributario elegido (Nuevo RUS, Régimen Especial de Renta, Régimen MYPE Tributario o Régimen General) y por qué es el adecuado según los ingresos esperados y la actividad del negocio. Indique también si sus ventas están afectas al IGV o exoneradas (por ejemplo, en la Amazonía según la Ley 27037, en el Nuevo RUS o por el tipo de producto), con la fuente.',
+    '“Se acogerá al Régimen MYPE Tributario, porque los ingresos esperados están dentro de su límite y permite emitir facturas a las empresas que piden bocaditos.”',
+    'La respuesta debe indicar un régimen tributario válido para un negocio y la razón de la elección. Los límites y tasas del régimen deben tener fuente si se mencionan.'
 ),
-(82,
-    '¿En qué puntos, con qué método y responsable se controlará?',
-    'Para precisar en qué puntos, con qué método y responsable se controlará, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de gestión de calidad. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“Para gestión de calidad, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: en qué puntos, con qué método y responsable se controlará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate en qué puntos, con qué método y responsable se controlará y no sustituya este dato con información de otro apartado.'
+(83,
+    '¿Qué obligaciones tributarias y laborales periódicas deberá cumplir?',
+    'Mencione las obligaciones que el negocio deberá cumplir de forma regular: emisión de comprobantes de pago, declaraciones y pagos mensuales, libros contables, registro de trabajadores en la planilla electrónica y pago de remuneraciones y beneficios.',
+    '“Emitir boletas y facturas electrónicas, declarar y pagar los impuestos cada mes, llevar los libros que exige el régimen y registrar a los trabajadores en la planilla electrónica.”',
+    'La respuesta debe mencionar las obligaciones principales. Ninguna obligación legal puede presentarse como opcional. No acepte que la licencia de funcionamiento se renueve periódicamente: su vigencia es indeterminada (Ley 28976); lo que se renueva es el certificado ITSE.'
 ),
-(82,
-    '¿Cómo se registrarán y corregirán errores o reclamos?',
-    'Para explicar cómo se registrarán y corregirán errores o reclamos, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para gestión de calidad.',
-    '“Para gestión de calidad, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se registrarán y corregirán errores o reclamos.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se registrarán y corregirán errores o reclamos y no sustituya este dato con información de otro apartado.'
-),
--- Compras
+
+-- 6.6.2 Permisos y licencias (nodo 84)
 (84,
-    '¿Qué se compra, cuánto y cuándo se repone?',
-    'Para responder sobre qué se compra, cuánto y cuándo se repone, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en compras.',
-    '“Para compras, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué se compra, cuánto y cuándo se repone.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué se compra, cuánto y cuándo se repone y no sustituya este dato con información de otro apartado.'
+    '¿Qué licencias, registros o permisos necesita para operar?',
+    'Mencione las licencias, registros, autorizaciones o certificados que necesita el negocio y la entidad que otorga cada uno: la licencia de funcionamiento (municipalidad), que exige que la zonificación del lugar permita la actividad; el certificado de inspección técnica de seguridad en edificaciones (ITSE); y los permisos del sector según lo que haga el negocio (por ejemplo, autorización sanitaria para vender alimentos o para una piscina de uso colectivo, o el registro del ministerio del sector). Si el negocio no necesita alguno, diga por qué.',
+    '“Licencia de funcionamiento (municipalidad), certificado de inspección técnica de seguridad (municipalidad) y autorización sanitaria para la venta de alimentos (autoridad sanitaria).”',
+    'La respuesta debe mencionar los permisos principales con la entidad que los otorga. Si el negocio tiene un local o un inmueble donde atiende al público, debe incluir la licencia de funcionamiento y el certificado ITSE; si trabaja con alimentos, salud o una piscina de uso colectivo, el permiso sanitario. Se acepta que diga que no necesita un permiso si explica por qué. No invente nombres ni números de normas.'
 ),
 (84,
-    '¿Cómo se cotiza, selecciona, aprueba y paga?',
-    'Para explicar cómo se cotiza, selecciona, aprueba y paga, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para compras.',
-    '“Para compras, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se cotiza, selecciona, aprueba y paga.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se cotiza, selecciona, aprueba y paga y no sustituya este dato con información de otro apartado.'
+    '¿Qué requisitos, costo y plazo tiene cada permiso?',
+    'Para cada permiso, indique sus requisitos principales, su costo, el plazo del trámite y su vigencia, con la fuente (portal o tarifario de la entidad). Señale cuáles debe tener antes de abrir. La licencia de funcionamiento tiene vigencia indeterminada: no se renueva; el certificado ITSE sí tiene vigencia y se renueva. Estos costos se sumarán a los gastos preoperativos.',
+    '“La licencia de funcionamiento requiere el certificado de seguridad y se tramita antes de abrir; su costo y plazo se tomaron del texto único de procedimientos de la municipalidad.”',
+    'La respuesta debe indicar los requisitos o el costo de al menos un permiso. Los costos y plazos deben tener fuente; sin fuente, se mencionan sin cifras. No acepte que la licencia de funcionamiento se renueve periódicamente: su vigencia es indeterminada (Ley 28976); lo que se renueva es el certificado ITSE.'
 ),
-(84,
-    '¿Cómo se recibe y verifica cantidad, calidad y documentos?',
-    'Para responder sobre cómo se recibe y verifica cantidad, calidad y documentos, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en compras.',
-    '“La calidad se comprobará mediante especificaciones, entrega puntual, tasa de reclamos y satisfacción del cliente.” En esta respuesta, el foco es: cómo se recibe y verifica cantidad, calidad y documentos.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate cómo se recibe y verifica cantidad, calidad y documentos y no sustituya este dato con información de otro apartado.'
-),
--- Proveedores operativos
+
+-- 6.7 Plan de implementación (nodo 85)
 (85,
-    '¿Qué proveedor abastece cada recurso o servicio?',
-    'Para precisar qué proveedor abastece cada recurso o servicio, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de proveedores operativos. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“Ofreceré productos personalizados por pedido, con opciones estándar y premium, mediante atención presencial y digital.” En esta respuesta, el foco es: qué proveedor abastece cada recurso o servicio.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué proveedor abastece cada recurso o servicio y no sustituya este dato con información de otro apartado.'
+    '¿Qué actividades debe realizar para poner en marcha el negocio?',
+    'Mencione las actividades necesarias antes de abrir: trámites de constitución y permisos, acondicionamiento del local, compra de equipos, contratación del personal, pruebas y lanzamiento.',
+    '“Constituir la empresa, alquilar y acondicionar el local, tramitar la licencia y la autorización sanitaria, comprar los equipos, contratar a la repostera, hacer una prueba de producción y lanzar la promoción de apertura.”',
+    'La respuesta debe mencionar las actividades principales de puesta en marcha.'
 ),
 (85,
-    '¿Cómo se evaluará precio, calidad, plazo y cumplimiento?',
-    'Para responder sobre cómo se evaluará precio, calidad, plazo y cumplimiento, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en proveedores operativos.',
-    '“El precio preliminar será de S/ 80 por unidad, sujeto a costo, personalización y validación con clientes.” En esta respuesta, el foco es: cómo se evaluará precio, calidad, plazo y cumplimiento.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate cómo se evaluará precio, calidad, plazo y cumplimiento y no sustituya este dato con información de otro apartado.'
+    '¿En qué orden y en cuánto tiempo realizará cada actividad?',
+    'Indique la secuencia de las actividades, la duración de cada una y cuáles dependen de otras, y cuándo empezará a vender: la puesta en marcha termina antes del primer mes de ventas. Con esto se arma el cronograma (diagrama de Gantt); puede adjuntarlo.',
+    '“Mes 1: constitución de la empresa y alquiler del local. Mes 2: acondicionamiento, compra de equipos y trámite de la licencia. Mes 3: contratación, prueba de producción y apertura.”',
+    'La respuesta debe indicar el orden y la duración de las actividades principales. Si el plan registra permisos, debe ser coherente con sus plazos. Las actividades indispensables para operar (licencia, acondicionamiento, canales de venta) deben terminar antes del primer mes de ventas de la meta registrada; si la meta empieza en un mes del calendario, la puesta en marcha va antes de ese mes.'
 ),
-(85,
-    '¿Qué proveedor alternativo existe?',
-    'Para precisar qué proveedor alternativo existe, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de proveedores operativos. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“Un proveedor local abastecerá el insumo principal y un servicio externo realizará entregas en horas de alta demanda.” En esta respuesta, el foco es: qué proveedor alternativo existe.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué proveedor alternativo existe y no sustituya este dato con información de otro apartado.'
-),
--- Inventarios y almacenamiento
-(86,
-    '¿Qué se almacenará y bajo qué condiciones?',
-    'Para responder qué se almacenará y bajo qué condiciones, mencione los elementos indispensables para inventarios y almacenamiento y explique brevemente cada uno.',
-    '“Para inventarios y almacenamiento, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué se almacenará y bajo qué condiciones.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué se almacenará y bajo qué condiciones y no sustituya este dato con información de otro apartado.'
-),
-(86,
-    '¿Qué stock mínimo, máximo y de seguridad necesita?',
-    'Para responder qué stock mínimo, máximo y de seguridad necesita, mencione los elementos indispensables para inventarios y almacenamiento y explique brevemente cada uno.',
-    '“Para inventarios y almacenamiento, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué stock mínimo, máximo y de seguridad necesita.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué stock mínimo, máximo y de seguridad necesita y no sustituya este dato con información de otro apartado.'
+
+-- ==========================================================================
+-- CAPÍTULO VII. PLAN FINANCIERO
+-- ==========================================================================
+
+-- 7.1 Supuestos financieros (nodo 87)
+(87,
+    '¿En qué horizonte y con qué periodicidad hará las proyecciones financieras?',
+    'Indique cuántos años abarcará la evaluación (por ejemplo, cinco años), si el primer año se proyectará por meses y en qué moneda se expresarán las cifras.',
+    '“El horizonte será de cinco años, con el primer año proyectado por meses y los siguientes por año, en soles.”',
+    'La respuesta debe indicar la periodicidad de las proyecciones. Si no indica el horizonte o la moneda, es válida: se usan cinco años y soles como supuesto.'
 ),
 (87,
-    '¿Cómo se registrará, rotará y controlará la merma?',
-    'Para explicar cómo se registrará, rotará y controlará la merma, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para inventarios y almacenamiento.',
-    '“Para inventarios y almacenamiento, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se registrará, rotará y controlará la merma.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se registrará, rotará y controlará la merma y no sustituya este dato con información de otro apartado.'
+    '¿Qué tasas usará en las proyecciones y de qué fuente proviene cada una?',
+    'Indique las tasas que aplicará: inflación, crecimiento de las ventas y, si corresponde, aumento de precios, con la fuente de cada una. El crecimiento de las ventas debe ser coherente con la proyección de demanda. El impuesto a la renta y el IGV no necesita indicarlos: el sistema aplica las tasas vigentes según el régimen tributario que eligió.',
+    '“Inflación anual según la meta del banco central; crecimiento de las ventas según la proyección de demanda del capítulo III; el precio subirá cada año según la inflación.”',
+    'La respuesta debe indicar un solo valor (no un rango) para cada tasa que mencione, con su fuente, y al menos la inflación o el crecimiento de las ventas. El impuesto a la renta y el IGV NO son obligatorios: si no los menciona, la respuesta es válida, porque el sistema aplica las tasas legales vigentes según el régimen tributario.'
 ),
--- Logistica de salida
+
+-- 7.2 Plan de inversiones (nodo 88)
+(88,
+    '¿Qué activos fijos e intangibles requiere y cuánto cuesta cada uno?',
+    'Mencione los equipos, mobiliario, acondicionamiento, software u otros activos que necesita, con la cantidad y el costo de cada uno y su fuente (cotización, catálogo o proforma). Los equipos y su vida útil se registraron en el Plan de Operaciones.',
+    '“Horno industrial: S/ 4 500; batidora de 20 litros: S/ 1 800; refrigeradora: S/ 1 500; mesa de acero: S/ 600 (cotizaciones de dos proveedores de equipos).”',
+    'La respuesta debe indicar el costo de los activos principales con su fuente o como estimación del tesista.'
+),
+(88,
+    '¿Qué gastos preoperativos tendrá y cuánto cuesta cada uno?',
+    'Mencione los gastos necesarios antes de empezar a vender: constitución de la empresa, licencias y permisos, acondicionamiento menor, capacitación inicial y lanzamiento, con el costo de cada uno y su fuente. Si paga una garantía por el local, indíquela aparte: no es un gasto, porque se recupera al terminar el contrato.',
+    '“Constitución de la empresa: S/ 600; licencia y certificados: S/ 400; promoción de apertura: S/ 500. Además, una garantía de S/ 1 200 por el alquiler del local, que se devuelve al terminar el contrato.”',
+    'La respuesta debe indicar los gastos preoperativos principales con su costo. Deben ser coherentes con lo registrado en Constitución de la empresa y, si se registraron, en Permisos y licencias.'
+),
+(88,
+    '¿Cuántos meses de gastos necesita cubrir antes de que las ventas sean suficientes?',
+    'Indique cuántos meses de costos y gastos operativos debe cubrir el capital de trabajo hasta que las ventas paguen la operación, y por qué. El sistema calculará el monto con los costos y gastos mensuales del plan.',
+    '“Se cubrirán dos meses de costos y gastos, porque los pedidos se cobran con adelanto y las ventas se estabilizan en el tercer mes.”',
+    'La respuesta debe indicar el periodo que cubrirá el capital de trabajo y su justificación.'
+),
+
+-- 7.3 Fuentes de financiamiento (nodo 89)
 (89,
-    '¿Cuándo se considera listo el producto o servicio?',
-    'Para responder cuándo se considera listo el producto o servicio, use datos concretos del proyecto vinculados con logística de salida. Si falta información.',
-    '“Ofreceré productos personalizados por pedido, con opciones estándar y premium, mediante atención presencial y digital.” En esta respuesta, el foco es: cuándo se considera listo el producto o servicio.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuándo se considera listo el producto o servicio y no sustituya este dato con información de otro apartado.'
+    '¿Cuánto aportarán los socios o titulares?',
+    'Indique el monto que aportarán los socios o titulares, en dinero o en bienes. Debe ser coherente con los aportes registrados en Constitución de la empresa.',
+    '“La titular aportará S/ 8 000 en efectivo y el horno, valorizado en S/ 4 500.”',
+    'La respuesta debe indicar el monto del aporte propio.'
+),
+(89,
+    '¿Qué financiamiento externo usará y con qué condiciones?',
+    'Indique la entidad, el monto, la tasa efectiva anual (TEA), el plazo y el periodo de gracia del préstamo, con su fuente (simulador o tarifario de la entidad). Si no usará financiamiento externo, indíquelo. El sistema calculará la cuota.',
+    '“Préstamo de S/ 10 000 de una caja municipal, con una TEA de 28 % y un plazo de 24 meses, sin periodo de gracia (simulador de la entidad).”',
+    'La respuesta debe indicar un solo valor de monto y tasa del financiamiento (no rangos), o que no habrá financiamiento externo. La tasa de una entidad debe tener fuente; un préstamo familiar sin intereses tiene tasa 0 y no la necesita. Si el préstamo no tiene plazo fijo ni periodo de gracia, es válida: se propone un plazo como supuesto.'
+),
+
+-- 7.4 Estructura de costos: fijos y variables (nodo 90)
+(90,
+    '¿Qué costos operativos y logísticos tendrá el negocio cada mes?',
+    'Indique los costos de operar que no son inversión ni planilla: insumos, servicios (luz, agua, gas), transporte, mantenimiento, mermas y otros, con su monto mensual y su fuente (cotización, recibo o estimación). Los servicios básicos y el mantenimiento se consideran costos fijos, salvo que aumenten directamente con cada unidad producida.',
+    '“Insumos: unos S/ 2 200 al mes para 88 tortas; gas: S/ 120; luz y agua: S/ 180; delivery: S/ 200; mantenimiento: S/ 50.”',
+    'La respuesta debe indicar al menos los costos operativos principales con su monto mensual. Los montos deben tener fuente o indicarse como estimación del tesista.'
 ),
 (90,
-    '¿Cómo se preparará, verificará y despachará?',
-    'Para explicar cómo se preparará, verificará y despachará, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para logística de salida.',
-    '“Para logística de salida, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se preparará, verificará y despachará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se preparará, verificará y despachará y no sustituya este dato con información de otro apartado.'
+    '¿Qué gastos administrativos tendrá el negocio cada mes?',
+    'Indique los gastos de administración que no se registraron en los costos operativos: alquiler (si no se incluyó antes), contador, internet y teléfono, útiles, software u otros, con su monto mensual. Si el negocio no tiene gastos administrativos (por ejemplo, el dueño lleva las cuentas y no tiene oficina), indíquelo. El sistema usará estos gastos, junto con la planilla, el marketing y los costos operativos, en el estado de resultados y el flujo de caja.',
+    '“Contador: S/ 200; internet y teléfono: S/ 90; útiles de oficina: S/ 30; alquiler del local: S/ 1 200.”',
+    'La respuesta debe indicar los gastos administrativos principales con su monto mensual, o que el negocio no tiene gastos administrativos. Decir que no los tiene es válido (por ejemplo, un negocio pequeño cuyo dueño lleva las cuentas): no se exige una justificación extensa ni se le piden gastos que no mencionó. No repita gastos ya registrados en otros apartados.'
 ),
+(90,
+    '¿Qué costos del negocio son fijos y cuáles son variables?',
+    'Clasifique los costos ya registrados (operativos, planilla, marketing y gastos administrativos): los fijos no cambian con el volumen de ventas y los variables cambian con cada unidad vendida. La luz, el agua, el internet y el mantenimiento son fijos, salvo que aumenten con cada unidad producida. El sistema la propone a partir de los datos financieros confirmados; revísela.',
+    '“Fijos: alquiler, sueldos, contador e internet. Variables: insumos, cajas y costo de delivery por pedido.”',
+    'La respuesta debe clasificar los costos principales en fijos y variables. Los montos deben coincidir con los registrados en los apartados anteriores.'
+),
+
+-- 7.5 Costos unitarios (nodo 91)
 (91,
-    '¿Cómo se confirmará la entrega y se resolverán incidencias?',
-    'Para explicar cómo se confirmará la entrega y se resolverán incidencias, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para logística de salida.',
-    '“Para logística de salida, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se confirmará la entrega y se resolverán incidencias.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se confirmará la entrega y se resolverán incidencias y no sustituya este dato con información de otro apartado.'
-),
--- Costos operativos y logisticos
-(93,
-    '¿Qué costos genera cada proceso y recurso?',
-    'Para responder sobre qué costos genera cada proceso y recurso, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en costos operativos y logísticos.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué costos genera cada proceso y recurso.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué costos genera cada proceso y recurso y no sustituya este dato con información de otro apartado.'
-),
-(93,
-    '¿Qué cantidades de insumos, horas y servicios consume cada proceso por periodo?',
-    'Para responder qué cantidades de insumos, horas y servicios consume cada proceso por periodo, registre cantidades físicas, unidad y periodo para cada proceso operativo y logístico. La valorización en soles se realizará en el plan financiero.',
-    '“Cada pedido consume 2 metros de material y 1,5 horas de trabajo; el reparto requiere 40 entregas mensuales.” En esta respuesta, el foco es: qué cantidades de insumos, horas y servicios consume cada proceso por periodo.',
-    'No use cifras sin unidad, periodo y origen. Control específico: verifique que la respuesta trate qué cantidades de insumos, horas y servicios consume cada proceso por periodo y no sustituya este dato con información de otro apartado.'
-),
-(93,
-    '¿Qué mermas, mantenimiento y distribución deben incluirse?',
-    'Para responder qué mermas, mantenimiento y distribución deben incluirse, mencione los elementos indispensables para costos operativos y logísticos y explique brevemente cada uno.',
-    '“Para costos operativos y logísticos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué mermas, mantenimiento y distribución deben incluirse.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué mermas, mantenimiento y distribución deben incluirse y no sustituya este dato con información de otro apartado.'
+    '¿Cuánto cuesta cada insumo que se usa en una unidad o servicio?',
+    'Indique el precio de compra de cada insumo de la ficha técnica (Producción de bienes o prestación de servicios), con su unidad y su fuente. El sistema calculará el costo unitario con las cantidades ya registradas.',
+    '“Harina: S/ 3.50 por kilo; huevos: S/ 0.50 por unidad; azúcar: S/ 3.80 por kilo; mantequilla: S/ 14 por kilo; crema: S/ 12 por kilo (precios del mayorista).”',
+    'La respuesta debe indicar el precio de los insumos principales con su unidad. Los precios deben tener fuente o indicarse como estimación del tesista.'
 ),
 
-
--- Capitulo VI. Organizacion de la Empresa====================
--- Estructura organizacional
-(95,
-    '¿Qué áreas necesita la empresa al inicio?',
-    'Para responder qué áreas necesita la empresa al inicio, mencione los elementos indispensables para estructura organizacional y explique brevemente cada uno.',
-    '“Para estructura organizacional, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué áreas necesita la empresa al inicio.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué áreas necesita la empresa al inicio y no sustituya este dato con información de otro apartado.'
-),
-(95,
-    '¿Quién decide, coordina y reporta a quién?',
-    'Para precisar quién decide, coordina y reporta a quién, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de estructura organizacional. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quién decide, coordina y reporta a quién.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate quién decide, coordina y reporta a quién y no sustituya este dato con información de otro apartado.'
-),
-(95,
-    '¿Qué se terceriza y cómo cambiará al crecer?',
-    'Para explicar qué se terceriza y cómo cambiará al crecer, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para estructura organizacional.',
-    '“Para estructura organizacional, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué se terceriza y cómo cambiará al crecer.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué se terceriza y cómo cambiará al crecer y no sustituya este dato con información de otro apartado.'
+-- 7.6 Punto de equilibrio (nodo 92)
+(92,
+    '¿Qué nivel de ventas necesita el negocio para cubrir sus costos?',
+    'El sistema calcula cuántas unidades y cuántos soles debe vender el negocio por mes para no ganar ni perder, con los datos financieros confirmados: los costos fijos, el precio sin IGV y el costo variable por unidad. Revise el resultado y su interpretación.',
+    '“El punto de equilibrio es de unas 55 tortas al mes, por debajo de la meta promedio de 88.”',
+    'La respuesta debe indicar el punto de equilibrio en unidades o en soles, calculado con los datos registrados.'
 ),
 
--- Organigrama
+-- 7.7 Estado de resultados proyectado (nodo 93)
+(93,
+    '¿Qué utilidad proyecta el negocio en cada año?',
+    'El sistema presenta el estado de resultados de cada año (el primero por meses), calculado con los datos financieros confirmados: ventas, costos, gastos, depreciación, intereses, impuesto a la renta y utilidad neta. Las ventas de cada año salen de la meta de ventas, el precio y el crecimiento indicado. Revise los resultados y su interpretación.',
+    '“La utilidad neta del primer año es positiva y crece a partir del segundo año, cuando aumentan las ventas.”',
+    'La respuesta debe presentar la utilidad por año. Las cifras deben provenir de los datos registrados o de operaciones con ellos.'
+),
+
+-- 7.8 Balance general proyectado (nodo 94)
+(94,
+    '¿Cómo quedará la situación financiera del negocio al cierre de cada año?',
+    'El sistema presenta el balance general al inicio y al cierre de cada año, calculado con los datos financieros confirmados: activos (caja, activos fijos netos de depreciación, gastos preoperativos y garantías), deuda (saldo del préstamo) y patrimonio (aporte y utilidades acumuladas). Revise los resultados y su interpretación.',
+    '“Al cierre del primer año, los activos suman la caja acumulada y los equipos depreciados; el pasivo es el saldo del préstamo y el patrimonio, el aporte más la utilidad.”',
+    'La respuesta debe presentar activos, pasivos y patrimonio, y el activo debe ser igual al pasivo más el patrimonio.'
+),
+
+-- 7.9 Flujo de caja (nodo 95)
+(95,
+    '¿Qué flujo de caja tendrá el negocio en cada periodo?',
+    'El sistema presenta las entradas y salidas de dinero de cada periodo (el primer año por meses), calculadas con los datos financieros confirmados, incluidos la inversión inicial, el préstamo y el capital de trabajo. Revise si hay meses con déficit e indique cómo se cubrirán.',
+    '“El flujo es negativo en el año 0 por la inversión y positivo desde el primer año; no hay meses con déficit gracias al capital de trabajo.”',
+    'La respuesta debe presentar el flujo de caja por periodo, coherente con la inversión, el financiamiento y el estado de resultados.'
+),
+
+-- 7.10 VAN, TIR y periodo de recuperación (nodo 96)
 (96,
-    '¿Qué puestos existen desde el inicio y cuáles después?',
-    'Para responder qué puestos existen desde el inicio y cuáles después, mencione los elementos indispensables para organigrama y explique brevemente cada uno.',
-    '“Para organigrama, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué puestos existen desde el inicio y cuáles después.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué puestos existen desde el inicio y cuáles después y no sustituya este dato con información de otro apartado.'
+    '¿Qué tasa de descuento usará para evaluar el proyecto y cómo la obtuvo?',
+    'Indique si evaluará el proyecto con el costo promedio ponderado de capital (WACC) o con el costo de oportunidad del capital propio (COK), y el costo del capital propio: la rentabilidad mínima que exige el socio, como un solo valor (por ejemplo, 32 %), con su método y su fuente. Suele ser mayor que la tasa del préstamo, porque el socio asume más riesgo. Si usa WACC, el sistema lo calcula con el aporte, el préstamo, su TEA y el escudo fiscal del impuesto a la renta. Con esa tasa, el sistema calculará el VAN, la TIR y el periodo de recuperación en la pregunta siguiente.',
+    '“Se usará el WACC. El costo del capital propio es de 32 %: la rentabilidad de un depósito a plazo más una prima por el riesgo de un negocio nuevo, mayor que la TEA del préstamo (28 %).”',
+    'La respuesta debe indicar si usará WACC o COK y el costo del capital propio como un solo valor (no un rango), con cómo se obtuvo. También es válida si el estudiante dice que no tiene una tasa propia y pide usar la que corresponda a sus datos: el sistema la propone y la declara como supuesto.'
 ),
 (96,
-    '¿A quién reporta cada puesto?',
-    'Para precisar a quién reporta cada puesto, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de organigrama. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: a quién reporta cada puesto.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate a quién reporta cada puesto y no sustituya este dato con información de otro apartado.'
-),
-(96,
-    '¿El organigrama coincide con funciones y planilla?',
-    'Para responder si el organigrama coincide con funciones y planilla, use datos concretos del proyecto vinculados con organigrama.',
-    '“Para organigrama, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: el organigrama coincide con funciones y planilla.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate si el organigrama coincide con funciones y planilla y no sustituya este dato con información de otro apartado.'
-),
--- Puestos requeridos
-(97,
-    '¿Qué puestos son indispensables para operar?',
-    'Para responder qué puestos son indispensables para operar, mencione los elementos indispensables para puestos requeridos y explique brevemente cada uno.',
-    '“Para puestos requeridos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué puestos son indispensables para operar.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué puestos son indispensables para operar y no sustituya este dato con información de otro apartado.'
-),
-(97,
-    '¿Qué cantidad y jornada requiere cada puesto?',
-    'Para responder sobre qué cantidad y jornada requiere cada puesto, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en puestos requeridos.',
-    '“Para puestos requeridos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué cantidad y jornada requiere cada puesto.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué cantidad y jornada requiere cada puesto y no sustituya este dato con información de otro apartado.'
-),
-(97,
-    '¿En qué etapa se incorporará cada uno?',
-    'Para responder en qué etapa se incorporará cada uno, mencione los elementos indispensables para puestos requeridos y explique brevemente cada uno.',
-    '“Para puestos requeridos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: en qué etapa se incorporará cada uno.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate en qué etapa se incorporará cada uno y no sustituya este dato con información de otro apartado.'
-),
--- Perfiles, funciones y responsabilidades
-(98,
-    '¿Qué propósito y funciones tiene cada puesto?',
-    'Para responder qué propósito y funciones tiene cada puesto, mencione los elementos indispensables para perfiles, funciones y responsabilidades y explique brevemente cada uno.',
-    '“Para perfiles, funciones y responsabilidades, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué propósito y funciones tiene cada puesto.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué propósito y funciones tiene cada puesto y no sustituya este dato con información de otro apartado.'
-),
-(98,
-    '¿Qué estudios, experiencia y competencias necesita?',
-    'Para responder qué estudios, experiencia y competencias necesita, mencione los elementos indispensables para perfiles, funciones y responsabilidades y explique brevemente cada uno.',
-    '“Las alternativas ofrecen un servicio básico; queda espacio para una opción con seguimiento, personalización y garantía clara.” En esta respuesta, el foco es: qué estudios, experiencia y competencias necesita.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué estudios, experiencia y competencias necesita y no sustituya este dato con información de otro apartado.'
-),
-(98,
-    '¿Con qué indicador se evaluará?',
-    'Para responder con qué indicador se evaluará, mencione los elementos indispensables para perfiles, funciones y responsabilidades y explique brevemente cada uno.',
-    '“Incrementar la recompra del 20 % al 30 % durante el primer año, medida mensualmente por el responsable comercial.” En esta respuesta, el foco es: con qué indicador se evaluará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate con qué indicador se evaluará y no sustituya este dato con información de otro apartado.'
-),
--- Reclutamiento y seleccion
-(99,
-    '¿Cómo encontrará candidatos y qué requisitos filtrará?',
-    'Para explicar cómo encontrará candidatos y qué requisitos filtrará, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para reclutamiento y selección.',
-    '“Para reclutamiento y selección, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo encontrará candidatos y qué requisitos filtrará.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate cómo encontrará candidatos y qué requisitos filtrará y no sustituya este dato con información de otro apartado.'
-),
-(99,
-    '¿Qué entrevista o prueba comprobará competencias?',
-    'Para responder qué entrevista o prueba comprobará competencias, mencione los elementos indispensables para reclutamiento y selección y explique brevemente cada uno.',
-    '“Las alternativas ofrecen un servicio básico; queda espacio para una opción con seguimiento, personalización y garantía clara.” En esta respuesta, el foco es: qué entrevista o prueba comprobará competencias.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué entrevista o prueba comprobará competencias y no sustituya este dato con información de otro apartado.'
-),
-(99,
-    '¿Quién decide y qué documentos se solicitarán?',
-    'Para precisar quién decide y qué documentos se solicitarán, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de reclutamiento y selección. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quién decide y qué documentos se solicitarán.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate quién decide y qué documentos se solicitarán y no sustituya este dato con información de otro apartado.'
-),
--- Contratacion e induccion
-(100,
-    '¿Qué modalidad y condiciones se aplicarán?',
-    'Para responder qué modalidad y condiciones se aplicarán, mencione los elementos indispensables para contratación e inducción y explique brevemente cada uno.',
-    '“Para contratación e inducción, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué modalidad y condiciones se aplicarán.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué modalidad y condiciones se aplicarán y no sustituya este dato con información de otro apartado.'
-),
-(100,
-    '¿Qué documentos y obligaciones deben cumplirse?',
-    'Para responder qué documentos y obligaciones deben cumplirse, mencione los elementos indispensables para contratación e inducción y explique brevemente cada uno.',
-    '“Para contratación e inducción, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué documentos y obligaciones deben cumplirse.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué documentos y obligaciones deben cumplirse y no sustituya este dato con información de otro apartado.'
-),
-(100,
-    '¿Qué inducción recibirá el personal?',
-    'Para precisar qué inducción recibirá el personal, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de contratación e inducción. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“Para contratación e inducción, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué inducción recibirá el personal.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate qué inducción recibirá el personal y no sustituya este dato con información de otro apartado.'
-),
---  Capacitacion y evaluacion
-(101,
-    '¿Qué conocimientos debe fortalecer cada puesto?',
-    'Para responder qué conocimientos debe fortalecer cada puesto, mencione los elementos indispensables para capacitación y evaluación y explique brevemente cada uno.',
-    '“Para capacitación y evaluación, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué conocimientos debe fortalecer cada puesto.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué conocimientos debe fortalecer cada puesto y no sustituya este dato con información de otro apartado.'
-),
-(101,
-    '¿Qué capacitación, frecuencia, costo y responsable tendrá?',
-    'Para responder sobre qué capacitación, frecuencia, costo y responsable tendrá, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en capacitación y evaluación.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué capacitación, frecuencia, costo y responsable tendrá.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué capacitación, frecuencia, costo y responsable tendrá y no sustituya este dato con información de otro apartado.'
-),
-(101,
-    '¿Cómo se evaluará aprendizaje y desempeño?',
-    'Para explicar cómo se evaluará aprendizaje y desempeño, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para capacitación y evaluación.',
-    '“Para capacitación y evaluación, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se evaluará aprendizaje y desempeño.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se evaluará aprendizaje y desempeño y no sustituya este dato con información de otro apartado.'
-),
--- Motivacion y retencion
-(102,
-    '¿Qué factores motivan al personal?',
-    'Para precisar qué factores motivan al personal, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de motivación y retención. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: qué factores motivan al personal.',
-    'El cálculo debe ejecutarse con fórmulas deterministas y entradas aprobadas. La IA solo explica resultados; no reemplaza el motor financiero. Control específico: verifique que la respuesta trate qué factores motivan al personal y no sustituya este dato con información de otro apartado.'
-),
-(102,
-    '¿Qué reconocimiento, comunicación y desarrollo se aplicarán?',
-    'Para responder qué reconocimiento, comunicación y desarrollo se aplicarán, mencione los elementos indispensables para motivación y retención y explique brevemente cada uno.',
-    '“Para motivación y retención, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué reconocimiento, comunicación y desarrollo se aplicarán.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué reconocimiento, comunicación y desarrollo se aplicarán y no sustituya este dato con información de otro apartado.'
-),
-(102,
-    '¿Cómo se medirá clima, productividad y permanencia?',
-    'Para explicar cómo se medirá clima, productividad y permanencia, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para motivación y retención.',
-    '“Para motivación y retención, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se medirá clima, productividad y permanencia.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se medirá clima, productividad y permanencia y no sustituya este dato con información de otro apartado.'
-),
--- Planilla y remuneraciones
-(103,
-    '¿Cuántas personas requiere y cuándo ingresan?',
-    'Para precisar cuántas personas requiere y cuándo ingresan, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de planilla y remuneraciones. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“Para planilla y remuneraciones, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cuántas personas requiere y cuándo ingresan.',
-    'Solicite solo datos necesarios y evite estereotipos o características que no influyan en la compra. Proteja información personal. Control específico: verifique que la respuesta trate cuántas personas requiere y cuándo ingresan y no sustituya este dato con información de otro apartado.'
-),
-(103,
-    '¿Qué remuneración, beneficios y cargas corresponden?',
-    'Para responder qué remuneración, beneficios y cargas corresponden, mencione los elementos indispensables para planilla y remuneraciones y explique brevemente cada uno.',
-    '“Para planilla y remuneraciones, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué remuneración, beneficios y cargas corresponden.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué remuneración, beneficios y cargas corresponden y no sustituya este dato con información de otro apartado.'
-),
-(103,
-    '¿Cuál es el costo mensual y anual?',
-    'Para responder sobre cuál es el costo mensual y anual, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en planilla y remuneraciones.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: cuál es el costo mensual y anual.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate cuál es el costo mensual y anual y no sustituya este dato con información de otro apartado.'
-),
--- Constitucion de la empresa
-(104,
-    '¿Qué forma legal se evalúa y por qué?',
-    'Para fundamentar qué forma legal se evalúa y por qué, explique la causa y vínculela con un beneficio, problema o evidencia del proyecto. Si es una opinión, márquela como hipótesis pendiente de validación.',
-    '“Para constitución de la empresa, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué forma legal se evalúa y por qué.',
-    'Verifique que la respuesta trate qué forma legal se evalúa y por qué y no sustituya este dato con información de otro apartado.'
-),
-(104,
-    '¿Quiénes son socios, qué aportan y cómo deciden?',
-    'Para precisar quiénes son socios, qué aportan y cómo deciden, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de constitución de la empresa. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quiénes son socios, qué aportan y cómo deciden.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate quiénes son socios, qué aportan y cómo deciden y no sustituya este dato con información de otro apartado.'
-),
-(104,
-    '¿Qué trámites, costos y plazos existen?',
-    'Para responder sobre qué trámites, costos y plazos existen, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en constitución de la empresa.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué trámites, costos y plazos existen.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué trámites, costos y plazos existen y no sustituya este dato con información de otro apartado.'
-),
--- Aspectos legales, laborales y tributarios
-(106,
-    '¿Qué normas sectoriales y contratos afectan la actividad?',
-    'Para responder qué normas sectoriales y contratos afectan la actividad, mencione los elementos indispensables para aspectos legales, laborales y tributarios y explique brevemente cada uno.',
-    '“Para aspectos legales, laborales y tributarios, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué normas sectoriales y contratos afectan la actividad.',
-    'Verifique que la respuesta trate qué normas sectoriales y contratos afectan la actividad y no sustituya este dato con información de otro apartado.'
-),
-(106,
-    '¿Qué obligaciones laborales y tributarias corresponden?',
-    'Para responder qué obligaciones laborales y tributarias corresponden, mencione los elementos indispensables para aspectos legales, laborales y tributarios y explique brevemente cada uno.',
-    '“Para aspectos legales, laborales y tributarios, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué obligaciones laborales y tributarias corresponden.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué obligaciones laborales y tributarias corresponden y no sustituya este dato con información de otro apartado.'
-),
-(106,
-    '¿Quién verificará vigencia y cumplimiento?',
-    'Para precisar quién verificará vigencia y cumplimiento, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de aspectos legales, laborales y tributarios. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quién verificará vigencia y cumplimiento.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate quién verificará vigencia y cumplimiento y no sustituya este dato con información de otro apartado.'
-),
--- Permisos y licencias
-(107,
-    '¿Qué licencias, registros o certificaciones necesita?',
-    'Para responder qué licencias, registros o certificaciones necesita, mencione los elementos indispensables para permisos y licencias y explique brevemente cada uno.',
-    '“Para permisos y licencias, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué licencias, registros o certificaciones necesita.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué licencias, registros o certificaciones necesita y no sustituya este dato con información de otro apartado.'
-),
-(107,
-    '¿Qué entidad, requisitos, costo, plazo y vigencia tiene cada uno?',
-    'Para responder sobre qué entidad, requisitos, costo, plazo y vigencia tiene cada uno, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en permisos y licencias.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué entidad, requisitos, costo, plazo y vigencia tiene cada uno.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué entidad, requisitos, costo, plazo y vigencia tiene cada uno y no sustituya este dato con información de otro apartado.'
-),
-(107,
-    '¿Qué permisos bloquean el inicio y quién los gestionará?',
-    'Para precisar qué permisos bloquean el inicio y quién los gestionará, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de permisos y licencias. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: qué permisos bloquean el inicio y quién los gestionará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué permisos bloquean el inicio y quién los gestionará y no sustituya este dato con información de otro apartado.'
+    '¿Qué VAN, TIR y periodo de recuperación tiene el proyecto?',
+    'El sistema calcula el valor actual neto (VAN), la tasa interna de retorno (TIR) y el periodo de recuperación, simple y descontado, con el flujo de caja y la tasa de descuento indicada. Revise los resultados y su interpretación.',
+    '“Con una tasa de descuento de 22 %, el VAN es de S/ 8 450 y la TIR de 31 %, superior a la tasa; la inversión se recupera en 2.4 años.”',
+    'La respuesta debe presentar el VAN, la TIR y el periodo de recuperación calculados con los datos financieros confirmados, e interpretar si el proyecto es rentable a la tasa indicada.'
 ),
 
--- CAPITULO VII : PLAN FNANCIOER 
--- Supuestos financieros
-(109,
-    '¿Qué horizonte, moneda y periodicidad usará?',
-    'Para responder qué horizonte, moneda y periodicidad usará, mencione los elementos indispensables para supuestos financieros y explique brevemente cada uno.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: qué horizonte, moneda y periodicidad usará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué horizonte, moneda y periodicidad usará y no sustituya este dato con información de otro apartado.'
-),
-(109,
-    '¿Qué supuestos de precios, ventas, costos, inflación e impuestos necesita?',
-    'Para responder sobre qué supuestos de precios, ventas, costos, inflación e impuestos necesita, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en supuestos financieros.',
-    '“El precio preliminar será de S/ 80 por unidad, sujeto a costo, personalización y validación con clientes.” En esta respuesta, el foco es: qué supuestos de precios, ventas, costos, inflación e impuestos necesita.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué supuestos de precios, ventas, costos, inflación e impuestos necesita y no sustituya este dato con información de otro apartado.'
-),
-(109,
-    '¿Qué fuente y confianza tiene cada supuesto?',
-    'Para responder qué fuente y confianza tiene cada supuesto, mencione los elementos indispensables para supuestos financieros y explique brevemente cada uno.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: qué fuente y confianza tiene cada supuesto.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué fuente y confianza tiene cada supuesto y no sustituya este dato con información de otro apartado.'
-),
--- Plan de inversiones
-(110,
-    '¿Qué activos, intangibles y gastos preoperativos requiere?',
-    'Para responder qué activos, intangibles y gastos preoperativos requiere, mencione los elementos indispensables para plan de inversiones y explique brevemente cada uno.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué activos, intangibles y gastos preoperativos requiere.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué activos, intangibles y gastos preoperativos requiere y no sustituya este dato con información de otro apartado.'
-),
-(110,
-    '¿Qué cantidad, costo, vida útil y fecha tiene cada uno?',
-    'Para responder sobre qué cantidad, costo, vida útil y fecha tiene cada uno, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en plan de inversiones.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué cantidad, costo, vida útil y fecha tiene cada uno.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué cantidad, costo, vida útil y fecha tiene cada uno y no sustituya este dato con información de otro apartado.'
-),
-(110,
-    '¿Qué cotización o fuente respalda el monto?',
-    'Para responder sobre qué cotización o fuente respalda el monto, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en plan de inversiones.',
-    '“Para plan de inversiones, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué cotización o fuente respalda el monto.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué cotización o fuente respalda el monto y no sustituya este dato con información de otro apartado.'
-),
--- Capital de trabajo
-(111,
-    '¿Cuánto necesita para operar antes de cobrar suficiente?',
-    'Para responder sobre cuánto necesita para operar antes de cobrar suficiente, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en capital de trabajo.',
-    '“Para capital de trabajo, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cuánto necesita para operar antes de cobrar suficiente.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuánto necesita para operar antes de cobrar suficiente y no sustituya este dato con información de otro apartado.'
-),
-(111,
-    '¿Qué inventario, caja, cobranza y pagos forman el ciclo?',
-    'Para responder qué inventario, caja, cobranza y pagos forman el ciclo, mencione los elementos indispensables para capital de trabajo y explique brevemente cada uno.',
-    '“Para capital de trabajo, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué inventario, caja, cobranza y pagos forman el ciclo.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué inventario, caja, cobranza y pagos forman el ciclo y no sustituya este dato con información de otro apartado.'
-),
-(111,
-    '¿Cuántos meses y qué reserva requiere?',
-    'Para responder sobre cuántos meses y qué reserva requiere, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en capital de trabajo.',
-    '“Para capital de trabajo, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cuántos meses y qué reserva requiere.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuántos meses y qué reserva requiere y no sustituya este dato con información de otro apartado.'
-),
--- Fuentes de financiamiento
-(112,
-    '¿Cuánto aportarán los socios y cuánto se financiará?',
-    'Para responder sobre cuánto aportarán los socios y cuánto se financiará, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en fuentes de financiamiento.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: cuánto aportarán los socios y cuánto se financiará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuánto aportarán los socios y cuánto se financiará y no sustituya este dato con información de otro apartado.'
-),
-(112,
-    '¿Qué tasa, plazo, gracia, cuota y costos tiene la deuda?',
-    'Para responder sobre qué tasa, plazo, gracia, cuota y costos tiene la deuda, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en fuentes de financiamiento.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué tasa, plazo, gracia, cuota y costos tiene la deuda.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué tasa, plazo, gracia, cuota y costos tiene la deuda y no sustituya este dato con información de otro apartado.'
-),
-(112,
-    '¿Cómo se comparan alternativas y puede pagarse?',
-    'Para explicar cómo se comparan alternativas y puede pagarse, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para fuentes de financiamiento.',
-    '“Las alternativas ofrecen un servicio básico; queda espacio para una opción con seguimiento, personalización y garantía clara.” En esta respuesta, el foco es: cómo se comparan alternativas y puede pagarse.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se comparan alternativas y puede pagarse y no sustituya este dato con información de otro apartado.'
-),
--- Estructura de costos
-(113,
-    '¿Qué costos directos e indirectos tiene el negocio y cuál es su monto mensual?',
-    'Para responder sobre qué costos directos e indirectos tiene el negocio y cuál es su monto mensual, registre cada costo con cifra, unidad y periodo, e indique si es real, cotizado o estimado.',
-    '“Costos directos: materiales S/ 1 800 y mano de obra S/ 2 000 al mes; costos indirectos: alquiler S/ 900 y servicios S/ 250 al mes.” En esta respuesta, el foco es: qué costos directos e indirectos tiene el negocio y cuál es su monto mensual.',
-    'No use cifras sin unidad, periodo y origen. La clasificación en fijos y variables se realizará en el siguiente apartado. Control específico: verifique que la respuesta trate qué costos directos e indirectos tiene el negocio y cuál es su monto mensual y no sustituya este dato con información de otro apartado.'
-),
-(113,
-    '¿Qué gastos comerciales, administrativos y financieros existen?',
-    'Para responder qué gastos comerciales, administrativos y financieros existen, mencione los elementos indispensables para estructura de costos y explique brevemente cada uno.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué gastos comerciales, administrativos y financieros existen.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué gastos comerciales, administrativos y financieros existen y no sustituya este dato con información de otro apartado.'
-),
-(113,
-    '¿Qué periodo, fuente y regla de asignación se usarán?',
-    'Para responder qué periodo, fuente y regla de asignación se usarán, mencione los elementos indispensables para estructura de costos y explique brevemente cada uno.',
-    '“Para estructura de costos, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué periodo, fuente y regla de asignación se usarán.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué periodo, fuente y regla de asignación se usarán y no sustituya este dato con información de otro apartado.'
-),
--- Costos fijos y variables
-(114,
-    '¿Qué costos permanecen aunque no haya ventas?',
-    'Para responder sobre qué costos permanecen aunque no haya ventas, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en costos fijos y variables.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué costos permanecen aunque no haya ventas.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué costos permanecen aunque no haya ventas y no sustituya este dato con información de otro apartado.'
-),
-(114,
-    '¿Qué costos cambian con cada unidad o servicio?',
-    'Para responder sobre qué costos cambian con cada unidad o servicio, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en costos fijos y variables.',
-    '“Ofreceré productos personalizados por pedido, con opciones estándar y premium, mediante atención presencial y digital.” En esta respuesta, el foco es: qué costos cambian con cada unidad o servicio.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué costos cambian con cada unidad o servicio y no sustituya este dato con información de otro apartado.'
-),
-(114,
-    '¿Qué comportamiento tendrán al crecer?',
-    'Para responder qué comportamiento tendrán al crecer, mencione los elementos indispensables para costos fijos y variables y explique brevemente cada uno.',
-    '“Para costos fijos y variables, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué comportamiento tendrán al crecer.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué comportamiento tendrán al crecer y no sustituya este dato con información de otro apartado.'
-),
--- Costos unitarios
-(115,
-    '¿Qué materiales y mano de obra consume cada unidad?',
-    'Para responder qué materiales y mano de obra consume cada unidad, mencione los elementos indispensables para costos unitarios y explique brevemente cada uno.',
-    '“Para costos unitarios, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué materiales y mano de obra consume cada unidad.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué materiales y mano de obra consume cada unidad y no sustituya este dato con información de otro apartado.'
-),
-(115,
-    '¿Cómo se asignarán costos indirectos y merma?',
-    'Para responder sobre cómo se asignarán costos indirectos y merma, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en costos unitarios.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: cómo se asignarán costos indirectos y merma.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate cómo se asignarán costos indirectos y merma y no sustituya este dato con información de otro apartado.'
-),
-(115,
-    '¿Qué costo unitario resulta a cada volumen?',
-    'Para responder sobre qué costo unitario resulta a cada volumen, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en costos unitarios.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué costo unitario resulta a cada volumen.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué costo unitario resulta a cada volumen y no sustituya este dato con información de otro apartado.'
-),
--- Presupuesto operativo
-(116,
-    '¿Qué costos y gastos operativos se presupuestan por periodo, integrando operaciones, personal y marketing?',
-    'Para responder qué costos y gastos operativos se presupuestan por periodo, consolide en soles los costos de operación, las remuneraciones y los gastos de marketing y administración del proyecto. Indique periodo y fuente de cada partida.',
-    '“El presupuesto mensual integra costos operativos de S/ 3 800, planilla de S/ 2 500 y marketing de S/ 600, con un total de S/ 6 900.” En esta respuesta, el foco es: qué costos y gastos operativos se presupuestan por periodo, integrando operaciones, personal y marketing.',
-    'No use cifras sin unidad, periodo y origen. Las cifras deben ser coherentes con las registradas en otros apartados del proyecto. Control específico: verifique que la respuesta trate qué costos y gastos operativos se presupuestan por periodo y no sustituya este dato con información de otro apartado.'
-),
-(116,
-    '¿Qué gastos cambian por etapa?',
-    'Para responder qué gastos cambian por etapa, mencione los elementos indispensables para presupuesto operativo y explique brevemente cada uno.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué gastos cambian por etapa.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué gastos cambian por etapa y no sustituya este dato con información de otro apartado.'
-),
-(116,
-    '¿Qué partidas tienen mayor peso en el presupuesto y cómo se controlarán?',
-    'Para responder qué partidas tienen mayor peso en el presupuesto y cómo se controlarán, identifique las partidas más significativas, su porcentaje sobre el total y el mecanismo de seguimiento que aplicará dentro de presupuesto operativo.',
-    '“Los insumos representan el 45 % del presupuesto; se controlarán con compras programadas y revisión mensual de mermas.” En esta respuesta, el foco es: qué partidas tienen mayor peso en el presupuesto y cómo se controlarán.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué partidas tienen mayor peso en el presupuesto y cómo se controlarán y no sustituya este dato con información de otro apartado.'
-),
--- Proyeccion de ventas
-(117,
-    '¿Qué unidades y precios corresponden a cada producto y canal?',
-    'Para responder sobre qué unidades y precios corresponden a cada producto y canal, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en proyección de ventas.',
-    '“Ofreceré productos personalizados por pedido, con opciones estándar y premium, mediante atención presencial y digital.” En esta respuesta, el foco es: qué unidades y precios corresponden a cada producto y canal.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué unidades y precios corresponden a cada producto y canal y no sustituya este dato con información de otro apartado.'
-),
-(117,
-    '¿Qué estacionalidad, crecimiento y devoluciones considera?',
-    'Para responder qué estacionalidad, crecimiento y devoluciones considera, mencione los elementos indispensables para proyección de ventas y explique brevemente cada uno.',
-    '“Para proyección de ventas, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué estacionalidad, crecimiento y devoluciones considera.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué estacionalidad, crecimiento y devoluciones considera y no sustituya este dato con información de otro apartado.'
-),
-(117,
-    '¿Cómo se conectan demanda, capacidad y venta?',
-    'Para explicar cómo se conectan demanda, capacidad y venta, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para proyección de ventas.',
-    '“La proyección parte de 40 ventas mensuales, precio promedio de S/ 80 y crecimiento sujeto a capacidad y evidencia.” En esta respuesta, el foco es: cómo se conectan demanda, capacidad y venta.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate cómo se conectan demanda, capacidad y venta y no sustituya este dato con información de otro apartado.'
-),
--- Punto de equilibrio
-(118,
-    '¿Cuál es el precio promedio y costo variable unitario?',
-    'Para responder sobre cuál es el precio promedio y costo variable unitario, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en punto de equilibrio.',
-    '“El precio preliminar será de S/ 80 por unidad, sujeto a costo, personalización y validación con clientes.” En esta respuesta, el foco es: cuál es el precio promedio y costo variable unitario.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate cuál es el precio promedio y costo variable unitario y no sustituya este dato con información de otro apartado.'
-),
-(118,
-    '¿Qué costos fijos deben cubrirse?',
-    'Para responder sobre qué costos fijos deben cubrirse, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en punto de equilibrio.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: qué costos fijos deben cubrirse.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate qué costos fijos deben cubrirse y no sustituya este dato con información de otro apartado.'
-),
-(118,
-    '¿Cuántas unidades y ventas alcanzan el equilibrio?',
-    'Para responder sobre cuántas unidades y ventas alcanzan el equilibrio, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en punto de equilibrio.',
-    '“La proyección parte de 40 ventas mensuales, precio promedio de S/ 80 y crecimiento sujeto a capacidad y evidencia.” En esta respuesta, el foco es: cuántas unidades y ventas alcanzan el equilibrio.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate cuántas unidades y ventas alcanzan el equilibrio y no sustituya este dato con información de otro apartado.'
-),
--- Estado de resultados proyectado
-(119,
-    '¿Las ventas y costos provienen de presupuestos aprobados?',
-    'Para responder sobre si las ventas y costos provienen de presupuestos aprobados, registre una cifra, unidad y periodo. Indique si el valor es real, cotizado, calculado o estimado, y anote la fuente o supuesto utilizado en estado de resultados proyectado.',
-    '“El alquiler y la remuneración son costos fijos; los materiales y la entrega varían con cada pedido.” En esta respuesta, el foco es: si las ventas y costos provienen de presupuestos aprobados.',
-    'No use cifras sin unidad, periodo y origen. Una estimación debe quedar identificada y no presentarse como dato comprobado. Control específico: verifique que la respuesta trate si las ventas y costos provienen de presupuestos aprobados y no sustituya este dato con información de otro apartado.'
-),
-(119,
-    '¿Qué depreciación, intereses e impuestos corresponden?',
-    'Para responder qué depreciación, intereses e impuestos corresponden, mencione los elementos indispensables para estado de resultados proyectado y explique brevemente cada uno.',
-    '“En una prueba de dos semanas, 20 personas solicitaron información, 8 pidieron cotización y 4 realizaron una compra.” En esta respuesta, el foco es: qué depreciación, intereses e impuestos corresponden.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué depreciación, intereses e impuestos corresponden y no sustituya este dato con información de otro apartado.'
-),
-(119,
-    '¿Qué utilidad y márgenes resultan por periodo?',
-    'Para responder qué utilidad y márgenes resultan por periodo, mencione los elementos indispensables para estado de resultados proyectado y explique brevemente cada uno.',
-    '“Para estado de resultados proyectado, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué utilidad y márgenes resultan por periodo.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué utilidad y márgenes resultan por periodo y no sustituya este dato con información de otro apartado.'
+-- 7.11 Ratios financieros (nodo 97)
+(97,
+    '¿Qué ratios financieros son relevantes para su negocio y qué resultados muestran?',
+    'El sistema calcula los ratios de liquidez, endeudamiento y rentabilidad (margen operativo, margen neto, ROA y ROE) de cada año con el balance general y el estado de resultados proyectados. Revise los resultados y su interpretación.',
+    '“El margen neto muestra cuánto gana el negocio por cada sol vendido, y el endeudamiento baja a medida que se paga el préstamo.”',
+    'La respuesta debe presentar al menos un ratio calculado con los estados financieros y su interpretación.'
 ),
 
--- Balance general proyectado
-(120,
-    '¿Qué activos, pasivos y patrimonio existen al cierre?',
-    'Para responder qué activos, pasivos y patrimonio existen al cierre, mencione los elementos indispensables para balance general proyectado y explique brevemente cada uno.',
-    '“Para balance general proyectado, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué activos, pasivos y patrimonio existen al cierre.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué activos, pasivos y patrimonio existen al cierre y no sustituya este dato con información de otro apartado.'
+-- 7.12 Análisis de riesgos y contingencias (nodo 98)
+(98,
+    '¿Qué riesgos podrían afectar al negocio?',
+    'Mencione los riesgos operativos, de mercado, legales y financieros más relevantes, e indique para cada uno la probabilidad de que ocurra (alta, media o baja) y su impacto en el negocio.',
+    '“Avería del horno (probabilidad media, impacto alto); alza del precio de los insumos (probabilidad alta, impacto medio); ingreso de una cadena de pastelerías (probabilidad baja, impacto alto).”',
+    'La respuesta debe mencionar al menos dos riesgos con su probabilidad e impacto.'
 ),
-(120,
-    '¿Cómo se conectan caja, inventarios, deuda y utilidad?',
-    'Para explicar cómo se conectan caja, inventarios, deuda y utilidad, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para balance general proyectado.',
-    '“Para balance general proyectado, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cómo se conectan caja, inventarios, deuda y utilidad.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cómo se conectan caja, inventarios, deuda y utilidad y no sustituya este dato con información de otro apartado.'
+(98,
+    '¿Qué acciones de prevención o contingencia aplicará ante cada riesgo?',
+    'Para cada riesgo, indique qué hará para evitarlo o reducir su probabilidad (prevención) y qué hará si ocurre (contingencia).',
+    '“Avería del horno: mantenimiento cada seis meses y un acuerdo con otra pastelería para usar su horno en caso de emergencia.”',
+    'La respuesta debe indicar al menos una acción para un riesgo identificado. Las acciones deben ser legales y realizables por el negocio.'
 ),
-(120,
-    '¿Se cumple activo igual a pasivo más patrimonio?',
-    'Para responder si se cumple activo igual a pasivo más patrimonio, use datos concretos del proyecto vinculados con balance general proyectado. Si falta información.',
-    '“Para balance general proyectado, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: si se cumple activo igual a pasivo más patrimonio.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate si se cumple activo igual a pasivo más patrimonio y no sustituya este dato con información de otro apartado.'
-),
--- Flujo de caja
-(121,
-    '¿Qué entradas y salidas reales ocurren por periodo?',
-    'Para responder qué entradas y salidas reales ocurren por periodo, mencione los elementos indispensables para flujo de caja y explique brevemente cada uno.',
-    '“Para flujo de caja, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué entradas y salidas reales ocurren por periodo.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué entradas y salidas reales ocurren por periodo y no sustituya este dato con información de otro apartado.'
-),
-(121,
-    '¿Cuándo se desembolsa inversión, deuda y capital de trabajo?',
-    'Para responder cuándo se desembolsa inversión, deuda y capital de trabajo, use datos concretos del proyecto vinculados con flujo de caja.',
-    '“Para flujo de caja, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: cuándo se desembolsa inversión, deuda y capital de trabajo.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate cuándo se desembolsa inversión, deuda y capital de trabajo y no sustituya este dato con información de otro apartado.'
-),
-(121,
-    '¿Existe déficit y cómo se financiará?',
-    'Para explicar si existe déficit y cómo se financiará, describa la secuencia en orden: quién actúa, qué recibe, qué hace y qué resultado entrega. Incluya las excepciones relevantes para flujo de caja.',
-    '“Para flujo de caja, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: si existe déficit y cómo se financiará.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate si existe déficit y cómo se financiará y no sustituya este dato con información de otro apartado.'
-),
--- VAN, TIR y periodo de recuperacion
 
-(122,
-    '¿Qué flujo y tasa de descuento corresponden?',
-    'Para responder qué flujo y tasa de descuento corresponden, mencione los elementos indispensables para VAN, TIR y periodo de recuperación y explique brevemente cada uno.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: qué flujo y tasa de descuento corresponden.',
-    'El cálculo debe ejecutarse con fórmulas deterministas y entradas aprobadas. La IA solo explica resultados; no reemplaza el motor financiero. Control específico: verifique que la respuesta trate qué flujo y tasa de descuento corresponden y no sustituya este dato con información de otro apartado.'
+-- 7.13 Escenarios y análisis de sensibilidad (nodo 99)
+(99,
+    '¿Qué supuestos tendrá cada escenario: pesimista, probable y optimista?',
+    'Indique en qué porcentaje cambian las ventas y el costo de los insumos en el escenario pesimista y en el optimista. El escenario probable usa los datos ya registrados. Puede ser una propuesta del sistema: si no indica los supuestos, se usan ventas 20 % menores y 20 % mayores, e insumos 10 % más caros y 5 % más baratos.',
+    '“Pesimista: ventas 20 % menores e insumos 10 % más caros. Probable: los datos del plan. Optimista: ventas 15 % mayores.”',
+    'La respuesta debe indicar los supuestos de al menos el escenario pesimista y el optimista, o pedir que el sistema los proponga.'
 ),
-(122,
-    '¿Qué VAN, TIR y recuperación calcula el motor?',
-    'Para responder qué VAN, TIR y recuperación calcula el motor, mencione los elementos indispensables para VAN, TIR y periodo de recuperación y explique brevemente cada uno.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: qué VAN, TIR y recuperación calcula el motor.',
-    'El cálculo debe ejecutarse con fórmulas deterministas y entradas aprobadas. La IA solo explica resultados; no reemplaza el motor financiero. Control específico: verifique que la respuesta trate qué VAN, TIR y recuperación calcula el motor y no sustituya este dato con información de otro apartado.'
+(99,
+    '¿Qué resultados obtiene el negocio en cada escenario?',
+    'El sistema calcula, con los supuestos de cada escenario, las ventas y la utilidad neta del primer año, el VAN, la TIR y el periodo de recuperación del escenario pesimista, probable y optimista. Revise los resultados y en qué escenario el proyecto deja de ser rentable.',
+    '“En el escenario pesimista el VAN es negativo, por lo que el proyecto depende de alcanzar al menos las ventas previstas; en el optimista, la inversión se recupera en menos de un año.”',
+    'La respuesta debe presentar los resultados de los tres escenarios calculados con los datos financieros confirmados e interpretar la diferencia entre ellos.'
 ),
-(122,
-    '¿Qué criterio de decisión y limitaciones se aplican?',
-    'Para responder qué criterio de decisión y limitaciones se aplican, mencione los elementos indispensables para VAN, TIR y periodo de recuperación y explique brevemente cada uno.',
-    '“Para VAN, TIR y periodo de recuperación, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué criterio de decisión y limitaciones se aplican.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué criterio de decisión y limitaciones se aplican y no sustituya este dato con información de otro apartado.'
+(99,
+    '¿Cómo cambia el VAN si varían el precio, las ventas o los costos?',
+    'El sistema calcula el VAN cambiando una sola variable a la vez (precio de venta, unidades vendidas, costo de los insumos por unidad y costos fijos) en −20 %, −10 %, +10 % y +20 %, y el cambio de cada variable que lleva el VAN a cero. Revise los resultados y cuál es la variable crítica.',
+    '“El precio es la variable crítica: si baja 25 %, el VAN llega a cero; en cambio, los costos fijos podrían subir 38 % antes de que el proyecto deje de ser rentable.”',
+    'La respuesta debe presentar la sensibilidad del VAN calculada con los datos financieros confirmados e identificar la variable crítica.'
 ),
--- Ratios financieros
-(123,
-    '¿Qué ratios son pertinentes al tipo de negocio?',
-    'Para responder qué ratios son pertinentes al tipo de negocio, mencione los elementos indispensables para ratios financieros y explique brevemente cada uno.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: qué ratios son pertinentes al tipo de negocio.',
-    'El cálculo debe ejecutarse con fórmulas deterministas y entradas aprobadas. La IA solo explica resultados; no reemplaza el motor financiero. Control específico: verifique que la respuesta trate qué ratios son pertinentes al tipo de negocio y no sustituya este dato con información de otro apartado.'
+
+-- 7.14 Evaluación de viabilidad (nodo 100)
+(100,
+    '¿Qué conclusión obtiene sobre la viabilidad del negocio?',
+    'Integre los resultados del plan (VAN, TIR, periodo de recuperación, punto de equilibrio y riesgos, y los escenarios si se analizaron) para concluir si el negocio es viable y en qué condiciones dejaría de serlo. Puede ser una propuesta del sistema.',
+    '“El negocio es viable: el VAN es positivo y la TIR supera la tasa de descuento; deja de serlo si las ventas caen más de un 25 % respecto de la meta.”',
+    'La respuesta debe dar una conclusión de viabilidad sustentada en los resultados calculados. No debe afirmar la viabilidad sin esos resultados.'
 ),
-(123,
-    '¿Qué fórmula y valor presentan por periodo?',
-    'Para responder qué fórmula y valor presentan por periodo, mencione los elementos indispensables para ratios financieros y explique brevemente cada uno.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: qué fórmula y valor presentan por periodo.',
-    'Verifique que la respuesta trate qué fórmula y valor presentan por periodo y no sustituya este dato con información de otro apartado.'
-),
-(123,
-    '¿Con qué referencia se comparan y qué decisión generan?',
-    'Para responder con qué referencia se comparan y qué decisión generan, mencione los elementos indispensables para ratios financieros y explique brevemente cada uno.',
-    '“El motor calculará el resultado con entradas verificadas y mostrará fórmulas, supuestos y escenarios.” En esta respuesta, el foco es: con qué referencia se comparan y qué decisión generan.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate con qué referencia se comparan y qué decisión generan y no sustituya este dato con información de otro apartado.'
-),
--- Analisis de sensibilidad, escenarios y viabilidad
-(124,
-    '¿Qué variables pueden cambiar de manera material?',
-    'Para responder qué variables pueden cambiar de manera material, mencione los elementos indispensables para análisis de sensibilidad, escenarios y viabilidad y explique brevemente cada uno.',
-    '“Para análisis de sensibilidad, escenarios y viabilidad, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué variables pueden cambiar de manera material.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué variables pueden cambiar de manera material y no sustituya este dato con información de otro apartado.'
-),
-(125,
-    '¿Qué escenarios pesimista, probable y optimista se evaluarán?',
-    'Para responder qué escenarios pesimista, probable y optimista se evaluarán, mencione los elementos indispensables para análisis de sensibilidad, escenarios y viabilidad y explique brevemente cada uno.',
-    '“Para análisis de sensibilidad, escenarios y viabilidad, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué escenarios pesimista, probable y optimista se evaluarán.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué escenarios pesimista, probable y optimista se evaluarán y no sustituya este dato con información de otro apartado.'
-),
-(126,
-    '¿En qué punto deja de ser viable y qué conclusión integral corresponde?',
-    'Para responder en qué punto deja de ser viable y qué conclusión integral corresponde, mencione los elementos indispensables para análisis de sensibilidad, escenarios y viabilidad y explique brevemente cada uno.',
-    '“Para análisis de sensibilidad, escenarios y viabilidad, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: en qué punto deja de ser viable y qué conclusión integral corresponde.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate en qué punto deja de ser viable y qué conclusión integral corresponde y no sustituya este dato con información de otro apartado.'
-),
+
 -- ========================================================================================================================================================
 
--- Conclusiones
-(127,
-    '¿Qué hallazgo responde a cada objetivo?',
-    'Para responder qué hallazgo responde a cada objetivo, mencione los elementos indispensables para conclusiones y explique brevemente cada uno.',
-    '“Para conclusiones, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué hallazgo responde a cada objetivo.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué hallazgo responde a cada objetivo y no sustituya este dato con información de otro apartado.'
+-- Conclusiones (nodo 101)
+(101,
+    '¿Qué conclusión responde a cada objetivo específico y qué resultado la sustenta?',
+    'Redacte una conclusión por cada objetivo específico registrado, en el mismo orden, y sustente cada una con el resultado del plan que la respalda (cifra, cálculo o hallazgo).',
+    '“En relación con el primer objetivo, se estimó una demanda objetivo de 355 familias, que comprarían unas 1 060 tortas al año. En relación con el tercer objetivo, el proyecto obtiene un VAN positivo, por lo que es rentable en el horizonte de cinco años.”',
+    'Debe haber una conclusión por cada objetivo específico, sustentada con resultados del plan. No debe incluir resultados que no estén en el plan.'
 ),
-(127,
-    '¿Qué evidencia o cálculo lo sustenta?',
-    'Para responder qué evidencia o cálculo lo sustenta, mencione los elementos indispensables para conclusiones y explique brevemente cada uno.',
-    '“En una prueba de dos semanas, 20 personas solicitaron información, 8 pidieron cotización y 4 realizaron una compra.” En esta respuesta, el foco es: qué evidencia o cálculo lo sustenta.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué evidencia o cálculo lo sustenta y no sustituya este dato con información de otro apartado.'
+(101,
+    '¿Qué limitaciones tiene el plan de negocio?',
+    'Indique las limitaciones del plan que el lector debe conocer: el alcance de la investigación, los supuestos usados, los datos estimados o pendientes de verificar.',
+    '“La investigación se aplicó solo en el distrito, y los costos se basan en cotizaciones del año en curso, que pueden variar.”',
+    'Las limitaciones deben desprenderse del propio plan (su alcance, sus supuestos o sus datos), sin inventar nuevas.'
 ),
-(127,
-    '¿Qué limitación debe declararse?',
-    'Para responder qué limitación debe declararse, mencione los elementos indispensables para conclusiones y explique brevemente cada uno.',
-    '“Para conclusiones, se registrará información concreta del proyecto, se indicará su fuente y se validará antes de usarla en el documento final.” En esta respuesta, el foco es: qué limitación debe declararse.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué limitación debe declararse y no sustituya este dato con información de otro apartado.'
-),
--- Recomendaciones
-(128,
-    '¿Qué acción se deriva de cada conclusión o riesgo?',
-    'Para responder qué acción se deriva de cada conclusión o riesgo, mencione los elementos indispensables para recomendaciones y explique brevemente cada uno.',
-    '“El principal riesgo es depender de un solo proveedor; se mitigará homologando una segunda alternativa.” En esta respuesta, el foco es: qué acción se deriva de cada conclusión o riesgo.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué acción se deriva de cada conclusión o riesgo y no sustituya este dato con información de otro apartado.'
-),
-(128,
-    '¿Quién, cuándo y con qué prioridad debe ejecutarla?',
-    'Para precisar quién, cuándo y con qué prioridad debe ejecutarla, identifique al actor concreto y explique su función, necesidad o responsabilidad dentro de recomendaciones. Evite respuestas amplias como “todos” o “el público en general”.',
-    '“El cliente principal será una persona adulta de mi ciudad que busca una solución confiable, compara opciones por Internet y valora la puntualidad.” En esta respuesta, el foco es: quién, cuándo y con qué prioridad debe ejecutarla.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate quién, cuándo y con qué prioridad debe ejecutarla y no sustituya este dato con información de otro apartado.'
-),
-(128,
-    '¿Qué indicador verificará su cumplimiento?',
-    'Para responder qué indicador verificará su cumplimiento, mencione los elementos indispensables para recomendaciones y explique brevemente cada uno.',
-    '“Incrementar la recompra del 20 % al 30 % durante el primer año, medida mensualmente por el responsable comercial.” En esta respuesta, el foco es: qué indicador verificará su cumplimiento.',
-    'El ejemplo es solo orientativo. Debe adaptarse a la realidad del proyecto y no debe copiarse como respuesta. Control específico: verifique que la respuesta trate qué indicador verificará su cumplimiento y no sustituya este dato con información de otro apartado.'
+
+-- Recomendaciones (nodo 102)
+(102,
+    '¿Qué acciones se recomiendan a partir de las conclusiones y los riesgos identificados?',
+    'Proponga acciones que se deriven de las conclusiones y de los riesgos del plan. Si el plan registra responsables (organigrama), plazos (plan de implementación) o indicadores (estrategias e indicadores), inclúyalos; si no los registra, no los agregue.',
+    '“Implementar el negocio según el cronograma previsto, priorizando la obtención de la autorización sanitaria. Negociar precios fijos con el proveedor de insumos para reducir el riesgo de alza de costos.”',
+    'Cada recomendación debe derivarse de una conclusión o de un riesgo del plan. No debe inventar responsables, plazos ni indicadores que no estén en el plan.'
 ),
 
 -- PLAN DE MEJORA===============================================================
--- Diagnóstico inicial
-(129,
-    'Describa brevemente la empresa, el area o proceso que desea mejorar y la situacion que le preocupa.',
-    'Incluya organización, proceso, personas afectadas, periodo y síntomas observados.',
-    '“Una empresa de mi ciudad presenta retrasos frecuentes en un proceso operativo y recibe reclamos por incumplimiento.”',
-    'No proponga todavía una solución ni confunda un síntoma con la causa.'
+-- Diagnóstico inicial (nodo 103)
+(103,
+    '¿Qué situación desea mejorar y en qué empresa?',
+    'Indique el nombre de la empresa (o uno ficticio, si no puede revelarlo), el área o proceso, qué ocurre, desde cuándo, qué consecuencias produce y a quiénes afecta, dentro y fuera de la empresa.',
+    '“En el área de costura de Confecciones Rosales S.A.C., desde inicios de año muchas prendas se reprocesan por defectos; esto retrasa las entregas a los colegios y obliga a pagar horas extra.”',
+    'La respuesta debe indicar el área o proceso y la situación que se quiere mejorar.'
 ),
-(129,
-    '¿La empresa ya funciona y cuenta con autorización para utilizar su información?',
-    'Precise antigüedad, responsable que autoriza, nivel de acceso y restricciones.',
-    '“La empresa opera actualmente y la gerencia autorizo el uso de registros anonimizados para el estudio.”',
-    'No incorpore información confidencial sin autorización y permisos de acceso.'
+(103,
+    '¿Qué tipo de organización es?',
+    'Indique si es una empresa privada que compite en un mercado, una entidad pública o una organización sin fines de lucro; cuántos trabajadores tiene y quién autoriza el uso de su información.',
+    '“Es una empresa privada que compite con otros talleres de la ciudad; tiene 25 trabajadores y la gerencia autorizó el uso de sus registros, sin publicar los nombres del personal.”',
+    'La respuesta debe indicar el tipo de organización y si cuenta con autorización para usar su información.'
 ),
-(129,
-    '¿Qué tipo de mejora parece necesitar principalmente?',
-    'Seleccione proceso, calidad, clientes, ventas, logística, personas, tecnología, finanzas, legal, ambiental o mixto.',
-    '“La necesidad principal es mejorar un proceso, con apoyo tecnológico e impacto en costos.”',
-    'La clasificación es preliminar y debe confirmarse después del diagnóstico.'
+(103,
+    '¿Qué involucra el problema?',
+    'Indique si el problema tiene que ver con máquinas, equipos o sistemas; con la atención o la venta a los clientes; o con la forma en que el personal realiza sus tareas. Puede ser más de uno.',
+    '“Involucra las máquinas de costura, que fallan por falta de mantenimiento, y la forma de trabajar de las operarias nuevas, que no recibieron capacitación.”',
+    'La respuesta debe indicar al menos un aspecto que involucra el problema.'
 ),
-(129,
-    '¿Qué consecuencias visibles produce la situación?',
-    'Mencione costo, demora, error, merma, reclamo, venta perdida, riesgo o incumplimiento.',
-    '“La situación genera retrabajo, horas adicionales y reclamos recurrentes.”',
-    'No cuantifique sin unidad, periodo y evidencia.'
+(103,
+    '¿Qué información tiene y cuál piensa recoger?',
+    'Mencione los registros, reportes o sistemas con que cuenta (e indique si registran los errores o reclamos por tipo) y si hará encuestas, entrevistas u observación.',
+    '“Hay un registro de control de calidad con los defectos por tipo desde enero; además, entrevistaré al jefe de planta y observaré la línea de costura.”',
+    'La respuesta debe mencionar al menos una fuente de información disponible o por recoger.'
 ),
-(129,
-    '¿Qué información o evidencias se encuentran disponibles?',
-    'Seleccione reportes, registros, entrevistas, encuestas, estados, fotografías, mediciones o sistemas.',
-    '“Existen registros de incidencias, tiempos de proceso y entrevistas con responsables.”',
-    'Indique fecha, responsable y confiabilidad de cada evidencia.'
+(103,
+    '¿Qué abarcará el estudio?',
+    'Indique la sede, el área o proceso y el periodo que se estudiará.',
+    '“El área de costura de la planta principal, con los registros de enero a junio.”',
+    'La respuesta debe indicar el área o proceso y el periodo del estudio.'
 ),
-(129,
-    '¿Qué sede, área, proceso y periodo se incluirán en el estudio?',
-    'Delimite inicio y fin del proceso, periodo, incluidos, excluidos y restricciones.',
-    '“Se estudiará el proceso principal de una sede durante los últimos seis meses; otras sedes quedan fuera.”',
-    'Un alcance demasiado amplio reduce profundidad y trazabilidad.'
+(103,
+    '¿La mejora se propondrá, se probará o se implementará?',
+    'Indique si la mejora solo se propondrá, si se probará con un piloto o si se implementará durante el estudio, y si podrá medir resultados reales.',
+    '“Se propondrá la mejora y se probará con un piloto de cuatro semanas en una de las líneas de costura.”',
+    'La respuesta debe indicar hasta dónde llegará la mejora. No se deben presentar resultados reales si la mejora no se ejecutará.'
 ),
-(129,
-    '¿La propuesta se formulará, se probará mediante piloto o se implementará completamente?',
-    'Seleccione nivel de ejecución y explique que evidencia real podrá obtenerse.',
-    '“Se formulará la propuesta y se realizará una prueba piloto controlada.”',
-    'No declare resultados reales si la mejora no fue ejecutada.'
+(103,
+    '¿La mejora podría requerir comprar equipos, sistemas u obras?',
+    'Si es así, indique qué se compraría y durante cuánto tiempo se esperan sus beneficios (menos o más de un año). No necesita indicar montos.',
+    '“Solo se comprarían repuestos y herramientas para las máquinas; los beneficios se mantendrían durante varios años.”',
+    'La respuesta debe indicar si habrá compras importantes o no.'
 ),
-(129,
-    '¿Qué estructura institucional o cambios requiere el documento?',
-    'Use la estructura base y registre capítulos obligatorios, opcionales y modificaciones.',
-    '“Se mantendrá la estructura base y se agregará un subtitulo de impacto ambiental.”',
-    'Eliminar un apartado esencial debe activar advertencia y análisis de impacto.'
+(103,
+    '¿Su universidad o asesor le pidió algo específico?',
+    'Mencione si le pidieron incluir algún capítulo, apartado o herramienta (por ejemplo, marco conceptual, cinco porqués, árbol del problema o escenarios). Si no le pidieron nada especial, indíquelo.',
+    '“Mi asesor me pidió incluir un marco conceptual y el árbol del problema.”',
+    'La respuesta debe indicar lo que le pidieron o señalar que no le pidieron nada especial.'
 ),
--- Resumen ejecutivo
+
+-- Resumen ejecutivo (nodo 104)
+(104,
+    '¿Qué problema atendió el estudio, en qué empresa y qué propuesta plantea?',
+    'Presente en un párrafo la empresa, el problema con su valor en la línea base y la propuesta de mejora, a partir de los capítulos I, IV y V.',
+    '“En el proceso de costura de Confecciones Rosales S.A.C., el 12 % de las prendas se reprocesaba por defectos. El estudio propone un programa de mantenimiento preventivo, una instrucción estándar de costura, inspección en proceso y capacitación de las operarias.”',
+    'La respuesta debe presentar la empresa, el problema y la propuesta con información del estudio. No debe agregar datos que no estén en el estudio.'
+),
+(104,
+    '¿Qué resultados principales obtuvo el estudio?',
+    'Presente las cifras clave tal como aparecen en los capítulos: línea base, causas priorizadas, metas, inversión, beneficios, relación beneficio-costo y periodo de recuperación (y el VAN y la TIR, si se calcularon).',
+    '“La propuesta requiere una inversión de S/ 3 630 y genera beneficios de S/ 6 033 al año; la relación beneficio-costo es mayor que 1 y la inversión se recupera en menos de un año.”',
+    'Las cifras deben ser exactamente las registradas en el estudio, con su unidad. No debe incluir cifras que no estén en el estudio.'
+),
+(104,
+    '¿Qué conclusión de viabilidad y qué riesgos principales debe conocer el lector?',
+    'Presente la conclusión de viabilidad y los riesgos más importantes con su forma de mitigarlos, a partir de la Viabilidad integral, la Gestión de riesgos y las Conclusiones.',
+    '“La mejora es viable técnica, operativa y económicamente. El principal riesgo es la resistencia del personal al nuevo método, que se reducirá con su participación en la prueba piloto.”',
+    'La conclusión debe coincidir con la Viabilidad integral y las Conclusiones del estudio. No debe afirmar la viabilidad sin esos resultados.'
+),
+
+-- Introducción (nodo 105)
+(105,
+    '¿Qué situación motivó el estudio y por qué es relevante?',
+    'Presente el contexto del estudio: la situación problemática observada en la empresa y por qué es importante atenderla, a partir del capítulo I.',
+    '“En los últimos dos años, Confecciones Rosales S.A.C. duplicó sus pedidos de uniformes escolares, y con ello aumentaron las prendas reprocesadas y las entregas tardías a los colegios.”',
+    'La respuesta debe presentar la situación con información del estudio. No debe agregar datos externos que no estén en el estudio.'
+),
+(105,
+    '¿Cuál es el objetivo del estudio y cómo se desarrolló?',
+    'Presente el objetivo general y la forma en que se elaboró el estudio: el diagnóstico realizado (enfoque y técnicas) y las herramientas de análisis que se aplicaron.',
+    '“El estudio tuvo como objetivo proponer una mejora en el proceso de costura para reducir las prendas reprocesadas. Para ello se revisaron los registros de calidad, se observó la línea de costura y se analizaron las causas con el diagrama de Ishikawa y el análisis de Pareto.”',
+    'El objetivo debe coincidir con el Objetivo general registrado, y el método, con la Metodología del diagnóstico.'
+),
+(105,
+    '¿Cómo está organizado el documento?',
+    'Describa brevemente el contenido de cada capítulo del documento, según la estructura real de este estudio.',
+    '“El capítulo I presenta el proyecto de mejora; el II, la empresa; el III, el diagnóstico; el IV, el análisis del problema y sus causas; el V, la propuesta; el VI, su evaluación económica, y el VII, su implementación y control.”',
+    'La descripción debe corresponder a los capítulos que tiene este estudio, no a una estructura estándar.'
+),
+
+-- 1.1 Situación problemática (nodo 107)
+(107,
+    '¿Qué situación problemática observa en la empresa?',
+    'Describa qué ocurre, en qué área o proceso, desde cuándo y a quiénes afecta (clientes, trabajadores o la propia empresa). Describa hechos observables: las causas se analizan en el capítulo IV.',
+    '“En el área de costura de Confecciones Rosales S.A.C., desde inicios de año muchas prendas regresan para corregir sus costuras, lo que retrasa los pedidos de uniformes escolares y genera reclamos de los colegios.”',
+    'La respuesta debe describir una situación concreta e indicar el área o proceso donde ocurre. No exija causas: se analizan en el capítulo IV.'
+),
+(107,
+    '¿Qué evidencia tiene de esa situación?',
+    'Indique los registros, cifras, reclamos, observaciones o reportes que muestran la situación, con su origen y el periodo al que corresponden (por ejemplo, el registro de reprocesos de los últimos seis meses).',
+    '“Según el registro de control de calidad de enero a junio, 1 450 de 12 000 prendas (12 %) se reprocesaron por defectos de costura, y en ese periodo hubo 9 reclamos de colegios por entregas tardías.”',
+    'La respuesta debe indicar al menos una evidencia con su origen y su periodo. Las cifras deben provenir de un registro o fuente identificable; si la empresa no tiene registros, la evidencia se presenta como observación del tesista.'
+),
+
+-- 1.2 Justificación (nodo 108)
+(108,
+    '¿Por qué es importante resolver esta situación y quiénes se benefician?',
+    'Explique por qué la situación merece atención y qué beneficios traería la mejora a la empresa, a sus clientes y a sus trabajadores.',
+    '“Reducir los defectos de costura permitirá cumplir los plazos con los colegios, disminuir las horas extra del personal en la temporada escolar y proteger la reputación de la empresa.”',
+    'La respuesta debe indicar al menos un beneficiario y por qué la mejora es importante para él.'
+),
+(108,
+    '¿Qué pasaría si la empresa no actúa?',
+    'Describa las consecuencias de mantener la situación: costos, pérdida de clientes, sanciones o desgaste del personal. Si las cuantifica, indique de dónde salen las cifras.',
+    '“Si los reprocesos continúan, la empresa seguirá pagando horas extra en cada temporada escolar y podría perder los contratos de los colegios que ya presentaron reclamos.”',
+    'La respuesta debe indicar al menos una consecuencia de no actuar. Las cifras deben tener origen; sin él, la consecuencia se describe sin cifras.'
+),
+
+-- 1.3 Alcance y delimitación (nodo 109)
+(109,
+    '¿Qué área, proceso, sede y periodo abarcará el estudio?',
+    'Indique la empresa o sede, el área o proceso que se estudiará, el periodo de los datos que se analizarán y el periodo para el que se propone la mejora.',
+    '“El estudio abarca el área de costura de la planta de Confecciones Rosales S.A.C., analiza los registros de enero a junio y propone la mejora para la siguiente temporada escolar.”',
+    'La respuesta debe indicar el área o proceso y el periodo del estudio.'
+),
+(109,
+    '¿Qué quedará fuera del estudio y qué restricciones tiene?',
+    'Indique las áreas, procesos o temas que no se abordarán y las limitaciones del estudio (acceso a la información, presupuesto o tiempo).',
+    '“No se incluyen las áreas de corte ni de ventas. La empresa no comparte sus estados financieros completos, por lo que los costos se estimarán con los registros del área de costura.”',
+    'La respuesta debe indicar al menos una exclusión o una restricción del estudio.'
+),
+
+-- 1.4 Objetivo general (nodo 110)
+(110,
+    '¿Qué resultado general busca lograr el estudio?',
+    'Indique en una frase el propósito principal del estudio, con un verbo en infinitivo; por ejemplo, proponer o implementar una mejora para reducir un problema en un área y periodo definidos.',
+    '“Proponer una mejora en el proceso de costura de Confecciones Rosales S.A.C. para reducir el porcentaje de prendas reprocesadas.”',
+    'La respuesta debe expresar un único objetivo general, con un verbo en infinitivo y coherente con la situación problemática.'
+),
+
+-- 1.5 Objetivos específicos (nodo 111)
+(111,
+    '¿Qué objetivos específicos tendrá el estudio?',
+    'Indique los resultados concretos que el estudio debe lograr, cada uno con un verbo en infinitivo; por ejemplo, diagnosticar la situación, identificar las causas, diseñar la propuesta y evaluar su viabilidad. Las conclusiones responderán a cada objetivo.',
+    '“Diagnosticar la situación actual del proceso de costura; identificar las causas principales de los defectos; diseñar una propuesta de mejora; evaluar la viabilidad económica de la propuesta.”',
+    'La respuesta debe plantear al menos dos objetivos específicos, cada uno con un verbo en infinitivo y coherente con el objetivo general.'
+),
+
+-- 1.6 Marco conceptual (nodo 112)
+(112,
+    '¿Qué conceptos y herramientas de mejora sustentan el estudio?',
+    'Mencione los conceptos y herramientas que usará (por ejemplo, mejora continua, ciclo PHVA, gestión por procesos o Lean) y defina brevemente cada uno, con la fuente de donde toma la definición (autor o institución y año).',
+    '“Ciclo PHVA: método de mejora continua que organiza el cambio en cuatro etapas: planificar, hacer, verificar y actuar (definición tomada del libro consultado, con su autor y año).”',
+    'La respuesta debe definir al menos un concepto o herramienta e indicar su fuente. No invente autores, títulos ni años.'
+),
+(112,
+    '¿Qué estudios anteriores abordaron un problema similar?',
+    'Mencione antecedentes (tesis, artículos o casos) con su autor y año, qué hicieron, qué lograron y en qué se relacionan con este estudio.',
+    '“[Autor, año] aplicó el ciclo PHVA en un taller de confección y redujo sus reprocesos; este estudio toma su forma de registrar los defectos por tipo.”',
+    'La respuesta debe mencionar al menos un antecedente con su autor y año. No invente antecedentes ni sus resultados.'
+),
+
+-- 2.1 Identificación y trayectoria de la empresa (nodo 114)
+(114,
+    '¿Cuáles son los datos de identificación de la empresa?',
+    'Indique la razón social, el nombre comercial, la actividad, la ubicación, el tamaño (número de trabajadores) y los años de funcionamiento. Si la empresa pidió no revelar su nombre, use un nombre ficticio e indíquelo.',
+    '“Confecciones Rosales S.A.C. (nombre comercial: Rosales Uniformes), dedicada a la confección de uniformes escolares, ubicada en el parque industrial del distrito, con 25 trabajadores y 12 años de funcionamiento.”',
+    'La respuesta debe indicar al menos el nombre (real o ficticio), la actividad y el tamaño de la empresa. No invente datos formales (como el RUC o fechas) que el tesista no haya dado.'
+),
+(114,
+    '¿Qué hitos de su trayectoria se relacionan con la situación actual?',
+    'Mencione los cambios importantes de la empresa (crecimiento, nuevos clientes o líneas, cambios de personal o de maquinaria), con su fecha aproximada, y cómo se relacionan con la situación problemática.',
+    '“En los últimos dos años la empresa duplicó sus pedidos de colegios sin aumentar sus máquinas de costura, y desde entonces crecieron los reprocesos.”',
+    'La respuesta debe mencionar al menos un hito con su fecha aproximada. La relación con la situación problemática es complementaria.'
+),
+
+-- 2.2 Descripción del negocio (nodo 115)
+(115,
+    '¿Qué ofrece la empresa y a quiénes?',
+    'Indique los productos o servicios principales, los clientes a quienes se dirigen y cómo llegan a ellos (venta directa, contratos, tienda o en línea).',
+    '“Uniformes escolares (camisas, pantalones y buzos) para 18 colegios de la ciudad, vendidos por contrato anual y en su tienda.”',
+    'La respuesta debe indicar la oferta principal y los clientes principales.'
+),
+(115,
+    '¿Cómo genera sus ingresos y quiénes son sus proveedores principales?',
+    'Indique de dónde provienen los ingresos (por producto, contrato o temporada) y cuáles son los proveedores de los insumos o servicios clave.',
+    '“El 80 % de los ingresos proviene de los contratos con colegios, que se entregan entre enero y marzo; las telas se compran a dos distribuidores de la ciudad.”',
+    'La respuesta debe indicar la fuente principal de ingresos. Las cifras deben provenir de la empresa.'
+),
+
+-- 2.3 Direccionamiento estratégico (nodo 116)
+(116,
+    '¿Cuáles son la misión, la visión y los valores de la empresa?',
+    'Transcriba la misión, la visión y los valores tal como los tiene la empresa. Si no los tiene formalizados, indíquelo y describa lo que la gerencia expresa como su propósito.',
+    '“La empresa no tiene una misión escrita; la gerencia la expresa así: vestir a los escolares de la ciudad con uniformes duraderos y entregados a tiempo.”',
+    'La respuesta debe indicar la misión y la visión de la empresa o señalar que no las tiene formalizadas. No las invente.'
+),
+(116,
+    '¿Cómo se relaciona la mejora con los objetivos de la empresa?',
+    'Indique qué objetivo o prioridad de la empresa apoya la mejora y de qué manera.',
+    '“La empresa busca ser el proveedor preferido de los colegios; reducir los reprocesos apoya ese objetivo porque permite cumplir los plazos de entrega.”',
+    'La respuesta debe relacionar la mejora con al menos un objetivo o prioridad de la empresa.'
+),
+
+-- 2.4 Organización (nodo 117)
+(117,
+    '¿Cómo está organizada la empresa?',
+    'Indique las áreas, los puestos y el número de personas de cada área, y quién dirige cada una. Puede adjuntar el organigrama.',
+    '“Gerencia general; producción (corte, costura y acabado) con un jefe de planta y 20 operarios; ventas con 2 personas; administración con 2 personas.”',
+    'La respuesta debe indicar las áreas principales y quién las dirige.'
+),
+(117,
+    '¿Quiénes participan en el área o proceso que se mejorará y qué funciones cumplen?',
+    'Indique los puestos del área o proceso, cuántas personas ocupan cada uno y sus funciones principales.',
+    '“En costura trabajan 12 operarias supervisadas por el jefe de planta; el control de calidad lo realiza una inspectora al final de la línea.”',
+    'La respuesta debe indicar los puestos del área o proceso y sus funciones principales.'
+),
+
+-- 2.5 Mapa de procesos (nodo 118)
+(118,
+    '¿Cuáles son los procesos estratégicos, operativos y de apoyo de la empresa?',
+    'Clasifique los procesos de la empresa en estratégicos (dirección), operativos (los que crean el producto o servicio) y de apoyo. Puede adjuntar el mapa de procesos.',
+    '“Estratégicos: planificación anual de pedidos. Operativos: diseño, corte, costura, acabado y entrega. De apoyo: compras, mantenimiento de máquinas y recursos humanos.”',
+    'La respuesta debe identificar al menos los procesos operativos.'
+),
+(118,
+    '¿Dónde se ubica el proceso que se mejorará y con qué procesos se relaciona?',
+    'Indique en qué grupo del mapa está el proceso que se mejorará, de qué proceso recibe sus entradas y a cuál entrega sus salidas.',
+    '“La costura es un proceso operativo: recibe las piezas del corte, entrega las prendas al acabado y depende del mantenimiento de las máquinas.”',
+    'La respuesta debe ubicar el proceso que se mejorará e indicar al menos una relación con otro proceso.'
+),
+
+-- 2.6 Partes interesadas (nodo 119)
+(119,
+    '¿Qué grupos se ven afectados por la mejora y qué esperan de ella?',
+    'Mencione cada grupo interno o externo (clientes, trabajadores, proveedores, comunidad o entidades), qué espera de la mejora, qué influencia tiene y cómo participará.',
+    '“Colegios: esperan recibir los uniformes a tiempo; su influencia es alta. Operarias: esperan menos horas extra; participarán en la prueba del nuevo método de trabajo.”',
+    'La respuesta debe indicar al menos un grupo y lo que espera de la mejora.'
+),
+
+-- 3.1 Metodología del diagnóstico (nodo 121)
+(121,
+    '¿Qué enfoque y qué técnicas usará para el diagnóstico?',
+    'Indique si el diagnóstico será cuantitativo, cualitativo o mixto, y las técnicas que usará (revisión de registros, observación, entrevistas, encuestas o medición de tiempos), con lo que busca obtener con cada una.',
+    '“Enfoque mixto: se revisarán los registros de control de calidad, se observará el trabajo en la línea de costura y se entrevistará al jefe de planta y a la inspectora de calidad.”',
+    'La respuesta debe indicar el enfoque y al menos una técnica con lo que se busca obtener con ella.'
+),
+(121,
+    '¿De qué fuentes y de qué periodo obtendrá los datos, y a quiénes consultará?',
+    'Indique los registros o documentos que revisará y el periodo que cubren, y las personas que consultará: cuántas son y cómo las eligió. Mencione cómo protegerá la confidencialidad de la información.',
+    '“Registros de control de calidad de enero a junio; observación de las 12 operarias de costura durante dos semanas; entrevistas al jefe de planta y a la inspectora. Los nombres de las operarias no se publicarán.”',
+    'La respuesta debe indicar al menos una fuente con su periodo y a quiénes se consultará.'
+),
+
+-- 3.2 Instrumentos y validación (nodo 122)
+(122,
+    '¿Qué instrumentos usará y qué mide cada uno?',
+    'Mencione los instrumentos (cuestionario, guía de entrevista, ficha de observación o formato de registro) y qué variable o indicador mide cada uno. Puede adjuntarlos.',
+    '“Ficha de observación de defectos por tipo y por operaria; guía de entrevista al jefe de planta sobre el mantenimiento de las máquinas.”',
+    'La respuesta debe mencionar al menos un instrumento y lo que mide.'
+),
+(122,
+    '¿Cómo validó los instrumentos?',
+    'Indique cómo comprobó que los instrumentos miden lo que deben (juicio de expertos, prueba piloto u otro método), quién participó y qué ajustes hizo.',
+    '“La ficha de observación se probó durante dos días en la línea de costura y se agregó la categoría “ojal mal hecho”, que no estaba prevista.”',
+    'La respuesta debe indicar el método de validación de al menos un instrumento. No presente como validado un instrumento que no se probó.'
+),
+
+-- 3.3 Análisis del entorno (PESTEL) (nodo 123)
+(123,
+    '¿Qué factores externos influyen en el problema o en la mejora?',
+    'Revise los factores políticos, económicos, sociales, tecnológicos, ambientales y legales, y mencione solo los que influyen en el problema o en la mejora, explicando cómo. Indique la fuente de cada dato externo.',
+    '“Legal: la normativa de seguridad y salud en el trabajo exige mantener las máquinas en buen estado. Económico: el precio de las telas subió en el último año, lo que encarece cada prenda reprocesada.”',
+    'La respuesta debe mencionar al menos un factor externo y cómo influye. Los datos externos deben tener fuente; sin ella, el factor se menciona sin cifras. No invente normas.'
+),
+(123,
+    '¿Qué oportunidades y amenazas se derivan de esos factores?',
+    'Clasifique los factores identificados en oportunidades (favorecen la mejora) y amenazas (la dificultan o agravan el problema).',
+    '“Oportunidad: existen programas públicos de capacitación técnica gratuita para el sector confección. Amenaza: el alza del precio de las telas aumenta el costo de cada reproceso.”',
+    'La respuesta debe indicar al menos una oportunidad o una amenaza derivada de los factores externos.'
+),
+
+-- 3.4 Benchmarking y competencia (nodo 124)
+(124,
+    '¿Con qué empresas o referentes compara el desempeño de la empresa y en qué indicadores?',
+    'Mencione los competidores o referentes del sector con los que se compara y los indicadores de la comparación (calidad, tiempos, precios o cumplimiento), con la fuente de cada dato.',
+    '“Según la entrevista al jefe de planta, otro taller de la ciudad que también provee a colegios reporta menos de 5 % de prendas reprocesadas, frente al 12 % de la empresa.”',
+    'La respuesta debe indicar al menos un referente y un indicador comparado, con su fuente. No invente datos de otras empresas.'
+),
+(124,
+    '¿Qué buenas prácticas de esos referentes podría adaptar la empresa?',
+    'Indique las prácticas de los referentes que explican su mejor desempeño y que la empresa podría adaptar a su realidad.',
+    '“El taller de referencia realiza mantenimiento preventivo semanal de sus máquinas y revisa las prendas en cada etapa, no solo al final.”',
+    'La respuesta debe mencionar al menos una práctica relacionada con el problema.'
+),
+
+-- 3.5.1 Perspectiva financiera (nodo 126)
+(126,
+    '¿Qué resultados económicos muestran el efecto del problema?',
+    'Indique los datos económicos relacionados con el problema: ventas, costos, horas extra, penalidades o pérdidas, con su periodo y su fuente. Si la empresa no comparte sus estados financieros, use los registros del área.',
+    '“De enero a junio se pagaron 240 horas extra en costura por reprocesos, a S/ 10 la hora (planilla de la empresa), es decir, S/ 2 400.”',
+    'La respuesta debe indicar al menos un dato económico con su periodo y su fuente. Si es el resultado de una operación, se escribe la operación para que el sistema la calcule.'
+),
+
+-- 3.5.2 Perspectiva de clientes (nodo 127)
+(127,
+    '¿Qué muestran los reclamos, la satisfacción o la retención de los clientes?',
+    'Indique los reclamos, encuestas de satisfacción, devoluciones o pérdida de clientes relacionados con el problema, con su número, periodo y fuente.',
+    '“De enero a junio se registraron 9 reclamos de colegios por entregas tardías; dos colegios advirtieron que evaluarán otro proveedor el próximo año.”',
+    'La respuesta debe indicar al menos un dato de los clientes con su periodo y su fuente.'
+),
+
+-- 3.5.3 Perspectiva de procesos (nodo 128)
+(128,
+    '¿Cómo funciona hoy el proceso y dónde se presentan los errores, demoras o cuellos de botella?',
+    'Describa las etapas del proceso tal como se realizan hoy y señale en cuáles se producen los errores, las esperas o las acumulaciones de trabajo.',
+    '“Las piezas cortadas pasan a costura y luego a acabado; la inspección se hace solo al final, por lo que los defectos se descubren cuando la prenda ya está terminada.”',
+    'La respuesta debe describir las etapas del proceso e indicar al menos un punto donde se presenta el problema.'
+),
+(128,
+    '¿Qué tiempos, volúmenes y tasas de error tiene el proceso?',
+    'Indique las cifras del proceso: producción por periodo, tiempo por unidad o por pedido, porcentaje de errores o reprocesos y tiempos de espera, con su periodo y su fuente.',
+    '“Se produjeron 12 000 prendas de enero a junio; 1 450 se reprocesaron (registro de control de calidad); cada reproceso toma en promedio 10 minutos.”',
+    'La respuesta debe indicar al menos una cifra del proceso con su periodo y su fuente.'
+),
+
+-- 3.5.4 Perspectiva de capacidades (nodo 129)
+(129,
+    '¿Con qué personas, competencias, tecnología e infraestructura cuenta el área?',
+    'Describa el personal del área (cantidad, experiencia y capacitación), las máquinas o sistemas que usa (cantidad, antigüedad y estado) y las condiciones del espacio de trabajo, en lo que se relaciona con el problema.',
+    '“De las 12 operarias, 4 tienen menos de seis meses en la empresa y no recibieron capacitación formal; las 14 máquinas de costura tienen en promedio ocho años y no tienen un programa de mantenimiento.”',
+    'La respuesta debe indicar al menos una capacidad o limitación del área relacionada con el problema.'
+),
+
+-- 3.6 Matriz FODA (nodo 130)
 (130,
-    '¿Qué información aprobada debe incluir resumen ejecutivo?',
-    'Para responder “Que información aprobada debe incluir resumen ejecutivo”, concéntrese en sintetizar empresa, problema, método, causas, propuesta, costo, beneficio y viabilidad. Use datos correspondientes a resumen ejecutivo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En resumen ejecutivo, se registrará la situación actual, el periodo analizado y la evidencia disponible para sintetizar empresa, problema, método, causas, propuesta, costo, beneficio y viabilidad.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a resumen ejecutivo y no duplicar contenido de otro apartado.'
+    '¿Cuáles son las fortalezas, debilidades, oportunidades y amenazas relacionadas con el problema?',
+    'Mencione las fortalezas y debilidades (internas, del diagnóstico interno) y las oportunidades y amenazas (externas, del análisis del entorno) que se relacionan con el problema. Incluya solo factores que el diagnóstico haya mostrado.',
+    '“Fortaleza: clientes fijos con contratos anuales. Debilidad: no hay mantenimiento preventivo de las máquinas. Oportunidad: capacitación técnica gratuita para el sector. Amenaza: alza del precio de las telas.”',
+    'La respuesta debe mencionar al menos una fortaleza, una debilidad, una oportunidad y una amenaza. Cada factor debe estar respaldado por lo registrado en el diagnóstico.'
 ),
-(130,
-    '¿Que evidencia y resultados sustentan resumen ejecutivo?',
-    'Para responder “Que evidencia y resultados sustentan resumen ejecutivo”, concéntrese en sintetizar empresa, problema, método, causas, propuesta, costo, beneficio y viabilidad. Use datos correspondientes a resumen ejecutivo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre resumen ejecutivo.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a resumen ejecutivo y no duplicar contenido de otro apartado.'
-),
-(130,
-    '¿Qué control de coherencia y calidad debe superar resumen ejecutivo?',
-    'Para responder “Que control de coherencia y calidad debe superar resumen ejecutivo”, concéntrese en sintetizar empresa, problema, método, causas, propuesta, costo, beneficio y viabilidad. Use datos correspondientes a resumen ejecutivo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de resumen ejecutivo se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a resumen ejecutivo y no duplicar contenido de otro apartado.'
-),
--- Introducción
+
+-- 3.7 Línea base (nodo 131)
 (131,
-    '¿Qué información aprobada debe incluir introducción?',
-    'Para responder “Que información aprobada debe incluir introducción”, concéntrese en presentar contexto, motivo, objetivo, método, alcance y organización. Use datos correspondientes a introducción, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En introducción, se registrará la situación actual, el periodo analizado y la evidencia disponible para presentar contexto, motivo, objetivo, método, alcance y organización.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a introducción y no duplicar contenido de otro apartado.'
+    '¿Qué indicadores medirán el problema y cómo se calcula cada uno?',
+    'Defina los indicadores que muestran el problema: nombre, fórmula, fuente de los datos, frecuencia de medición y responsable. Estos indicadores se usarán para fijar las metas y para el monitoreo.',
+    '“Porcentaje de prendas reprocesadas = prendas reprocesadas / prendas producidas × 100 (registro de control de calidad, mensual, responsable: inspectora). Porcentaje de pedidos a tiempo = pedidos entregados a tiempo / pedidos entregados × 100 (registro de despachos, mensual, responsable: jefe de planta).”',
+    'La respuesta debe definir al menos un indicador con su fórmula y su fuente.'
 ),
 (131,
-    '¿Que evidencia y resultados sustentan introducción?',
-    'Para responder “Que evidencia y resultados sustentan introducción”, concéntrese en presentar contexto, motivo, objetivo, método, alcance y organización. Use datos correspondientes a introducción, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre introducción.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a introducción y no duplicar contenido de otro apartado.'
+    '¿Cuál es el valor actual de cada indicador y de qué periodo proviene?',
+    'Indique el valor actual de cada indicador, el periodo de medición y los datos con que se calculó.',
+    '“Prendas reprocesadas: 1 450 de 12 000 de enero a junio, es decir, 12 %. Pedidos a tiempo: 41 de 50 en el mismo periodo, es decir, 82 %.”',
+    'La respuesta debe indicar el valor actual de al menos un indicador, con su periodo y los datos de su cálculo. Si es el resultado de una operación, se escribe la operación para que el sistema la calcule.'
 ),
-(131,
-    '¿Qué control de coherencia y calidad debe superar introducción?',
-    'Para responder “Que control de coherencia y calidad debe superar introducción”, concéntrese en presentar contexto, motivo, objetivo, método, alcance y organización. Use datos correspondientes a introducción, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de introducción se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a introducción y no duplicar contenido de otro apartado.'
-),
--- Situación inicial
+
+-- 4.1 Proceso crítico (nodo 133)
 (133,
-    '¿Qué información concreta debe registrarse para describir la situación observada, el área, los afectados y el periodo?',
-    'Para responder “Que información concreta debe registrarse para describir la situación observada, el área, los afectados y el periodo”, concéntrese en describir la situación observada, el área, los afectados y el periodo. Use datos correspondientes a situación inicial, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En situación inicial, se registrará la situación actual, el periodo analizado y la evidencia disponible para describir la situación observada, el área, los afectados y el periodo.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a situación inicial y no duplicar contenido de otro apartado.'
+    '¿Qué proceso se intervendrá y por qué es el crítico?',
+    'Indique el proceso o la etapa en que se concentrará la mejora y justifique la elección con los hallazgos del diagnóstico (dónde se originan más errores, costos o reclamos).',
+    '“Se intervendrá el proceso de costura, porque allí se originan los defectos que explican el 12 % de prendas reprocesadas y las entregas tardías.”',
+    'La respuesta debe indicar el proceso que se intervendrá y justificarlo con al menos un hallazgo del diagnóstico.'
 ),
-(133,
-    '¿Qué hechos, personas, periodo y evidencia respaldan situación inicial?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan situación inicial”, concéntrese en describir la situación observada, el área, los afectados y el periodo. Use datos correspondientes a situación inicial, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre situación inicial.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a situación inicial y no duplicar contenido de otro apartado.'
-),
-(133,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección situación inicial?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección situación inicial”, concéntrese en describir la situación observada, el área, los afectados y el periodo. Use datos correspondientes a situación inicial, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de situación inicial se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a situación inicial y no duplicar contenido de otro apartado.'
-),
--- Identificación preliminar del problema
+
+-- 4.2 Formulación del problema (nodo 134)
 (134,
-    '¿Qué información concreta debe registrarse para formular una brecha inicial sin confundir problema, causa y solución?',
-    'Para responder “Que información concreta debe registrarse para formular una brecha inicial sin confundir problema, causa y solución”, concéntrese en formular una brecha inicial sin confundir problema, causa y solución. Use datos correspondientes a identificación preliminar del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En identificación preliminar del problema, se registrará la situación actual, el periodo analizado y la evidencia disponible para formular una brecha inicial sin confundir problema, causa y solución.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a identificación preliminar del problema y no duplicar contenido de otro apartado.'
+    '¿Cuál es el problema central, expresado como una brecha medible?',
+    'Exprese el problema como la diferencia entre el valor actual de un indicador de la línea base y un valor de referencia (lo esperado por la empresa, lo que logran otras empresas o lo que exige el cliente), en un área y periodo definidos.',
+    '“En el proceso de costura, el 12 % de las prendas se reprocesa, frente a menos del 5 % que logra el taller de referencia.”',
+    'La respuesta debe indicar el valor actual y el valor de referencia de un indicador. El valor actual debe coincidir con la línea base.'
 ),
 (134,
-    '¿Qué hechos, personas, periodo y evidencia respaldan identificación preliminar del problema?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan identificación preliminar del problema”, concéntrese en formular una brecha inicial sin confundir problema, causa y solución. Use datos correspondientes a identificación preliminar del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre identificación preliminar del problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a identificación preliminar del problema y no duplicar contenido de otro apartado.'
+    '¿Cuál es la pregunta que guía el estudio?',
+    'Formule la pregunta principal del estudio, coherente con el problema y con el objetivo general.',
+    '“¿Cómo reducir el porcentaje de prendas reprocesadas en el proceso de costura de Confecciones Rosales S.A.C.?”',
+    'La respuesta debe plantear una pregunta coherente con el problema central y con el objetivo general.'
 ),
-(134,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección identificación preliminar del problema?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección identificación preliminar del problema”, concéntrese en formular una brecha inicial sin confundir problema, causa y solución. Use datos correspondientes a identificación preliminar del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de identificación preliminar del problema se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a identificación preliminar del problema y no duplicar contenido de otro apartado.'
-),
--- Evidencias iniciales
+
+-- 4.3 Efectos y consecuencias (nodo 135)
 (135,
-    '¿Qué información concreta debe registrarse para inventariar registros, documentos, testimonios y datos disponibles?',
-    'Para responder “Que información concreta debe registrarse para inventariar registros, documentos, testimonios y datos disponibles”, concéntrese en inventariar registros, documentos, testimonios y datos disponibles. Use datos correspondientes a evidencias iniciales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En evidencias iniciales, se registrará la situación actual, el periodo analizado y la evidencia disponible para inventariar registros, documentos, testimonios y datos disponibles.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a evidencias iniciales y no duplicar contenido de otro apartado.'
+    '¿Qué efectos tiene el problema en los tiempos, la calidad, los clientes, el personal o la seguridad?',
+    'Describa los efectos del problema y, si los tiene, los datos que los muestran. Los costos en dinero se calculan en el capítulo VI.',
+    '“Los reprocesos retrasan las entregas a los colegios, obligan a trabajar horas extra en temporada alta y generan desgaste en las operarias.”',
+    'La respuesta debe describir al menos un efecto del problema. Las cifras deben provenir del diagnóstico.'
 ),
-(135,
-    '¿Qué hechos, personas, periodo y evidencia respaldan evidencias iniciales?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan evidencias iniciales”, concéntrese en inventariar registros, documentos, testimonios y datos disponibles. Use datos correspondientes a evidencias iniciales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre evidencias iniciales.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a evidencias iniciales y no duplicar contenido de otro apartado.'
-),
-(135,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección evidencias iniciales?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección evidencias iniciales”, concéntrese en inventariar registros, documentos, testimonios y datos disponibles. Use datos correspondientes a evidencias iniciales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de evidencias iniciales se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a evidencias iniciales y no duplicar contenido de otro apartado.'
-),
--- Justificación del proyecto
+
+-- 4.4 Análisis de causas (Ishikawa) (nodo 136)
 (136,
-    '¿Qué información concreta debe registrarse para demostrar importancia, urgencia, beneficiarios y costo de no actuar?',
-    'Para responder “Que información concreta debe registrarse para demostrar importancia, urgencia, beneficiarios y costo de no actuar”, concéntrese en demostrar importancia, urgencia, beneficiarios y costo de no actuar. Use datos correspondientes a justificación del proyecto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En justificación del proyecto, se registrará la situación actual, el periodo analizado y la evidencia disponible para demostrar importancia, urgencia, beneficiarios y costo de no actuar.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a justificación del proyecto y no duplicar contenido de otro apartado.'
+    '¿Qué causas posibles identifica en cada categoría del diagrama?',
+    'Organice las causas posibles del problema en las categorías del diagrama de Ishikawa: método, mano de obra, máquinas, materiales, medición y entorno. Incluya solo las categorías en que encontró causas. Puede adjuntar el diagrama.',
+    '“Máquinas: falta de mantenimiento preventivo. Método: no existe una instrucción estándar de costura. Mano de obra: operarias nuevas sin capacitación. Medición: la inspección se hace solo al final.”',
+    'La respuesta debe mencionar causas en al menos dos categorías.'
 ),
 (136,
-    '¿Qué hechos, personas, periodo y evidencia respaldan justificación del proyecto?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan justificación del proyecto”, concéntrese en demostrar importancia, urgencia, beneficiarios y costo de no actuar. Use datos correspondientes a justificación del proyecto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre justificación del proyecto.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a justificación del proyecto y no duplicar contenido de otro apartado.'
+    '¿Qué evidencia respalda cada causa?',
+    'Para cada causa, indique qué la respalda: un dato del diagnóstico, una observación o una entrevista.',
+    '“La falta de mantenimiento se confirmó en la entrevista al jefe de planta; la falta de capacitación, en el registro del personal (4 operarias con menos de seis meses).”',
+    'La respuesta debe relacionar al menos una causa con su evidencia. Una causa sin evidencia se presenta como hipótesis.'
 ),
-(136,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección justificación del proyecto?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección justificación del proyecto”, concéntrese en demostrar importancia, urgencia, beneficiarios y costo de no actuar. Use datos correspondientes a justificación del proyecto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de justificación del proyecto se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a justificación del proyecto y no duplicar contenido de otro apartado.'
-),
--- Alcance y delimitación
+
+-- 4.5 Cinco porqués (nodo 137)
 (137,
-    '¿Qué información concreta debe registrarse para definir sede, área, proceso, periodo, incluidos, excluidos y restricciones?',
-    'Para responder “Que información concreta debe registrarse para definir sede, área, proceso, periodo, incluidos, excluidos y restricciones”, concéntrese en definir sede, área, proceso, periodo, incluidos, excluidos y restricciones. Use datos correspondientes a alcance y delimitación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En alcance y delimitación, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir sede, área, proceso, periodo, incluidos, excluidos y restricciones.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a alcance y delimitación y no duplicar contenido de otro apartado.'
+    '¿Cuál es la causa raíz del problema al preguntar «por qué» sucesivamente?',
+    'Parta del problema y pregunte «¿por qué?» hasta llegar a una causa que la empresa pueda controlar. Escriba cada nivel.',
+    '“Las costuras salen torcidas → porque las máquinas se desajustan → porque no se revisan con regularidad → porque no hay un programa de mantenimiento → porque nadie tiene asignada esa responsabilidad.”',
+    'La respuesta debe mostrar la cadena de porqués y terminar en una causa que la empresa pueda controlar.'
 ),
-(137,
-    '¿Qué hechos, personas, periodo y evidencia respaldan alcance y delimitación?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan alcance y delimitación”, concéntrese en definir sede, área, proceso, periodo, incluidos, excluidos y restricciones. Use datos correspondientes a alcance y delimitación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre alcance y delimitación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a alcance y delimitación y no duplicar contenido de otro apartado.'
-),
-(137,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección alcance y delimitación?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección alcance y delimitación”, concéntrese en definir sede, área, proceso, periodo, incluidos, excluidos y restricciones. Use datos correspondientes a alcance y delimitación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de alcance y delimitación se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a alcance y delimitación y no duplicar contenido de otro apartado.'
-),
--- Objetivos preliminares del estudio
+
+-- 4.6 Análisis de Pareto (nodo 138)
 (138,
-    '¿Qué información concreta debe registrarse para orientar el diagnóstico y los resultados esperados?',
-    'Para responder “Que información concreta debe registrarse para orientar el diagnóstico y los resultados esperados”, concéntrese en orientar el diagnóstico y los resultados esperados. Use datos correspondientes a objetivos preliminares del estudio, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En objetivos preliminares del estudio, se registrará la situación actual, el periodo analizado y la evidencia disponible para orientar el diagnóstico y los resultados esperados.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a objetivos preliminares del estudio y no duplicar contenido de otro apartado.'
+    '¿Cuántas veces ocurrió cada tipo de defecto o problema en el periodo analizado?',
+    'Indique la frecuencia (o el costo) de cada tipo de defecto, reclamo o problema, con el periodo y la fuente. El sistema calculará los porcentajes y el acumulado.',
+    '“De enero a junio (registro de control de calidad): costura torcida, 620; puntadas sueltas, 410; ojales mal hechos, 230; medidas incorrectas, 120; otros, 70.”',
+    'La respuesta debe indicar la frecuencia o el costo de al menos tres tipos, con su periodo y su fuente. Si la suma es el total de casos, debe coincidir con el diagnóstico.'
 ),
 (138,
-    '¿Qué hechos, personas, periodo y evidencia respaldan objetivos preliminares del estudio?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan objetivos preliminares del estudio”, concéntrese en orientar el diagnóstico y los resultados esperados. Use datos correspondientes a objetivos preliminares del estudio, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre objetivos preliminares del estudio.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a objetivos preliminares del estudio y no duplicar contenido de otro apartado.'
+    '¿Qué tipos concentran la mayor parte de los casos?',
+    'Indique los tipos que, sumados, explican cerca del 80 % de los casos o del costo, y por qué la mejora debe enfocarse en ellos.',
+    '“Costura torcida y puntadas sueltas suman 1 030 de 1 450 casos (71 %); con los ojales llegan a 1 260 (87 %). La mejora se enfocará en esos tres tipos.”',
+    'La respuesta debe indicar los tipos principales con su porcentaje acumulado, calculado con las frecuencias registradas.'
 ),
-(138,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección objetivos preliminares del estudio?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección objetivos preliminares del estudio”, concéntrese en orientar el diagnóstico y los resultados esperados. Use datos correspondientes a objetivos preliminares del estudio, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de objetivos preliminares del estudio se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a objetivos preliminares del estudio y no duplicar contenido de otro apartado.'
+
+-- 4.7 Árbol del problema (nodo 139)
+(139,
+    '¿Cómo se relacionan el problema central, sus causas y sus efectos?',
+    'Organice el problema central con sus causas (debajo) y sus efectos (arriba), usando lo registrado en el análisis de causas y en los efectos. Puede adjuntar el diagrama.',
+    '“Problema central: alto porcentaje de prendas reprocesadas en costura. Causas: falta de mantenimiento, ausencia de instrucción estándar, operarias sin capacitación. Efectos: entregas tardías, horas extra, reclamos de los colegios.”',
+    'La respuesta debe relacionar el problema central con al menos una causa y un efecto ya registrados.'
 ),
--- Identificación de la empresa
+
+-- 4.8 Priorización de causas (nodo 140)
 (140,
-    '¿Qué información concreta debe registrarse para registrar datos generales, actividad, ubicación, tamaño y antigüedad?',
-    'Para responder “Que información concreta debe registrarse para registrar datos generales, actividad, ubicación, tamaño y antigüedad”, concéntrese en registrar datos generales, actividad, ubicación, tamaño y antigüedad. Use datos correspondientes a identificación de la empresa, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En identificación de la empresa, se registrará la situación actual, el periodo analizado y la evidencia disponible para registrar datos generales, actividad, ubicación, tamaño y antigüedad.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a identificación de la empresa y no duplicar contenido de otro apartado.'
-),
-(140,
-    '¿Qué hechos, personas, periodo y evidencia respaldan identificación de la empresa?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan identificación de la empresa”, concéntrese en registrar datos generales, actividad, ubicación, tamaño y antigüedad. Use datos correspondientes a identificación de la empresa, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre identificación de la empresa.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a identificación de la empresa y no duplicar contenido de otro apartado.'
+    '¿Con qué criterios y pesos priorizará las causas?',
+    'Indique los criterios para comparar las causas (por ejemplo, impacto en el problema, frecuencia, costo de solución y control de la empresa) y el peso de cada uno. La suma de los pesos debe ser 100 %.',
+    '“Impacto en los defectos: 40 %; frecuencia: 30 %; control de la empresa: 20 %; costo de solución: 10 %.”',
+    'La respuesta debe indicar al menos dos criterios con su peso, y los pesos deben sumar 100 %.'
 ),
 (140,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección identificación de la empresa?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección identificación de la empresa”, concéntrese en registrar datos generales, actividad, ubicación, tamaño y antigüedad. Use datos correspondientes a identificación de la empresa, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de identificación de la empresa se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a identificación de la empresa y no duplicar contenido de otro apartado.'
+    '¿Qué causas resultan prioritarias?',
+    'Califique cada causa en cada criterio (por ejemplo, de 1 a 5) e indique las causas con mayor puntaje ponderado, que serán las que atienda la propuesta. Deben ser causas que la empresa pueda controlar.',
+    '“Las causas con mayor puntaje son la falta de mantenimiento preventivo y la ausencia de una instrucción estándar de costura; ambas dependen de la empresa.”',
+    'La respuesta debe indicar las causas prioritarias y cómo se obtuvieron sus puntajes. Si son el resultado de una operación, se escribe la operación para que el sistema la calcule.'
 ),
--- Descripción del negocio
-(141,
-    '¿Qué información concreta debe registrarse para explicar oferta, clientes, canales, proveedores e ingresos?',
-    'Para responder “Que información concreta debe registrarse para explicar oferta, clientes, canales, proveedores e ingresos”, concéntrese en explicar oferta, clientes, canales, proveedores e ingresos. Use datos correspondientes a descripción del negocio, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En descripción del negocio, se registrará la situación actual, el periodo analizado y la evidencia disponible para explicar oferta, clientes, canales, proveedores e ingresos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a descripción del negocio y no duplicar contenido de otro apartado.'
-),
-(141,
-    '¿Qué hechos, personas, periodo y evidencia respaldan descripción del negocio?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan descripción del negocio”, concéntrese en explicar oferta, clientes, canales, proveedores e ingresos. Use datos correspondientes a descripción del negocio, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre descripción del negocio.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a descripción del negocio y no duplicar contenido de otro apartado.'
-),
-(141,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección descripción del negocio?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección descripción del negocio”, concéntrese en explicar oferta, clientes, canales, proveedores e ingresos. Use datos correspondientes a descripción del negocio, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de descripción del negocio se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a descripción del negocio y no duplicar contenido de otro apartado.'
-),
--- Direccionamiento estratégico
+
+-- 5.1 Metas de la mejora (nodo 142)
 (142,
-    '¿Qué información concreta debe registrarse para vincular misión, visión, valores y objetivos con la mejora?',
-    'Para responder “Que información concreta debe registrarse para vincular misión, visión, valores y objetivos con la mejora”, concéntrese en vincular misión, visión, valores y objetivos con la mejora. Use datos correspondientes a direccionamiento estratégico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En direccionamiento estratégico, se registrará la situación actual, el periodo analizado y la evidencia disponible para vincular misión, visión, valores y objetivos con la mejora.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a direccionamiento estratégico y no duplicar contenido de otro apartado.'
+    '¿Qué meta y qué plazo tendrá cada indicador de la línea base?',
+    'Para cada indicador de la línea base, indique su valor actual, el valor que se espera alcanzar con la mejora y en qué plazo. Las metas deben ser realistas frente a la referencia del problema.',
+    '“Prendas reprocesadas: de 12 % a 5 % en seis meses. Pedidos a tiempo: de 82 % a 95 % en la siguiente temporada escolar.”',
+    'La respuesta debe indicar, para al menos un indicador, el valor actual, la meta y el plazo. El valor actual debe coincidir con la línea base.'
 ),
-(142,
-    '¿Qué hechos, personas, periodo y evidencia respaldan direccionamiento estratégico?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan direccionamiento estratégico”, concéntrese en vincular misión, visión, valores y objetivos con la mejora. Use datos correspondientes a direccionamiento estratégico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre direccionamiento estratégico.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a direccionamiento estratégico y no duplicar contenido de otro apartado.'
-),
-(142,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección direccionamiento estratégico?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección direccionamiento estratégico”, concéntrese en vincular misión, visión, valores y objetivos con la mejora. Use datos correspondientes a direccionamiento estratégico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de direccionamiento estratégico se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a direccionamiento estratégico y no duplicar contenido de otro apartado.'
-),
--- Organización
+
+-- 5.2 Alternativas de solución (nodo 143)
 (143,
-    '¿Qué información concreta debe registrarse para analizar áreas, puestos, funciones, autoridad y coordinación?',
-    'Para responder “Que información concreta debe registrarse para analizar áreas, puestos, funciones, autoridad y coordinación”, concéntrese en analizar áreas, puestos, funciones, autoridad y coordinación. Use datos correspondientes a organización, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En organización, se registrará la situación actual, el periodo analizado y la evidencia disponible para analizar áreas, puestos, funciones, autoridad y coordinación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a organización y no duplicar contenido de otro apartado.'
+    '¿Qué alternativas de solución evaluó?',
+    'Mencione al menos dos alternativas para atender las causas priorizadas, e incluya la opción de no intervenir como punto de comparación. Describa brevemente cada una.',
+    '“A: programa de mantenimiento preventivo, instrucción estándar de costura y capacitación de las operarias. B: compra de cuatro máquinas nuevas. C: no intervenir.”',
+    'La respuesta debe mencionar al menos dos alternativas, además de la opción de no intervenir.'
 ),
 (143,
-    '¿Qué hechos, personas, periodo y evidencia respaldan organización?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan organización”, concéntrese en analizar áreas, puestos, funciones, autoridad y coordinación. Use datos correspondientes a organización, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre organización.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a organización y no duplicar contenido de otro apartado.'
+    '¿Con qué criterios comparó las alternativas y cuál eligió?',
+    'Compare las alternativas con criterios como costo, efecto sobre las causas priorizadas, plazo de implementación y facilidad de aplicación, e indique cuál eligió y por qué.',
+    '“Se eligió la alternativa A: ataca las dos causas prioritarias, cuesta menos que comprar máquinas y puede aplicarse antes de la temporada escolar.”',
+    'La respuesta debe indicar los criterios de comparación y la alternativa elegida con su justificación.'
 ),
-(143,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección organización?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección organización”, concéntrese en analizar áreas, puestos, funciones, autoridad y coordinación. Use datos correspondientes a organización, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de organización se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a organización y no duplicar contenido de otro apartado.'
-),
--- Mapa general de procesos
+
+-- 5.3 Descripción de la solución (nodo 144)
 (144,
-    '¿Qué información concreta debe registrarse para ubicar procesos estratégicos, operativos, de apoyo y el proceso afectado?',
-    'Para responder “Que información concreta debe registrarse para ubicar procesos estratégicos, operativos, de apoyo y el proceso afectado”, concéntrese en ubicar procesos estratégicos, operativos, de apoyo y el proceso afectado. Use datos correspondientes a mapa general de procesos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En mapa general de procesos, se registrará la situación actual, el periodo analizado y la evidencia disponible para ubicar procesos estratégicos, operativos, de apoyo y el proceso afectado.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a mapa general de procesos y no duplicar contenido de otro apartado.'
+    '¿En qué consiste la solución y cuáles son sus componentes?',
+    'Explique en qué consiste la propuesta, sus partes principales y cómo funcionará en la práctica.',
+    '“La propuesta tiene cuatro partes: un programa semanal de mantenimiento preventivo de las máquinas, una hoja de instrucción estándar para cada tipo de costura, un punto de inspección a mitad de la línea y la capacitación de las operarias nuevas.”',
+    'La respuesta debe describir la solución y sus partes principales.'
 ),
 (144,
-    '¿Qué hechos, personas, periodo y evidencia respaldan mapa general de procesos?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan mapa general de procesos”, concéntrese en ubicar procesos estratégicos, operativos, de apoyo y el proceso afectado. Use datos correspondientes a mapa general de procesos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre mapa general de procesos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a mapa general de procesos y no duplicar contenido de otro apartado.'
+    '¿Qué causa priorizada atiende cada componente?',
+    'Relacione cada componente de la solución con la causa priorizada que atiende. Cada causa priorizada debe estar cubierta por al menos un componente.',
+    '“El mantenimiento preventivo atiende el desajuste de las máquinas; la instrucción estándar y la capacitación atienden la falta de método; la inspección en proceso detecta los defectos antes de terminar la prenda.”',
+    'La respuesta debe relacionar cada componente con una causa priorizada en el capítulo IV.'
 ),
-(144,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección mapa general de procesos?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección mapa general de procesos”, concéntrese en ubicar procesos estratégicos, operativos, de apoyo y el proceso afectado. Use datos correspondientes a mapa general de procesos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de mapa general de procesos se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a mapa general de procesos y no duplicar contenido de otro apartado.'
-),
--- Trayectoria empresarial
+
+-- 5.4 Proceso actual y propuesto (AS-IS y TO-BE) (nodo 145)
 (145,
-    '¿Qué información concreta debe registrarse para explicar hitos y cambios relacionados con la situación actual?',
-    'Para responder “Que información concreta debe registrarse para explicar hitos y cambios relacionados con la situación actual”, concéntrese en explicar hitos y cambios relacionados con la situación actual. Use datos correspondientes a trayectoria empresarial, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En trayectoria empresarial, se registrará la situación actual, el periodo analizado y la evidencia disponible para explicar hitos y cambios relacionados con la situación actual.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a trayectoria empresarial y no duplicar contenido de otro apartado.'
+    '¿Cómo cambia el proceso con la propuesta?',
+    'Compare el proceso actual con el proceso propuesto: qué etapas se agregan, se eliminan o se modifican, y qué cambio medible se espera en cada una. Puede adjuntar los diagramas de ambos procesos.',
+    '“Actual: corte, costura, acabado e inspección final. Propuesto: revisión semanal de máquinas, corte, costura con hoja de instrucción, inspección a mitad de la línea, acabado e inspección final. Se espera detectar los defectos antes del acabado y reducir los reprocesos.”',
+    'La respuesta debe describir el proceso actual y el propuesto e indicar al menos un cambio entre ambos.'
 ),
-(145,
-    '¿Qué hechos, personas, periodo y evidencia respaldan trayectoria empresarial?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan trayectoria empresarial”, concéntrese en explicar hitos y cambios relacionados con la situación actual. Use datos correspondientes a trayectoria empresarial, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre trayectoria empresarial.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a trayectoria empresarial y no duplicar contenido de otro apartado.'
+
+-- 5.5.1 Componente operativo (nodo 147)
+(147,
+    '¿Qué procedimientos y estándares de trabajo se establecerán?',
+    'Indique los procedimientos, instrucciones o estándares que se crearán o cambiarán, y qué debe hacerse en cada uno.',
+    '“Procedimiento de mantenimiento preventivo semanal (limpieza, lubricación y ajuste de tensión de cada máquina) e instrucción estándar para cada tipo de costura, con fotos de una costura correcta.”',
+    'La respuesta debe indicar al menos un procedimiento o estándar y su contenido principal.'
 ),
-(145,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección trayectoria empresarial?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección trayectoria empresarial”, concéntrese en explicar hitos y cambios relacionados con la situación actual. Use datos correspondientes a trayectoria empresarial, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de trayectoria empresarial se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a trayectoria empresarial y no duplicar contenido de otro apartado.'
+(147,
+    '¿Quién será responsable y qué registros y controles se usarán?',
+    'Indique quién ejecutará y quién supervisará cada procedimiento, y con qué registros o formatos se controlará su cumplimiento.',
+    '“El mecánico de planta hará el mantenimiento y lo anotará en una ficha por máquina; el jefe de planta la revisará cada viernes. La inspectora registrará los defectos por tipo en el punto de inspección intermedio.”',
+    'La respuesta debe indicar al menos un responsable y un registro o control. Los responsables deben ser puestos de la empresa.'
 ),
--- Partes interesadas
-(146,
-    '¿Qué información concreta debe registrarse para identificar actores, expectativas, influencia y participación?',
-    'Para responder “Que información concreta debe registrarse para identificar actores, expectativas, influencia y participación”, concéntrese en identificar actores, expectativas, influencia y participación. Use datos correspondientes a partes interesadas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En partes interesadas, se registrará la situación actual, el periodo analizado y la evidencia disponible para identificar actores, expectativas, influencia y participación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a partes interesadas y no duplicar contenido de otro apartado.'
-),
-(146,
-    '¿Qué hechos, personas, periodo y evidencia respaldan partes interesadas?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan partes interesadas”, concéntrese en identificar actores, expectativas, influencia y participación. Use datos correspondientes a partes interesadas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre partes interesadas.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a partes interesadas y no duplicar contenido de otro apartado.'
-),
-(146,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección partes interesadas?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección partes interesadas”, concéntrese en identificar actores, expectativas, influencia y participación. Use datos correspondientes a partes interesadas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de partes interesadas se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a partes interesadas y no duplicar contenido de otro apartado.'
-),
--- Metodologia del diagnostico
+
+-- 5.5.2 Componente tecnológico (nodo 148)
 (148,
-    '¿Qué información concreta debe registrarse para definir enfoque, técnicas, fuentes, periodo, muestra, limitaciones y confidencialidad?',
-    'Para responder “Que información concreta debe registrarse para definir enfoque, técnicas, fuentes, periodo, muestra, limitaciones y confidencialidad”, concéntrese en definir enfoque, técnicas, fuentes, periodo, muestra, limitaciones y confidencialidad. Use datos correspondientes a metodología del diagnóstico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En metodología del diagnóstico, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir enfoque, técnicas, fuentes, periodo, muestra, limitaciones y confidencialidad.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a metodología del diagnóstico y no duplicar contenido de otro apartado.'
+    '¿Qué herramienta, sistema o equipo se usará y qué requisitos tiene?',
+    'Describa la herramienta, el sistema o el equipo, para qué se usará, sus requisitos (compra, instalación, capacitación o integración con lo existente) y quién le dará soporte.',
+    '“Se usará una hoja de cálculo compartida, llenada desde una tablet en el punto de inspección, para registrar los defectos por tipo y obtener el porcentaje de reprocesos cada semana; la administradora le dará soporte.”',
+    'La respuesta debe indicar la herramienta y para qué se usará. Su costo se registra en el presupuesto del capítulo VI.'
 ),
-(148,
-    '¿Qué hechos, personas, periodo y evidencia respaldan metodología del diagnóstico?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan metodología del diagnóstico”, concéntrese en definir enfoque, técnicas, fuentes, periodo, muestra, limitaciones y confidencialidad. Use datos correspondientes a metodología del diagnóstico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre metodología del diagnóstico.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a metodología del diagnóstico y no duplicar contenido de otro apartado.'
-),
-(148,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección metodología del diagnóstico?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección metodología del diagnóstico”, concéntrese en definir enfoque, técnicas, fuentes, periodo, muestra, limitaciones y confidencialidad. Use datos correspondientes a metodología del diagnóstico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de metodología del diagnóstico se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a metodología del diagnóstico y no duplicar contenido de otro apartado.'
-),
--- Instrumentos y validación
+
+-- 5.5.3 Componente comercial o de clientes (nodo 149)
 (149,
-    '¿Qué información concreta debe registrarse para diseñar y validar instrumentos alineados con las variables?',
-    'Para responder “Que información concreta debe registrarse para diseñar y validar instrumentos alineados con las variables”, concéntrese en diseñar y validar instrumentos alineados con las variables. Use datos correspondientes a instrumentos y validación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En instrumentos y validación, se registrará la situación actual, el periodo analizado y la evidencia disponible para diseñar y validar instrumentos alineados con las variables.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a instrumentos y validación y no duplicar contenido de otro apartado.'
+    '¿Qué cambiará en la oferta, los canales o la atención a los clientes?',
+    'Indique los cambios para los clientes: comunicación, seguimiento de pedidos, plazos, atención de reclamos u otros, y cómo se relacionan con el problema.',
+    '“Se enviará a cada colegio un cronograma de entregas y un aviso semanal del avance de su pedido, y los reclamos se atenderán en un máximo de dos días.”',
+    'La respuesta debe indicar al menos un cambio para los clientes relacionado con el problema.'
 ),
-(149,
-    '¿Qué hechos, personas, periodo y evidencia respaldan instrumentos y validación?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan instrumentos y validación”, concéntrese en diseñar y validar instrumentos alineados con las variables. Use datos correspondientes a instrumentos y validación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre instrumentos y validación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a instrumentos y validación y no duplicar contenido de otro apartado.'
-),
-(149,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección instrumentos y validación?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección instrumentos y validación”, concéntrese en diseñar y validar instrumentos alineados con las variables. Use datos correspondientes a instrumentos y validación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de instrumentos y validación se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a instrumentos y validación y no duplicar contenido de otro apartado.'
-),
--- Factores políticos y legales
+
+-- 5.6 Gestión de riesgos (nodo 150)
 (150,
-    '¿Qué información concreta debe registrarse para evaluar normas, permisos y decisiones públicas materiales?',
-    'Para responder “Que información concreta debe registrarse para evaluar normas, permisos y decisiones públicas materiales”, concéntrese en evaluar normas, permisos y decisiones públicas materiales. Use datos correspondientes a factores políticos y legales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En factores políticos y legales, se registrará la situación actual, el periodo analizado y la evidencia disponible para evaluar normas, permisos y decisiones públicas materiales.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a factores políticos y legales y no duplicar contenido de otro apartado.'
+    '¿Qué riesgos podrían impedir que la mejora logre sus metas?',
+    'Mencione los riesgos de la implementación (resistencia del personal, falta de recursos, demoras o fallas técnicas) y, para cada uno, su probabilidad (alta, media o baja) y su impacto.',
+    '“Resistencia de las operarias al nuevo método (probabilidad media, impacto alto); falta de repuestos para las máquinas antiguas (probabilidad media, impacto medio); falta de tiempo para capacitar en temporada alta (probabilidad alta, impacto medio).”',
+    'La respuesta debe mencionar al menos dos riesgos con su probabilidad e impacto.'
 ),
 (150,
-    '¿Qué hechos, personas, periodo y evidencia respaldan factores políticos y legales?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan factores políticos y legales”, concéntrese en evaluar normas, permisos y decisiones públicas materiales. Use datos correspondientes a factores políticos y legales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre factores políticos y legales.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a factores políticos y legales y no duplicar contenido de otro apartado.'
+    '¿Qué acciones de prevención y contingencia aplicará y quién será responsable?',
+    'Para cada riesgo, indique qué se hará para evitarlo (prevención), qué se hará si ocurre (contingencia) y quién será el responsable.',
+    '“Resistencia del personal: involucrar a las operarias en la prueba del método (prevención) y reforzar la capacitación con las que tengan dificultades (contingencia); responsable: jefe de planta.”',
+    'La respuesta debe indicar al menos una acción y un responsable para un riesgo identificado. Las acciones deben ser realizables por la empresa.'
 ),
-(150,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección factores políticos y legales?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección factores políticos y legales”, concéntrese en evaluar normas, permisos y decisiones públicas materiales. Use datos correspondientes a factores políticos y legales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de factores políticos y legales se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a factores políticos y legales y no duplicar contenido de otro apartado.'
-),
--- Factores económicos
-(151,
-    '¿Qué información concreta debe registrarse para evaluar variables que afectan costos, demanda y financiamiento?',
-    'Para responder “Que información concreta debe registrarse para evaluar variables que afectan costos, demanda y financiamiento”, concéntrese en evaluar variables que afectan costos, demanda y financiamiento. Use datos correspondientes a factores económicos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En factores económicos, se registrará la situación actual, el periodo analizado y la evidencia disponible para evaluar variables que afectan costos, demanda y financiamiento.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a factores económicos y no duplicar contenido de otro apartado.'
-),
-(151,
-    '¿Qué hechos, personas, periodo y evidencia respaldan factores económicos?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan factores económicos”, concéntrese en evaluar variables que afectan costos, demanda y financiamiento. Use datos correspondientes a factores económicos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre factores económicos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a factores económicos y no duplicar contenido de otro apartado.'
-),
-(151,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección factores económicos?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección factores económicos”, concéntrese en evaluar variables que afectan costos, demanda y financiamiento. Use datos correspondientes a factores económicos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de factores económicos se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a factores económicos y no duplicar contenido de otro apartado.'
-),
--- Factores sociales
+
+-- 6.1 Presupuesto de implementación (nodo 152)
 (152,
-    '¿Qué información concreta debe registrarse para evaluar hábitos, cultura, población y expectativas?',
-    'Para responder “Que información concreta debe registrarse para evaluar hábitos, cultura, población y expectativas”, concéntrese en evaluar hábitos, cultura, población y expectativas. Use datos correspondientes a factores sociales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En factores sociales, se registrará la situación actual, el periodo analizado y la evidencia disponible para evaluar hábitos, cultura, población y expectativas.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a factores sociales y no duplicar contenido de otro apartado.'
+    '¿Qué inversión requiere la mejora y cuánto cuesta cada elemento?',
+    'Mencione los elementos necesarios para implementar la mejora (equipos, repuestos, herramientas, capacitación, consultoría o elaboración de formatos), con su costo y su fuente (cotización, proforma o tarifa).',
+    '“Herramientas y repuestos iniciales para las máquinas: S/ 1 800 (cotización de un proveedor de repuestos); capacitación externa de las operarias: S/ 1 200 (propuesta del instituto); elaboración de instrucciones y formatos: S/ 300.”',
+    'La respuesta debe indicar el costo de los elementos principales con su fuente o como estimación del tesista.'
 ),
 (152,
-    '¿Qué hechos, personas, periodo y evidencia respaldan factores sociales?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan factores sociales”, concéntrese en evaluar hábitos, cultura, población y expectativas. Use datos correspondientes a factores sociales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre factores sociales.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a factores sociales y no duplicar contenido de otro apartado.'
+    '¿Qué costos recurrentes y qué contingencia tendrá la mejora?',
+    'Indique los costos que se repetirán mientras funcione la mejora (por mes o por año) y el monto o porcentaje de contingencia para imprevistos.',
+    '“Repuestos y lubricantes para el mantenimiento: S/ 150 al mes. Contingencia: 10 % de la inversión inicial.”',
+    'La respuesta debe indicar los costos recurrentes con su periodo y la contingencia, o señalar que no los habrá.'
 ),
-(152,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección factores sociales?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección factores sociales”, concéntrese en evaluar hábitos, cultura, población y expectativas. Use datos correspondientes a factores sociales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de factores sociales se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a factores sociales y no duplicar contenido de otro apartado.'
-),
--- Factores tecnológicos
+
+-- 6.2 Costos actuales del problema (nodo 153)
 (153,
-    '¿Qué información concreta debe registrarse para evaluar tecnologías, adopción, integración, seguridad y obsolescencia?',
-    'Para responder “Que información concreta debe registrarse para evaluar tecnologías, adopción, integración, seguridad y obsolescencia”, concéntrese en evaluar tecnologías, adopción, integración, seguridad y obsolescencia. Use datos correspondientes a factores tecnológicos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En factores tecnológicos, se registrará la situación actual, el periodo analizado y la evidencia disponible para evaluar tecnologías, adopción, integración, seguridad y obsolescencia.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a factores tecnológicos y no duplicar contenido de otro apartado.'
+    '¿Cuánto le cuesta hoy el problema a la empresa?',
+    'Calcule el costo del problema por año con datos del diagnóstico: horas extra, materiales desperdiciados, retrabajos, penalidades, ventas perdidas u otros. Indique la fuente de cada dato y cómo lo calculó.',
+    '“Horas extra por reprocesos: 480 horas al año a S/ 10 (planilla); materiales de 2 900 prendas reprocesadas a S/ 1 por prenda (registro de almacén); penalidades por entregas tardías: S/ 1 500 al año (contratos con colegios).”',
+    'La respuesta debe indicar al menos un costo con su cálculo y su fuente. Las cifras deben coincidir con el diagnóstico. Si es el resultado de una operación, se escribe la operación para que el sistema la calcule.'
 ),
-(153,
-    '¿Qué hechos, personas, periodo y evidencia respaldan factores tecnológicos?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan factores tecnológicos”, concéntrese en evaluar tecnologías, adopción, integración, seguridad y obsolescencia. Use datos correspondientes a factores tecnológicos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre factores tecnológicos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a factores tecnológicos y no duplicar contenido de otro apartado.'
-),
-(153,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección factores tecnológicos?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección factores tecnológicos”, concéntrese en evaluar tecnologías, adopción, integración, seguridad y obsolescencia. Use datos correspondientes a factores tecnológicos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de factores tecnológicos se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a factores tecnológicos y no duplicar contenido de otro apartado.'
-),
--- Factores ambientales
+
+-- 6.3 Beneficios esperados (nodo 154)
 (154,
-    '¿Qué información concreta debe registrarse para evaluar clima, recursos, residuos e impactos?',
-    'Para responder “Que información concreta debe registrarse para evaluar clima, recursos, residuos e impactos”, concéntrese en evaluar clima, recursos, residuos e impactos. Use datos correspondientes a factores ambientales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En factores ambientales, se registrará la situación actual, el periodo analizado y la evidencia disponible para evaluar clima, recursos, residuos e impactos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a factores ambientales y no duplicar contenido de otro apartado.'
+    '¿Qué ahorros o ingresos adicionales generará la mejora cada año?',
+    'Estime los beneficios en dinero al alcanzar las metas: costos del problema que se evitan, ingresos adicionales o ventas que se conservan. Indique cómo los calculó a partir de los costos actuales y de las metas.',
+    '“Al bajar los reprocesos de 12 % a 5 % de 24 000 prendas al año, se evitan 1 700 reprocesos: 283 horas extra (S/ 2 833) y S/ 1 700 en materiales; además, se evitan las penalidades de S/ 1 500.”',
+    'La respuesta debe indicar al menos un beneficio en dinero con su cálculo, a partir de los costos actuales y de las metas. Si es el resultado de una operación, se escribe la operación para que el sistema la calcule.'
 ),
 (154,
-    '¿Qué hechos, personas, periodo y evidencia respaldan factores ambientales?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan factores ambientales”, concéntrese en evaluar clima, recursos, residuos e impactos. Use datos correspondientes a factores ambientales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre factores ambientales.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a factores ambientales y no duplicar contenido de otro apartado.'
+    '¿Qué beneficios no monetarios traerá la mejora?',
+    'Mencione los beneficios que no se expresan en dinero: satisfacción de los clientes, clima laboral, seguridad, imagen de la empresa u otros.',
+    '“Mayor confianza de los colegios, menos desgaste de las operarias en temporada alta y mejor imagen de la empresa como proveedor puntual.”',
+    'La respuesta debe mencionar al menos un beneficio no monetario.'
 ),
-(154,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección factores ambientales?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección factores ambientales”, concéntrese en evaluar clima, recursos, residuos e impactos. Use datos correspondientes a factores ambientales, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de factores ambientales se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a factores ambientales y no duplicar contenido de otro apartado.'
-),
--- Diagnostico competitivo
+
+-- 6.4 Flujo incremental (nodo 155)
 (155,
-    '¿Qué información concreta debe registrarse para comparar competidores, referentes y buenas prácticas pertinentes?',
-    'Para responder “Que información concreta debe registrarse para comparar competidores, referentes y buenas prácticas pertinentes”, concéntrese en comparar competidores, referentes y buenas prácticas pertinentes. Use datos correspondientes a diagnostico competitivo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En diagnostico competitivo, se registrará la situación actual, el periodo analizado y la evidencia disponible para comparar competidores, referentes y buenas prácticas pertinentes.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a diagnostico competitivo y no duplicar contenido de otro apartado.'
+    '¿Qué flujo incremental tendrá la mejora en cada periodo?',
+    'Presente por periodo la diferencia entre la situación con mejora y sin mejora: la inversión en el periodo 0, y en los periodos siguientes los beneficios menos los costos recurrentes. Puede ser una propuesta del sistema a partir de los datos registrados.',
+    '“Año 0: −S/ 3 630 (inversión con contingencia). Años 1 y 2: beneficios de S/ 6 033 menos costos recurrentes de S/ 1 800, es decir, S/ 4 233 por año.”',
+    'La respuesta debe presentar el flujo por periodo, coherente con el presupuesto y los beneficios registrados.'
 ),
-(155,
-    '¿Qué hechos, personas, periodo y evidencia respaldan diagnostico competitivo?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan diagnostico competitivo”, concéntrese en comparar competidores, referentes y buenas prácticas pertinentes. Use datos correspondientes a diagnostico competitivo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre diagnostico competitivo.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a diagnostico competitivo y no duplicar contenido de otro apartado.'
-),
-(155,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección diagnostico competitivo?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección diagnostico competitivo”, concéntrese en comparar competidores, referentes y buenas prácticas pertinentes. Use datos correspondientes a diagnostico competitivo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de diagnóstico competitivo se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a diagnostico competitivo y no duplicar contenido de otro apartado.'
-),
--- Perspectiva financiera
+
+-- 6.5 Indicadores de rentabilidad (nodo 156)
 (156,
-    '¿Qué información concreta debe registrarse para medir ventas, costos, rentabilidad, liquidez y perdida asociada?',
-    'Para responder “Que información concreta debe registrarse para medir ventas, costos, rentabilidad, liquidez y perdida asociada”, concéntrese en medir ventas, costos, rentabilidad, liquidez y perdida asociada. Use datos correspondientes a perspectiva financiera, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En perspectiva financiera, se registrará la situación actual, el periodo analizado y la evidencia disponible para medir ventas, costos, rentabilidad, liquidez y perdida asociada.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a perspectiva financiera y no duplicar contenido de otro apartado.'
+    '¿Qué relación beneficio-costo, retorno sobre la inversión y periodo de recuperación tiene la mejora?',
+    'Calcule los indicadores con el flujo incremental: relación beneficio-costo, retorno sobre la inversión y periodo de recuperación. En una entidad pública o sin fines de lucro, evalúe el costo por resultado logrado (costo-efectividad). Puede ser una propuesta del sistema.',
+    '“Con beneficios de S/ 6 033 y costos de S/ 5 430 en el primer año (inversión más costos recurrentes), la relación beneficio-costo es mayor que 1 y la inversión se recupera en menos de un año.”',
+    'La respuesta debe presentar al menos un indicador calculado con los datos registrados y su interpretación.'
 ),
-(156,
-    '¿Qué hechos, personas, periodo y evidencia respaldan perspectiva financiera?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan perspectiva financiera”, concéntrese en medir ventas, costos, rentabilidad, liquidez y perdida asociada. Use datos correspondientes a perspectiva financiera, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre perspectiva financiera.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a perspectiva financiera y no duplicar contenido de otro apartado.'
-),
-(156,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección perspectiva financiera?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección perspectiva financiera”, concéntrese en medir ventas, costos, rentabilidad, liquidez y perdida asociada. Use datos correspondientes a perspectiva financiera, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de perspectiva financiera se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a perspectiva financiera y no duplicar contenido de otro apartado.'
-),
--- Perspectiva de clientes
+
+-- 6.6 VAN y TIR (nodo 157)
 (157,
-    '¿Qué información concreta debe registrarse para medir satisfacción, reclamos, retención y cumplimiento?',
-    'Para responder “Que información concreta debe registrarse para medir satisfacción, reclamos, retención y cumplimiento”, concéntrese en medir satisfacción, reclamos, retención y cumplimiento. Use datos correspondientes a perspectiva de clientes, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En perspectiva de clientes, se registrará la situación actual, el periodo analizado y la evidencia disponible para medir satisfacción, reclamos, retención y cumplimiento.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a perspectiva de clientes y no duplicar contenido de otro apartado.'
+    '¿Qué tasa de descuento y qué horizonte usará para evaluar la mejora?',
+    'Indique la tasa con la que descontará los flujos (el costo de oportunidad de la empresa o la tasa de su financiamiento), cómo la obtuvo y cuántos periodos evaluará. Debe ser un solo valor, no un rango. El sistema calculará el VAN y la TIR con el flujo incremental.',
+    '“Tasa de 12 % anual, que es lo que la empresa obtendría en un depósito a plazo más una prima por riesgo; horizonte de dos años.”',
+    'La respuesta debe indicar la tasa como un solo valor, cómo se obtuvo y el horizonte.'
 ),
-(157,
-    '¿Qué hechos, personas, periodo y evidencia respaldan perspectiva de clientes?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan perspectiva de clientes”, concéntrese en medir satisfacción, reclamos, retención y cumplimiento. Use datos correspondientes a perspectiva de clientes, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre perspectiva de clientes.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a perspectiva de clientes y no duplicar contenido de otro apartado.'
-),
-(157,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección perspectiva de clientes?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección perspectiva de clientes”, concéntrese en medir satisfacción, reclamos, retención y cumplimiento. Use datos correspondientes a perspectiva de clientes, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de perspectiva de clientes se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a perspectiva de clientes y no duplicar contenido de otro apartado.'
-),
--- Perspectiva de procesos
+
+-- 6.7 Escenarios (nodo 158)
 (158,
-    '¿Qué información concreta debe registrarse para medir flujo, tiempos, errores, mermas, controles y cuellos de botella?',
-    'Para responder “Que información concreta debe registrarse para medir flujo, tiempos, errores, mermas, controles y cuellos de botella”, concéntrese en medir flujo, tiempos, errores, mermas, controles y cuellos de botella. Use datos correspondientes a perspectiva de procesos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En perspectiva de procesos, se registrará la situación actual, el periodo analizado y la evidencia disponible para medir flujo, tiempos, errores, mermas, controles y cuellos de botella.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a perspectiva de procesos y no duplicar contenido de otro apartado.'
+    '¿Qué supuestos tendrá cada escenario y cuál es la variable crítica?',
+    'Indique cómo cambian las variables principales en los escenarios pesimista, probable y optimista (el probable usa los datos registrados), y cuál es la variable que más afecta el resultado. El sistema calculará los resultados de cada escenario.',
+    '“Pesimista: los reprocesos solo bajan a 8 %. Probable: bajan a 5 %. Optimista: bajan a 4 %. La variable crítica es el porcentaje de reprocesos que se logre.”',
+    'La respuesta debe indicar los supuestos de al menos el escenario pesimista y el optimista, y la variable crítica.'
 ),
-(158,
-    '¿Qué hechos, personas, periodo y evidencia respaldan perspectiva de procesos?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan perspectiva de procesos”, concéntrese en medir flujo, tiempos, errores, mermas, controles y cuellos de botella. Use datos correspondientes a perspectiva de procesos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre perspectiva de procesos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a perspectiva de procesos y no duplicar contenido de otro apartado.'
-),
-(158,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección perspectiva de procesos?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección perspectiva de procesos”, concéntrese en medir flujo, tiempos, errores, mermas, controles y cuellos de botella. Use datos correspondientes a perspectiva de procesos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de perspectiva de procesos se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a perspectiva de procesos y no duplicar contenido de otro apartado.'
-),
--- Perspectiva de capacidades
+
+-- 6.8 Viabilidad integral (nodo 159)
 (159,
-    '¿Qué información concreta debe registrarse para evaluar personas, competencias, tecnología, infraestructura y cultura?',
-    'Para responder “Que información concreta debe registrarse para evaluar personas, competencias, tecnología, infraestructura y cultura”, concéntrese en evaluar personas, competencias, tecnología, infraestructura y cultura. Use datos correspondientes a perspectiva de capacidades, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En perspectiva de capacidades, se registrará la situación actual, el periodo analizado y la evidencia disponible para evaluar personas, competencias, tecnología, infraestructura y cultura.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a perspectiva de capacidades y no duplicar contenido de otro apartado.'
+    '¿Es técnica, operativa, legal y organizacionalmente viable la mejora?',
+    'Explique si la empresa tiene o puede conseguir lo necesario para implementar la mejora: recursos técnicos, personal y competencias, cumplimiento de las normas aplicables y apoyo de la dirección.',
+    '“Técnicamente es viable porque las máquinas pueden repararse y hay repuestos en la ciudad; operativamente, el mecánico de planta puede asumir el mantenimiento; la gerencia aprobó la propuesta y la mejora ayuda a cumplir la normativa de seguridad en el trabajo.”',
+    'La respuesta debe evaluar al menos la viabilidad técnica y la operativa, con su sustento.'
 ),
 (159,
-    '¿Qué hechos, personas, periodo y evidencia respaldan perspectiva de capacidades?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan perspectiva de capacidades”, concéntrese en evaluar personas, competencias, tecnología, infraestructura y cultura. Use datos correspondientes a perspectiva de capacidades, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre perspectiva de capacidades.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a perspectiva de capacidades y no duplicar contenido de otro apartado.'
+    '¿Qué conclusión de viabilidad obtiene?',
+    'Integre los resultados económicos (indicadores de rentabilidad y, si los hay, VAN, TIR y escenarios) con la viabilidad técnica, operativa, legal y organizacional para concluir si conviene implementar la mejora y en qué condiciones dejaría de convenir.',
+    '“La mejora es viable: es técnica y operativamente posible, la relación beneficio-costo es mayor que 1 y la inversión se recupera en menos de un año. Dejaría de convenir si los reprocesos no bajan del 10 %.”',
+    'La respuesta debe dar una conclusión de viabilidad sustentada en los resultados calculados. No debe afirmar la viabilidad sin esos resultados.'
 ),
-(159,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección perspectiva de capacidades?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección perspectiva de capacidades”, concéntrese en evaluar personas, competencias, tecnología, infraestructura y cultura. Use datos correspondientes a perspectiva de capacidades, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de perspectiva de capacidades se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a perspectiva de capacidades y no duplicar contenido de otro apartado.'
-),
--- Diagnostico FODA
-(160,
-    '¿Qué información concreta debe registrarse para integrar factores internos y externos realmente demostrados?',
-    'Para responder “Que información concreta debe registrarse para integrar factores internos y externos realmente demostrados”, concéntrese en integrar factores internos y externos realmente demostrados. Use datos correspondientes a diagnostico toda, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En diagnostico toda, se registrará la situación actual, el periodo analizado y la evidencia disponible para integrar factores internos y externos realmente demostrados.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a diagnostico toda y no duplicar contenido de otro apartado.'
-),
-(160,
-    '¿Qué hechos, personas, periodo y evidencia respaldan diagnostico toda?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan diagnostico toda”, concéntrese en integrar factores internos y externos realmente demostrados. Use datos correspondientes a diagnostico toda, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre diagnostico toda.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a diagnostico toda y no duplicar contenido de otro apartado.'
-),
-(160,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección diagnostico toda?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección diagnostico toda”, concéntrese en integrar factores internos y externos realmente demostrados. Use datos correspondientes a diagnostico toda, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de diagnóstico toda se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a diagnostico toda y no duplicar contenido de otro apartado.'
-),
--- Línea base
+
+-- 7.1 Plan de acción (nodo 161)
 (161,
-    '¿Qué información concreta debe registrarse para establecer indicadores, formulas, fuentes, responsables y valores actuales?',
-    'Para responder “Que información concreta debe registrarse para establecer indicadores, formulas, fuentes, responsables y valores actuales”, concéntrese en establecer indicadores, formulas, fuentes, responsables y valores actuales. Use datos correspondientes a línea base, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En línea base, se registrará la situación actual, el periodo analizado y la evidencia disponible para establecer indicadores, formulas, fuentes, responsables y valores actuales.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a línea base y no duplicar contenido de otro apartado.'
+    '¿Cómo se desplegará la mejora: de una vez, por fases o con un piloto?',
+    'Indique la forma de implementar la mejora y por qué la eligió (por ejemplo, empezar en una línea y luego extenderla a toda el área).',
+    '“Se probará primero en una de las dos líneas de costura durante un mes y, si se alcanzan los resultados esperados, se extenderá a toda el área.”',
+    'La respuesta debe indicar la forma de despliegue y su justificación.'
 ),
 (161,
-    '¿Qué hechos, personas, periodo y evidencia respaldan línea base?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan línea base”, concéntrese en establecer indicadores, formulas, fuentes, responsables y valores actuales. Use datos correspondientes a línea base, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre línea base.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a línea base y no duplicar contenido de otro apartado.'
+    '¿Qué actividades se realizarán y quién será responsable de cada una?',
+    'Mencione las actividades para poner en marcha la mejora, con su entregable, los recursos que necesita, su costo y el responsable (quién la ejecuta y quién la aprueba).',
+    '“Elaborar las instrucciones de costura (entregable: 5 hojas de instrucción; responsable: jefe de planta; aprueba: gerencia). Realizar el mantenimiento inicial de las 14 máquinas (responsable: mecánico de planta; costo: S/ 1 800 en repuestos).”',
+    'La respuesta debe indicar al menos dos actividades con su responsable. Los costos deben coincidir con el presupuesto y los responsables deben ser puestos de la empresa.'
 ),
-(161,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección línea base?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección línea base”, concéntrese en establecer indicadores, formulas, fuentes, responsables y valores actuales. Use datos correspondientes a línea base, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de línea base se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a línea base y no duplicar contenido de otro apartado.'
-),
--- Síntesis del diagnostico
+
+-- 7.2 Cronograma (Gantt) (nodo 162)
 (162,
-    '¿Qué información concreta debe registrarse para consolidar hallazgos, impacto, evidencia, prioridad e incertidumbre?',
-    'Para responder “Que información concreta debe registrarse para consolidar hallazgos, impacto, evidencia, prioridad e incertidumbre”, concéntrese en consolidar hallazgos, impacto, evidencia, prioridad e incertidumbre. Use datos correspondientes a síntesis del diagnóstico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En síntesis del diagnóstico, se registrará la situación actual, el periodo analizado y la evidencia disponible para consolidar hallazgos, impacto, evidencia, prioridad e incertidumbre.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a síntesis del diagnóstico y no duplicar contenido de otro apartado.'
+    '¿En qué orden y en cuánto tiempo se realizará cada actividad?',
+    'Indique la duración de cada actividad, cuáles dependen de otras y los hitos principales. Con esto se arma el diagrama de Gantt; puede adjuntarlo.',
+    '“Semanas 1 y 2: instrucciones de costura y compra de repuestos. Semanas 2 y 3: mantenimiento inicial (después de recibir los repuestos). Semanas 3 y 4: capacitación. Semanas 5 a 8: piloto en una línea. Mes 3: extensión a toda el área.”',
+    'La respuesta debe indicar el orden y la duración de las actividades principales, coherentes con el plan de acción.'
 ),
-(162,
-    '¿Qué hechos, personas, periodo y evidencia respaldan síntesis del diagnóstico?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan síntesis del diagnóstico”, concéntrese en consolidar hallazgos, impacto, evidencia, prioridad e incertidumbre. Use datos correspondientes a síntesis del diagnóstico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre síntesis del diagnóstico.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a síntesis del diagnóstico y no duplicar contenido de otro apartado.'
+
+-- 7.3 Capacitación y desarrollo del personal (nodo 163)
+(163,
+    '¿Qué capacitación recibirá cada grupo de personal?',
+    'Para cada grupo (operarios, supervisores u otros), indique las competencias que le faltan, los temas, el método (taller, práctica en el puesto o curso), la duración, quién la dará y su costo.',
+    '“Operarias nuevas: técnica de costura y uso de la hoja de instrucción, en un taller práctico de 12 horas dictado por el instituto (S/ 1 200). Mecánico: mantenimiento preventivo, con el proveedor de repuestos.”',
+    'La respuesta debe indicar al menos un grupo, los temas y el método de la capacitación. Los costos deben coincidir con el presupuesto.'
 ),
-(162,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección síntesis del diagnóstico?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección síntesis del diagnóstico”, concéntrese en consolidar hallazgos, impacto, evidencia, prioridad e incertidumbre. Use datos correspondientes a síntesis del diagnóstico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de síntesis del diagnóstico se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a síntesis del diagnóstico y no duplicar contenido de otro apartado.'
+(163,
+    '¿Cómo se evaluará lo aprendido?',
+    'Indique cómo comprobará que la capacitación mejoró el desempeño (prueba práctica, observación en el puesto o indicador de defectos por persona).',
+    '“Cada operaria coserá una prenda de prueba revisada por la inspectora, y durante el mes siguiente se seguirá su porcentaje de defectos.”',
+    'La respuesta debe indicar al menos una forma de evaluar lo aprendido.'
 ),
--- Área o proceso critico
+
+-- 7.4 Gestión del cambio y comunicación (nodo 164)
 (164,
-    '¿Qué información concreta debe registrarse para delimitar el proceso de intervención y sus interfaces?',
-    'Para responder “Que información concreta debe registrarse para delimitar el proceso de intervención y sus interfaces”, concéntrese en delimitar el proceso de intervención y sus interfaces. Use datos correspondientes a área o proceso crítico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En área o proceso crítico, se registrará la situación actual, el periodo analizado y la evidencia disponible para delimitar el proceso de intervención y sus interfaces.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a área o proceso crítico y no duplicar contenido de otro apartado.'
+    '¿Qué resistencias al cambio prevé y cómo las gestionará?',
+    'Indique qué grupos podrían resistirse a la mejora, por qué, y qué hará para lograr su participación.',
+    '“Las operarias con más experiencia podrían ver la hoja de instrucción como un control innecesario; participarán en su elaboración y se reconocerá a la línea con menos defectos cada mes.”',
+    'La respuesta debe indicar al menos una posible resistencia y la acción para gestionarla.'
 ),
 (164,
-    '¿Qué hechos, personas, periodo y evidencia respaldan área o proceso critico?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan área o proceso crítico”, concéntrese en delimitar el proceso de intervención y sus interfaces. Use datos correspondientes a área o proceso crítico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre área o proceso crítico.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a área o proceso crítico y no duplicar contenido de otro apartado.'
+    '¿Cómo y cuándo se comunicará la mejora a cada grupo?',
+    'Para cada grupo (dirección, personal del área, otras áreas o clientes), indique el mensaje, el medio, el momento y quién lo comunicará.',
+    '“Gerencia: informe del avance cada quince días (jefe de planta). Operarias: reunión de inicio y avisos semanales en la línea. Colegios: aviso del nuevo cronograma de entregas (área de ventas).”',
+    'La respuesta debe indicar al menos un grupo con el mensaje y el medio de comunicación.'
 ),
-(164,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección área o proceso critico?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección área o proceso crítico”, concéntrese en delimitar el proceso de intervención y sus interfaces. Use datos correspondientes a área o proceso crítico, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de área o proceso critico se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a área o proceso crítico y no duplicar contenido de otro apartado.'
-),
--- Formulación del problema
+
+-- 7.5 Piloto (nodo 165)
 (165,
-    '¿Qué información concreta debe registrarse para definir brecha medible, afectados, periodo y evidencia?',
-    'Para responder “Que información concreta debe registrarse para definir brecha medible, afectados, periodo y evidencia”, concéntrese en definir brecha medible, afectados, periodo y evidencia. Use datos correspondientes a formulación del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En formulación del problema, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir brecha medible, afectados, periodo y evidencia.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a formulación del problema y no duplicar contenido de otro apartado.'
+    '¿Cómo será la prueba piloto?',
+    'Indique el alcance del piloto (área, línea o grupo), los participantes, la duración y los indicadores que se medirán.',
+    '“El piloto se hará en la línea 1 de costura, con 6 operarias, durante cuatro semanas, midiendo cada semana el porcentaje de prendas reprocesadas.”',
+    'La respuesta debe indicar el alcance, la duración y al menos un indicador del piloto.'
 ),
 (165,
-    '¿Qué hechos, personas, periodo y evidencia respaldan formulación del problema?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan formulación del problema”, concéntrese en definir brecha medible, afectados, periodo y evidencia. Use datos correspondientes a formulación del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre formulación del problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a formulación del problema y no duplicar contenido de otro apartado.'
+    '¿Qué resultados obtuvo el piloto y qué ajustes hará?',
+    'Si el piloto ya se realizó, indique los resultados medidos frente a la línea base y los ajustes que hará antes de extender la mejora. Si aún no se realizó, indíquelo.',
+    '“En la línea 1, los reprocesos bajaron de 12 % a 6,5 % en cuatro semanas. Se ajustará la hoja de instrucción de ojales, que seguía generando defectos.”',
+    'La respuesta debe presentar los resultados medidos con su periodo, o indicar que el piloto aún no se realizó. No presente resultados que no se midieron.'
 ),
-(165,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección formulación del problema?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección formulación del problema”, concéntrese en definir brecha medible, afectados, periodo y evidencia. Use datos correspondientes a formulación del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de formulación del problema se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a formulación del problema y no duplicar contenido de otro apartado.'
-),
--- Efectos y consecuencias
+
+-- 7.6 Monitoreo e indicadores (nodo 166)
 (166,
-    '¿Qué información concreta debe registrarse para cuantificar impactos sobre costo, tiempo, calidad, clientes, personas y riesgo?',
-    'Para responder “Que información concreta debe registrarse para cuantificar impactos sobre costo, tiempo, calidad, clientes, personas y riesgo”, concéntrese en cuantificar impactos sobre costo, tiempo, calidad, clientes, personas y riesgo. Use datos correspondientes a efectos y consecuencias, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En efectos y consecuencias, se registrará la situación actual, el periodo analizado y la evidencia disponible para cuantificar impactos sobre costo, tiempo, calidad, clientes, personas y riesgo.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a efectos y consecuencias y no duplicar contenido de otro apartado.'
+    '¿Cómo se hará el seguimiento de cada indicador?',
+    'Para cada indicador de la línea base, indique la frecuencia de medición, el responsable, dónde se registrará y los rangos de alerta (por ejemplo, un semáforo verde, amarillo y rojo según la meta).',
+    '“Porcentaje de prendas reprocesadas: medición semanal por la inspectora en la hoja de registro; verde hasta 5 %, amarillo de 5 % a 8 %, rojo más de 8 %.”',
+    'La respuesta debe indicar, para al menos un indicador, la frecuencia, el responsable y los rangos de alerta. Los indicadores deben ser los de la línea base.'
 ),
 (166,
-    '¿Qué hechos, personas, periodo y evidencia respaldan efectos y consecuencias?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan efectos y consecuencias”, concéntrese en cuantificar impactos sobre costo, tiempo, calidad, clientes, personas y riesgo. Use datos correspondientes a efectos y consecuencias, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre efectos y consecuencias.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a efectos y consecuencias y no duplicar contenido de otro apartado.'
+    '¿Qué acciones correctivas se aplicarán si un indicador no alcanza su meta?',
+    'Indique qué se hará cuando un indicador esté en alerta: quién analiza la causa, qué acción se toma y en qué plazo.',
+    '“Si los reprocesos están en rojo dos semanas seguidas, el jefe de planta revisará con la inspectora el tipo de defecto más frecuente y ajustará la instrucción o el mantenimiento en un plazo de una semana.”',
+    'La respuesta debe indicar al menos una acción correctiva con su responsable y su plazo.'
 ),
-(166,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección efectos y consecuencias?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección efectos y consecuencias”, concéntrese en cuantificar impactos sobre costo, tiempo, calidad, clientes, personas y riesgo. Use datos correspondientes a efectos y consecuencias, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de efectos y consecuencias se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a efectos y consecuencias y no duplicar contenido de otro apartado.'
-),
--- Diagrama de Ishikawa
+
+-- 7.7 Evaluación de resultados (nodo 167)
 (167,
-    '¿Qué información concreta debe registrarse para organizar causas posibles por categorías y evidencia?',
-    'Para responder “Que información concreta debe registrarse para organizar causas posibles por categorías y evidencia”, concéntrese en organizar causas posibles por categorías y evidencia. Use datos correspondientes a diagrama de Ishikawa, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En diagrama de Ishikawa, se registrará la situación actual, el periodo analizado y la evidencia disponible para organizar causas posibles por categorías y evidencia.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a diagrama de ishikawa y no duplicar contenido de otro apartado.'
+    '¿Cómo cambiaron los indicadores antes y después de la mejora?',
+    'Compare el valor de cada indicador antes de la mejora (línea base) con el valor medido después, en periodos equivalentes, e indique si se alcanzó la meta.',
+    '“Prendas reprocesadas: de 12 % (enero a junio) a 5,8 % (agosto a octubre); la meta de 5 % aún no se alcanza. Pedidos a tiempo: de 82 % a 94 %.”',
+    'La respuesta debe comparar al menos un indicador antes y después, con sus periodos. Los valores de después deben haberse medido; no los estime.'
 ),
 (167,
-    '¿Qué hechos, personas, periodo y evidencia respaldan diagrama de ishikawa?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan diagrama de ishikawa”, concéntrese en organizar causas posibles por categorías y evidencia. Use datos correspondientes a diagrama de ishikawa, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre diagrama de Ishikawa.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a diagrama de Ishikawa y no duplicar contenido de otro apartado.'
+    '¿Qué beneficios reales se obtuvieron y qué lecciones deja la mejora?',
+    'Indique los beneficios y costos reales frente a los estimados en el capítulo VI, las diferencias y lo que aprendió la empresa con la implementación.',
+    '“Las horas extra bajaron a la mitad, algo menos de lo estimado, porque la capacitación se retrasó dos semanas. Lección: capacitar antes de la temporada alta.”',
+    'La respuesta debe indicar al menos un beneficio real medido o una lección aprendida. No presente como real un beneficio estimado.'
 ),
-(167,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección diagrama de Ishikawa?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección diagrama de Ishikawa”, concéntrese en organizar causas posibles por categorías y evidencia. Use datos correspondientes a diagrama de Ishikawa, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de diagrama de Ishikawa se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a diagrama de Ishikawa y no duplicar contenido de otro apartado.'
-),
--- Cinco porques
+
+-- 7.8 Estandarización y sostenibilidad (nodo 168)
 (168,
-    '¿Qué información concreta debe registrarse para profundizar hasta una causa raíz controlable?',
-    'Para responder “Que información concreta debe registrarse para profundizar hasta una causa raíz controlable”, concéntrese en profundizar hasta una causa raíz controlable. Use datos correspondientes a cinco porques, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En cinco porques, se registrará la situación actual, el periodo analizado y la evidencia disponible para profundizar hasta una causa raíz controlable.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a cinco porques y no duplicar contenido de otro apartado.'
+    '¿Cómo se incorporará la mejora a los procedimientos de la empresa?',
+    'Indique qué procedimientos, formatos o instrucciones quedarán como norma de trabajo, quién los aprueba y cómo se mantendrán actualizados.',
+    '“La hoja de instrucción de costura y la ficha de mantenimiento quedarán como procedimientos aprobados por la gerencia; el jefe de planta los revisará cada seis meses.”',
+    'La respuesta debe indicar al menos un procedimiento o formato que quedará como estándar y quién lo aprueba.'
 ),
 (168,
-    '¿Qué hechos, personas, periodo y evidencia respaldan cinco porques?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan cinco porques”, concéntrese en profundizar hasta una causa raíz controlable. Use datos correspondientes a cinco porques, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre cinco porques.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a cinco porques y no duplicar contenido de otro apartado.'
+    '¿Cómo se mantendrá la mejora en el tiempo?',
+    'Explique cómo la empresa seguirá aplicando el ciclo de mejora continua (planificar, hacer, verificar y actuar): revisiones periódicas, nuevas metas o extensión a otras áreas.',
+    '“Cada trimestre la gerencia revisará los indicadores con el jefe de planta; si se mantiene la meta, se aplicará el mismo método al área de acabado.”',
+    'La respuesta debe indicar al menos una acción para mantener la mejora en el tiempo.'
 ),
-(168,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección cinco porques?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección cinco porques”, concéntrese en profundizar hasta una causa raíz controlable. Use datos correspondientes a cinco porques, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de cinco porques se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a cinco porques y no duplicar contenido de otro apartado.'
-),
--- Análisis de Pareto
+
+-- 8 Conclusiones (nodo 169)
 (169,
-    '¿Qué información concreta debe registrarse para priorizar categorías por frecuencia, costo o impacto?',
-    'Para responder “Que información concreta debe registrarse para priorizar categorías por frecuencia, costo o impacto”, concéntrese en priorizar categorías por frecuencia, costo o impacto. Use datos correspondientes a análisis de Pareto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En análisis de Pareto, se registrará la situación actual, el periodo analizado y la evidencia disponible para priorizar categorías por frecuencia, costo o impacto.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a análisis de Pareto y no duplicar contenido de otro apartado.'
+    '¿Qué conclusión responde a cada objetivo específico y qué resultado la sustenta?',
+    'Empiece con la conclusión que responde al objetivo general y redacte luego una conclusión por cada objetivo específico registrado, en el mismo orden, sustentando cada una con el resultado del estudio que la respalda (cifra, cálculo o hallazgo).',
+    '“En relación con el primer objetivo, el diagnóstico mostró que el 12 % de las prendas se reprocesaba. En relación con el segundo, las causas principales fueron la falta de mantenimiento preventivo y la ausencia de una instrucción estándar de costura.”',
+    'Debe haber una conclusión por cada objetivo específico, sustentada con resultados del estudio. No debe incluir resultados que no estén en el estudio.'
 ),
 (169,
-    '¿Qué hechos, personas, periodo y evidencia respaldan análisis de Pareto?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan análisis de Pareto”, concéntrese en priorizar categorías por frecuencia, costo o impacto. Use datos correspondientes a análisis de Pareto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre análisis de Pareto.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a análisis de Pareto y no duplicar contenido de otro apartado.'
+    '¿Qué limitaciones tiene el estudio?',
+    'Indique las limitaciones que el lector debe conocer: el alcance del diagnóstico, la información a la que no se tuvo acceso, los supuestos usados y los datos estimados.',
+    '“El estudio se limitó al área de costura, y los costos se estimaron con los registros del área porque la empresa no compartió sus estados financieros completos.”',
+    'Las limitaciones deben desprenderse del propio estudio (su alcance, sus supuestos o sus datos), sin inventar nuevas.'
 ),
-(169,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección análisis de Pareto?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección análisis de Pareto”, concéntrese en priorizar categorías por frecuencia, costo o impacto. Use datos correspondientes a análisis de Pareto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de análisis de Pareto se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a análisis de Pareto y no duplicar contenido de otro apartado.'
-),
--- Árbol del problema
+
+-- 9 Recomendaciones (nodo 170)
 (170,
-    '¿Qué información concreta debe registrarse para relacionar problema central, causas y efectos?',
-    'Para responder “Que información concreta debe registrarse para relacionar problema central, causas y efectos”, concéntrese en relacionar problema central, causas y efectos. Use datos correspondientes a árbol del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En árbol del problema, se registrará la situación actual, el periodo analizado y la evidencia disponible para relacionar problema central, causas y efectos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a árbol del problema y no duplicar contenido de otro apartado.'
-),
-(170,
-    '¿Qué hechos, personas, periodo y evidencia respaldan árbol del problema?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan árbol del problema”, concéntrese en relacionar problema central, causas y efectos. Use datos correspondientes a árbol del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre árbol del problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a árbol del problema y no duplicar contenido de otro apartado.'
-),
-(170,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección árbol del problema?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección árbol del problema”, concéntrese en relacionar problema central, causas y efectos. Use datos correspondientes a árbol del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de árbol del problema se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a árbol del problema y no duplicar contenido de otro apartado.'
-),
--- Puntos críticos
-(171,
-    '¿Qué información concreta debe registrarse para seleccionar causas directas, relevantes y controlables?',
-    'Para responder “Que información concreta debe registrarse para seleccionar causas directas, relevantes y controlables”, concéntrese en seleccionar causas directas, relevantes y controlables. Use datos correspondientes a puntos críticos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En puntos críticos, se registrará la situación actual, el periodo analizado y la evidencia disponible para seleccionar causas directas, relevantes y controlables.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a puntos críticos y no duplicar contenido de otro apartado.'
-),
-(171,
-    '¿Qué hechos, personas, periodo y evidencia respaldan puntos críticos?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan puntos críticos”, concéntrese en seleccionar causas directas, relevantes y controlables. Use datos correspondientes a puntos críticos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre puntos críticos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a puntos críticos y no duplicar contenido de otro apartado.'
-),
-(171,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección puntos críticos?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección puntos críticos”, concéntrese en seleccionar causas directas, relevantes y controlables. Use datos correspondientes a puntos críticos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de puntos críticos se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a puntos críticos y no duplicar contenido de otro apartado.'
-),
--- Matriz de priorización
-(172,
-    '¿Qué información concreta debe registrarse para ordenar puntos mediante criterios, pesos, escalas y sensibilidad?',
-    'Para responder “Que información concreta debe registrarse para ordenar puntos mediante criterios, pesos, escalas y sensibilidad”, concéntrese en ordenar puntos mediante criterios, pesos, escalas y sensibilidad. Use datos correspondientes a matriz de priorización, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En matriz de priorización, se registrará la situación actual, el periodo analizado y la evidencia disponible para ordenar puntos mediante criterios, pesos, escalas y sensibilidad.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a matriz de priorización y no duplicar contenido de otro apartado.'
-),
-(172,
-    '¿Qué hechos, personas, periodo y evidencia respaldan matriz de priorización?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan matriz de priorización”, concéntrese en ordenar puntos mediante criterios, pesos, escalas y sensibilidad. Use datos correspondientes a matriz de priorización, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre matriz de priorización.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a matriz de priorización y no duplicar contenido de otro apartado.'
-),
-(172,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección matriz de priorización?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección matriz de priorización”, concéntrese en ordenar puntos mediante criterios, pesos, escalas y sensibilidad. Use datos correspondientes a matriz de priorización, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de matriz de priorización se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a matriz de priorización y no duplicar contenido de otro apartado.'
-),
--- Oportunidad de mejora
-(173,
-    '¿Qué información concreta debe registrarse para convertir la brecha en un resultado potencial y condicionado?',
-    'Para responder “Que información concreta debe registrarse para convertir la brecha en un resultado potencial y condicionado”, concéntrese en convertir la brecha en un resultado potencial y condicionado. Use datos correspondientes a oportunidad de mejora, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En oportunidad de mejora, se registrará la situación actual, el periodo analizado y la evidencia disponible para convertir la brecha en un resultado potencial y condicionado.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a oportunidad de mejora y no duplicar contenido de otro apartado.'
-),
-(173,
-    '¿Qué hechos, personas, periodo y evidencia respaldan oportunidad de mejora?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan oportunidad de mejora”, concéntrese en convertir la brecha en un resultado potencial y condicionado. Use datos correspondientes a oportunidad de mejora, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre oportunidad de mejora.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a oportunidad de mejora y no duplicar contenido de otro apartado.'
-),
-(173,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección oportunidad de mejora?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección oportunidad de mejora”, concéntrese en convertir la brecha en un resultado potencial y condicionado. Use datos correspondientes a oportunidad de mejora, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de oportunidad de mejora se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a oportunidad de mejora y no duplicar contenido de otro apartado.'
-),
--- Criterios de éxito
-(174,
-    '¿Qué información concreta debe registrarse para definir metas, tolerancias y condiciones de aprobación?',
-    'Para responder “Que información concreta debe registrarse para definir metas, tolerancias y condiciones de aprobación”, concéntrese en definir metas, tolerancias y condiciones de aprobación. Use datos correspondientes a criterios de éxito, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En criterios de éxito, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir metas, tolerancias y condiciones de aprobación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a criterios de éxito y no duplicar contenido de otro apartado.'
-),
-(174,
-    '¿Qué hechos, personas, periodo y evidencia respaldan criterios de éxito?',
-    'Para responder “Que, hechos, personas, periodo y evidencia respaldan criterios de éxito”, concéntrese en definir metas, tolerancias y condiciones de aprobación. Use datos correspondientes a criterios de éxito, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre criterios de éxito.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a criterios de éxito y no duplicar contenido de otro apartado.'
-),
-(174,
-    '¿Qué dato falta para considerar completa y bien delimitada la sección criterios de éxito?',
-    'Para responder “Que dato falta para considerar completa y bien delimitada la sección criterios de éxito”, concéntrese en definir metas, tolerancias y condiciones de aprobación. Use datos correspondientes a criterios de éxito, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de criterios de éxito se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a criterios de éxito y no duplicar contenido de otro apartado.'
-),
--- Justificación de la propuesta
-(176,
-    '¿Que debe incluir justificación de la propuesta para atender las causas priorizadas?',
-    'Para responder “Que debe incluir justificación de la propuesta para atender las causas priorizadas”, concéntrese en demostrar relación entre causas, solución, beneficios y estrategia. Use datos correspondientes a justificación de la propuesta, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En justificación de la propuesta, se registrará la situación actual, el periodo analizado y la evidencia disponible para demostrar relación entre causas, solución, beneficios y estrategia.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a justificación de la propuesta y no duplicar contenido de otro apartado.'
-),
-(176,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en justificación de la propuesta?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en justificación de la propuesta”, concéntrese en demostrar relación entre causas, solución, beneficios y estrategia. Use datos correspondientes a justificación de la propuesta, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre justificación de la propuesta.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a justificación de la propuesta y no duplicar contenido de otro apartado.'
-),
-(176,
-    '¿Como se validará que justificación de la propuesta es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que justificación de la propuesta es efectiva, viable y coherente con los objetivos”, concéntrese en demostrar relación entre causas, solución, beneficios y estrategia. Use datos correspondientes a justificación de la propuesta, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de justificación de la propuesta se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a justificación de la propuesta y no duplicar contenido de otro apartado.'
-),
--- Objetivo general de mejora
-(177,
-    '¿Que debe incluir objetivo general de mejora para atender las causas priorizadas?',
-    'Para responder “Que debe incluir objetivo general de mejora para atender las causas priorizadas”, concéntrese en definir resultado SMART con línea base, meta, plazo y ámbito. Use datos correspondientes a objetivo general de mejora, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En objetivo general de mejora, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir resultado SMART con línea base, meta, plazo y ámbito.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a objetivo general de mejora y no duplicar contenido de otro apartado.'
-),
-(177,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en objetivo general de mejora?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en objetivo general de mejora”, concéntrese en definir resultado SMART con línea base, meta, plazo y ámbito. Use datos correspondientes a objetivo general de mejora, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre objetivo general de mejora.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a objetivo general de mejora y no duplicar contenido de otro apartado.'
-),
-(177,
-    '¿Como se validará que objetivo general de mejora es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que objetivo general de mejora es efectiva, viable y coherente con los objetivos”, concéntrese en definir resultado SMART con línea base, meta, plazo y ámbito. Use datos correspondientes a objetivo general de mejora, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de objetivo general de mejora se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a objetivo general de mejora y no duplicar contenido de otro apartado.'
-),
--- Objetivos específicos
-(178,
-    '¿Que debe incluir objetivos específicos para atender las causas priorizadas?',
-    'Para responder “Que debe incluir objetivos específicos para atender las causas priorizadas”, concéntrese en desglosar resultados vinculados con causas e indicadores. Use datos correspondientes a objetivos específicos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En objetivos específicos, se registrará la situación actual, el periodo analizado y la evidencia disponible para desglosar resultados vinculados con causas e indicadores.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a objetivos específicos y no duplicar contenido de otro apartado.'
-),
-(178,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en objetivos específicos?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en objetivos específicos”, concéntrese en desglosar resultados vinculados con causas e indicadores. Use datos correspondientes a objetivos específicos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre objetivos específicos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a objetivos específicos y no duplicar contenido de otro apartado.'
-),
-(178,
-    '¿Como se validará que objetivos específicos es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que objetivos específicos es efectiva, viable y coherente con los objetivos”, concéntrese en desglosar resultados vinculados con causas e indicadores. Use datos correspondientes a objetivos específicos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de objetivos específicos se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a objetivos específicos y no duplicar contenido de otro apartado.'
-),
--- Generación de alternativas
-(179,
-    '¿Que debe incluir generación de alternativas para atender las causas priorizadas?',
-    'Para responder “Que debe incluir generación de alternativas para atender las causas priorizadas”, concéntrese en crear alternativas distintas, incluida la no intervención. Use datos correspondientes a generación de alternativas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En generación de alternativas, se registrará la situación actual, el periodo analizado y la evidencia disponible para crear alternativas distintas, incluida la no intervención.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a generación de alternativas y no duplicar contenido de otro apartado.'
-),
-(179,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en generación de alternativas?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en generación de alternativas”, concéntrese en crear alternativas distintas, incluida la no intervención. Use datos correspondientes a generación de alternativas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre generación de alternativas.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a generación de alternativas y no duplicar contenido de otro apartado.'
-),
-(179,
-    '¿Como se validará que generación de alternativas es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que generación de alternativas es efectiva, viable y coherente con los objetivos”, concéntrese en crear alternativas distintas, incluida la no intervención. Use datos correspondientes a generación de alternativas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de generación de alternativas se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a generación de alternativas y no duplicar contenido de otro apartado.'
-),
--- Evaluación de alternativas
-(180,
-    '¿Que debe incluir evaluación de alternativas para atender las causas priorizadas?',
-    'Para responder “Que debe incluir evaluación de alternativas para atender las causas priorizadas”, concéntrese en comparar efectividad, costo, tiempo, riesgo, sostenibilidad y aceptación. Use datos correspondientes a evaluación de alternativas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En evaluación de alternativas, se registrará la situación actual, el periodo analizado y la evidencia disponible para comparar efectividad, costo, tiempo, riesgo, sostenibilidad y aceptación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a evaluación de alternativas y no duplicar contenido de otro apartado.'
-),
-(180,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en evaluación de alternativas?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en evaluación de alternativas”, concéntrese en comparar efectividad, costo, tiempo, riesgo, sostenibilidad y aceptación. Use datos correspondientes a evaluación de alternativas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre evaluación de alternativas.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a evaluación de alternativas y no duplicar contenido de otro apartado.'
-),
-(180,
-    '¿Como se validará que evaluación de alternativas es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que evaluación de alternativas es efectiva, viable y coherente con los objetivos”, concéntrese en comparar efectividad, costo, tiempo, riesgo, sostenibilidad y aceptación. Use datos correspondientes a evaluación de alternativas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de evaluación de alternativas se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a evaluación de alternativas y no duplicar contenido de otro apartado.'
-)   ,
--- Descripción técnica de la solución
-(181,
-    '¿Que debe incluir descripción técnica de la solución para atender las causas priorizadas?',
-    'Para responder “Que debe incluir descripción técnica de la solución para atender las causas priorizadas”, concéntrese en explicar componentes, usuarios, datos, procesos, reglas y controles. Use datos correspondientes a descripción técnica de la solución, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En descripción técnica de la solución, se registrará la situación actual, el periodo analizado y la evidencia disponible para explicar componentes, usuarios, datos, procesos, reglas y controles.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a descripción técnica de la solución y no duplicar contenido de otro apartado.'
-),
-(181,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en descripción técnica de la solución?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en descripción técnica de la solución”, concéntrese en explicar componentes, usuarios, datos, procesos, reglas y controles. Use datos correspondientes a descripción técnica de la solución, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre descripción técnica de la solución.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a descripción técnica de la solución y no duplicar contenido de otro apartado.'
-),
-(181,
-    '¿Como se validará que descripción técnica de la solución es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que descripción técnica de la solución es efectiva, viable y coherente con los objetivos”, concéntrese en explicar componentes, usuarios, datos, procesos, reglas y controles. Use datos correspondientes a descripción técnica de la solución, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de descripción técnica de la solución se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a descripción técnica de la solución y no duplicar contenido de otro apartado.'
-),
--- Proceso AS-IS y TO-BE
-(182,
-    '¿Que debe incluir proceso as-is y to-be para atender las causas priorizadas?',
-    'Para responder “Que debe incluir proceso as-is y to-be para atender las causas priorizadas”, concéntrese en comparar proceso actual y futuro con cambios medibles. Use datos correspondientes a proceso as-is y to-be, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En proceso as-is y to-be, se registrará la situación actual, el periodo analizado y la evidencia disponible para comparar proceso actual y futuro con cambios medibles.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a proceso as-is y to-be y no duplicar contenido de otro apartado.'
-),
-(182,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en proceso as-is y to-be?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en proceso as-is y to-be”, concéntrese en comparar proceso actual y futuro con cambios medibles. Use datos correspondientes a proceso as-is y to-be, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre proceso as-is y to-be.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a proceso as-is y to-be y no duplicar contenido de otro apartado.'
-),
-(182,
-    '¿Como se validará que proceso as-is y to-be es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que proceso as-is y to-be es efectiva, viable y coherente con los objetivos”, concéntrese en comparar proceso actual y futuro con cambios medibles. Use datos correspondientes a proceso as-is y to-be, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de proceso as-is y to-be se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a proceso as-is y to-be y no duplicar contenido de otro apartado.'
-),
--- Estrategia operativa
-(183,
-    '¿Que debe incluir estrategia operativa para atender las causas priorizadas?',
-    'Para responder “Que debe incluir estrategia operativa para atender las causas priorizadas”, concéntrese en definir procedimientos, estándares, roles y controles. Use datos correspondientes a estrategia operativa, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En estrategia operativa, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir procedimientos, estándares, roles y controles.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a estrategia operativa y no duplicar contenido de otro apartado.'
-),
-(183,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en estrategia operativa?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en estrategia operativa”, concéntrese en definir procedimientos, estándares, roles y controles. Use datos correspondientes a estrategia operativa, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre estrategia operativa.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a estrategia operativa y no duplicar contenido de otro apartado.'
-),
-(183,
-    '¿Como se validará que estrategia operativa es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que estrategia operativa es efectiva, viable y coherente con los objetivos”, concéntrese en definir procedimientos, estándares, roles y controles. Use datos correspondientes a estrategia operativa, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de estrategia operativa se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a estrategia operativa y no duplicar contenido de otro apartado.'
-),
--- Estrategia tecnológica
-(184,
-    '¿Que debe incluir estrategia tecnológica para atender las causas priorizadas?',
-    'Para responder “Que debe incluir estrategia tecnológica para atender las causas priorizadas”, concéntrese en definir herramienta, requisitos, integración, seguridad y soporte. Use datos correspondientes a estrategia tecnológica, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En estrategia tecnológica, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir herramienta, requisitos, integración, seguridad y soporte.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a estrategia tecnológica y no duplicar contenido de otro apartado.'
-),
-(184,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en estrategia tecnológica?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en estrategia tecnológica”, concéntrese en definir herramienta, requisitos, integración, seguridad y soporte. Use datos correspondientes a estrategia tecnológica, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre estrategia tecnológica.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a estrategia tecnológica y no duplicar contenido de otro apartado.'
-),
-(184,
-    '¿Como se validará que estrategia tecnológica es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que estrategia tecnológica es efectiva, viable y coherente con los objetivos”, concéntrese en definir herramienta, requisitos, integración, seguridad y soporte. Use datos correspondientes a estrategia tecnológica, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de estrategia tecnológica se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a estrategia tecnológica y no duplicar contenido de otro apartado.'
-),
--- Estrategia comercial o de clientes
-(185,
-    '¿Que debe incluir estrategia comercial o de clientes para atender las causas priorizadas?',
-    'Para responder “Que debe incluir estrategia comercial o de clientes para atender las causas priorizadas”, concéntrese en mejorar oferta, canal, experiencia o posicionamiento cuando corresponda. Use datos correspondientes a estrategia comercial o de clientes, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En estrategia comercial o de clientes, se registrará la situación actual, el periodo analizado y la evidencia disponible para mejorar oferta, canal, experiencia o posicionamiento cuando corresponda.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a estrategia comercial o de clientes y no duplicar contenido de otro apartado.'
-),
-(185,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en estrategia comercial o de clientes?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en estrategia comercial o de clientes”, concéntrese en mejorar oferta, canal, experiencia o posicionamiento cuando corresponda. Use datos correspondientes a estrategia comercial o de clientes, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre estrategia comercial o de clientes.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a estrategia comercial o de clientes y no duplicar contenido de otro apartado.'
-),
-(185,
-    '¿Como se validará que estrategia comercial o de clientes es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que estrategia comercial o de clientes es efectiva, viable y coherente con los objetivos”, concéntrese en mejorar oferta, canal, experiencia o posicionamiento cuando corresponda. Use datos correspondientes a estrategia comercial o de clientes, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de estrategia comercial o de clientes se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a estrategia comercial o de clientes y no duplicar contenido de otro apartado.'
-),
--- Estrategia de personas y capacitación
-(186,
-    '¿Que debe incluir estrategia de personas y capacitación para atender las causas priorizadas?',
-    'Para responder “Que debe incluir estrategia de personas y capacitación para atender las causas priorizadas”, concéntrese en cerrar brechas de competencia y conducta. Use datos correspondientes a estrategia de personas y capacitación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En estrategia de personas y capacitación, se registrará la situación actual, el periodo analizado y la evidencia disponible para cerrar brechas de competencia y conducta.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a estrategia de personas y capacitación y no duplicar contenido de otro apartado.'
-),
-(186,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en estrategia de personas y capacitación?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en estrategia de personas y capacitación”, concéntrese en cerrar brechas de competencia y conducta. Use datos correspondientes a estrategia de personas y capacitación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre estrategia de personas y capacitación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a estrategia de personas y capacitación y no duplicar contenido de otro apartado.'
-),
-(186,
-    '¿Como se validará que estrategia de personas y capacitación es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que estrategia de personas y capacitación es efectiva, viable y coherente con los objetivos”, concéntrese en cerrar brechas de competencia y conducta. Use datos correspondientes a estrategia de personas y capacitación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de estrategia de personas y capacitación se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a estrategia de personas y capacitación y no duplicar contenido de otro apartado.'
-),
--- Gestión del cambio
-(187,
-    '¿Que debe incluir gestión del cambio para atender las causas priorizadas?',
-    'Para responder “Que debe incluir gestión del cambio para atender las causas priorizadas”, concéntrese en gestionar patrocinio, resistencia, participación y adopción. Use datos correspondientes a gestión del cambio, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En gestión del cambio, se registrará la situación actual, el periodo analizado y la evidencia disponible para gestionar patrocinio, resistencia, participación y adopción.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a gestión del cambio y no duplicar contenido de otro apartado.'
-),
-(187,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en gestión del cambio?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en gestión del cambio”, concéntrese en gestionar patrocinio, resistencia, participación y adopción. Use datos correspondientes a gestión del cambio, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre gestión del cambio.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a gestión del cambio y no duplicar contenido de otro apartado.'
-),
-(187,
-    '¿Como se validará que gestión del cambio es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que gestión del cambio es efectiva, viable y coherente con los objetivos”, concéntrese en gestionar patrocinio, resistencia, participación y adopción. Use datos correspondientes a gestión del cambio, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de gestión del cambio se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a gestión del cambio y no duplicar contenido de otro apartado.'
-),
--- Registros y controles
-(188,
-    '¿Que debe incluir registros y controles para atender las causas priorizadas?',
-    'Para responder “Que debe incluir registros y controles para atender las causas priorizadas”, concéntrese en crear datos, formatos, responsables, frecuencia y conservación. Use datos correspondientes a registros y controles, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En registros y controles, se registrará la situación actual, el periodo analizado y la evidencia disponible para crear datos, formatos, responsables, frecuencia y conservación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a registros y controles y no duplicar contenido de otro apartado.'
-),
-(188,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en registros y controles?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en registros y controles”, concéntrese en crear datos, formatos, responsables, frecuencia y conservación. Use datos correspondientes a registros y controles, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre registros y controles.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a registros y controles y no duplicar contenido de otro apartado.'
-),
-(188,
-    '¿Como se validará que registros y controles es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que registros y controles es efectiva, viable y coherente con los objetivos”, concéntrese en crear datos, formatos, responsables, frecuencia y conservación. Use datos correspondientes a registros y controles, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de registros y controles se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a registros y controles y no duplicar contenido de otro apartado.'
-),
--- Gestión de riesgos
-(189,
-    '¿Que debe incluir gestión de riesgos para atender las causas priorizadas?',
-    'Para responder “Que debe incluir gestión de riesgos para atender las causas priorizadas”, concéntrese en valorar probabilidad, impacto, prevención, contingencia y responsable. Use datos correspondientes a gestión de riesgos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En gestión de riesgos, se registrará la situación actual, el periodo analizado y la evidencia disponible para valorar probabilidad, impacto, prevención, contingencia y responsable.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a gestión de riesgos y no duplicar contenido de otro apartado.'
-),
-(189,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en gestión de riesgos?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en gestión de riesgos”, concéntrese en valorar probabilidad, impacto, prevención, contingencia y responsable. Use datos correspondientes a gestión de riesgos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre gestión de riesgos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a gestión de riesgos y no duplicar contenido de otro apartado.'
-),
-(189,
-    '¿Como se validará que gestión de riesgos es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que gestión de riesgos es efectiva, viable y coherente con los objetivos”, concéntrese en valorar probabilidad, impacto, prevención, contingencia y responsable. Use datos correspondientes a gestión de riesgos, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de gestión de riesgos se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a gestión de riesgos y no duplicar contenido de otro apartado.'
-),
--- Factores favorables y desfavorables
-(190,
-    '¿Que debe incluir factores favorables y desfavorables para atender las causas priorizadas?',
-    'Para responder “Que debe incluir factores favorables y desfavorables para atender las causas priorizadas”, concéntrese en reconocer condiciones que impulsan o dificultan la propuesta. Use datos correspondientes a factores favorables y desfavorables, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En factores favorables y desfavorables, se registrará la situación actual, el periodo analizado y la evidencia disponible para reconocer condiciones que impulsan o dificultan la propuesta.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a factores favorables y desfavorables y no duplicar contenido de otro apartado.'
-),
-(190,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en factores favorables y desfavorables?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en factores favorables y desfavorables”, concéntrese en reconocer condiciones que impulsan o dificultan la propuesta. Use datos correspondientes a factores favorables y desfavorables, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre factores favorables y desfavorables.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a factores favorables y desfavorables y no duplicar contenido de otro apartado.'
-),
-(190,
-    '¿Como se validará que factores favorables y desfavorables es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que factores favorables y desfavorables es efectiva, viable y coherente con los objetivos”, concéntrese en reconocer condiciones que impulsan o dificultan la propuesta. Use datos correspondientes a factores favorables y desfavorables, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de factores favorables y desfavorables se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a factores favorables y desfavorables y no duplicar contenido de otro apartado.'
-),
--- Sostenibilidad de la solución
-(191,
-    '¿Que debe incluir sostenibilidad de la solución para atender las causas priorizadas?',
-    'Para responder “Que debe incluir sostenibilidad de la solución para atender las causas priorizadas”, concéntrese en asegurar mantenimiento, presupuesto, auditoria y escalamiento. Use datos correspondientes a sostenibilidad de la solución, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En sostenibilidad de la solución, se registrará la situación actual, el periodo analizado y la evidencia disponible para asegurar mantenimiento, presupuesto, auditoria y escalamiento.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a sostenibilidad de la solución y no duplicar contenido de otro apartado.'
-),
-(191,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en sostenibilidad de la solución?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en sostenibilidad de la solución”, concéntrese en asegurar mantenimiento, presupuesto, auditoria y escalamiento. Use datos correspondientes a sostenibilidad de la solución, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre sostenibilidad de la solución.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a sostenibilidad de la solución y no duplicar contenido de otro apartado.'
-),
-(191,
-    '¿Como se validará que sostenibilidad de la solución es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que sostenibilidad de la solución es efectiva, viable y coherente con los objetivos”, concéntrese en asegurar mantenimiento, presupuesto, auditoria y escalamiento. Use datos correspondientes a sostenibilidad de la solución, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de sostenibilidad de la solución se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a sostenibilidad de la solución y no duplicar contenido de otro apartado.'
-),
--- Presupuesto de implementación
-(193,
-    '¿Que debe incluir presupuesto de implementación para atender las causas priorizadas?',
-    'Para responder “Que debe incluir presupuesto de implementación para atender las causas priorizadas”, concéntrese en cuantificar inversión, costos recurrentes y contingencia. Use datos correspondientes a presupuesto de implementación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En presupuesto de implementación, se registrará la situación actual, el periodo analizado y la evidencia disponible para cuantificar inversión, costos recurrentes y contingencia.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a presupuesto de implementación y no duplicar contenido de otro apartado.'
-),
-(193,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en presupuesto de implementación?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en presupuesto de implementación”, concéntrese en cuantificar inversión, costos recurrentes y contingencia. Use datos correspondientes a presupuesto de implementación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre presupuesto de implementación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a presupuesto de implementación y no duplicar contenido de otro apartado.'
-),
-(193,
-    '¿Como se validará que presupuesto de implementación es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que presupuesto de implementación es efectiva, viable y coherente con los objetivos”, concéntrese en cuantificar inversión, costos recurrentes y contingencia. Use datos correspondientes a presupuesto de implementación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de presupuesto de implementación se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a presupuesto de implementación y no duplicar contenido de otro apartado.'
-),
--- Costos actuales del problema
-(194,
-    '¿Que debe incluir costos actuales del problema para atender las causas priorizadas?',
-    'Para responder “Que debe incluir costos actuales del problema para atender las causas priorizadas”, concéntrese en monetizar errores, retrabajos, mermas, penalidades y riesgos. Use datos correspondientes a costos actuales del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En costos actuales del problema, se registrará la situación actual, el periodo analizado y la evidencia disponible para monetizar errores, retrabajos, mermas, penalidades y riesgos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a costos actuales del problema y no duplicar contenido de otro apartado.'
-),
-(194,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en costos actuales del problema?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en costos actuales del problema”, concéntrese en monetizar errores, retrabajos, mermas, penalidades y riesgos. Use datos correspondientes a costos actuales del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre costos actuales del problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a costos actuales del problema y no duplicar contenido de otro apartado.'
-),
-(194,
-    '¿Como se validará que costos actuales del problema es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que costos actuales del problema es efectiva, viable y coherente con los objetivos”, concéntrese en monetizar errores, retrabajos, mermas, penalidades y riesgos. Use datos correspondientes a costos actuales del problema, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de costos actuales del problema se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a costos actuales del problema y no duplicar contenido de otro apartado.'
-),
--- Beneficios esperados
-(195,
-    '¿Que debe incluir beneficios esperados para atender las causas priorizadas?',
-    'Para responder “Que debe incluir beneficios esperados para atender las causas priorizadas”, concéntrese en estimar ahorro, ingreso incremental y beneficios no monetarios. Use datos correspondientes a beneficios esperados, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En beneficios esperados, se registrará la situación actual, el periodo analizado y la evidencia disponible para estimar ahorro, ingreso incremental y beneficios no monetarios.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a beneficios esperados y no duplicar contenido de otro apartado.'
-),
-(195,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en beneficios esperados?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en beneficios esperados”, concéntrese en estimar ahorro, ingreso incremental y beneficios no monetarios. Use datos correspondientes a beneficios esperados, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre beneficios esperados.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a beneficios esperados y no duplicar contenido de otro apartado.'
-),
-(195,
-    '¿Como se validará que beneficios esperados es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que beneficios esperados es efectiva, viable y coherente con los objetivos”, concéntrese en estimar ahorro, ingreso incremental y beneficios no monetarios. Use datos correspondientes a beneficios esperados, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de beneficios esperados se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a beneficios esperados y no duplicar contenido de otro apartado.'
-),
--- Flujo incremental
-(196,
-    '¿Que debe incluir flujo incremental para atender las causas priorizadas?',
-    'Para responder “Que debe incluir flujo incremental para atender las causas priorizadas”, concéntrese en comparar situación sin mejora y con mejora por periodo. Use datos correspondientes a flujo incremental, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En flujo incremental, se registrará la situación actual, el periodo analizado y la evidencia disponible para comparar situación sin mejora y con mejora por periodo.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a flujo incremental y no duplicar contenido de otro apartado.'
-),
-(196,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en flujo incremental?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en flujo incremental”, concéntrese en comparar situación sin mejora y con mejora por periodo. Use datos correspondientes a flujo incremental, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre flujo incremental.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a flujo incremental y no duplicar contenido de otro apartado.'
-),
-(196,
-    '¿Como se validará que flujo incremental es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que flujo incremental es efectiva, viable y coherente con los objetivos”, concéntrese en comparar situación sin mejora y con mejora por periodo. Use datos correspondientes a flujo incremental, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de flujo incremental se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a flujo incremental y no duplicar contenido de otro apartado.'
-),
--- Relación beneficio-costo
-(197,
-    '¿Que debe incluir relación beneficio-costo para atender las causas priorizadas?',
-    'Para responder “Que debe incluir relación beneficio-costo para atender las causas priorizadas”, concéntrese en comparar beneficios y costos incrementales con criterio correcto. Use datos correspondientes a relación beneficio-costo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En relación beneficio-costo, se registrará la situación actual, el periodo analizado y la evidencia disponible para comparar beneficios y costos incrementales con criterio correcto.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a relación beneficio-costo y no duplicar contenido de otro apartado.'
-),
-(197,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en relación beneficio-costo?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en relación beneficio-costo”, concéntrese en comparar beneficios y costos incrementales con criterio correcto. Use datos correspondientes a relación beneficio-costo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre relación beneficio-costo.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a relación beneficio-costo y no duplicar contenido de otro apartado.'
-),
-(197,
-    '¿Como se validará que relación beneficio-costo es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que relación beneficio-costo es efectiva, viable y coherente con los objetivos”, concéntrese en comparar beneficios y costos incrementales con criterio correcto. Use datos correspondientes a relación beneficio-costo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de relación beneficio-costo se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a relación beneficio-costo y no duplicar contenido de otro apartado.'
-),
--- Retorno sobre la inversión
-(198,
-    '¿Que debe incluir retorno sobre la inversión para atender las causas priorizadas?',
-    'Para responder “Que debe incluir retorno sobre la inversión para atender las causas priorizadas”, concéntrese en medir beneficio neto frente a inversión. Use datos correspondientes a retorno sobre la inversión, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En retorno sobre la inversión, se registrará la situación actual, el periodo analizado y la evidencia disponible para medir beneficio neto frente a inversión.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a retorno sobre la inversión y no duplicar contenido de otro apartado.'
-),
-(198,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en retorno sobre la inversión?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en retorno sobre la inversión”, concéntrese en medir beneficio neto frente a inversión. Use datos correspondientes a retorno sobre la inversión, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre retorno sobre la inversión.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a retorno sobre la inversión y no duplicar contenido de otro apartado.'
-),
-(198,
-    '¿Como se validará que retorno sobre la inversión es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que retorno sobre la inversión es efectiva, viable y coherente con los objetivos”, concéntrese en medir beneficio neto frente a inversión. Use datos correspondientes a retorno sobre la inversión, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de retorno sobre la inversión se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a retorno sobre la inversión y no duplicar contenido de otro apartado.'
-),
--- Periodo de recuperación
-(199,
-    '¿Que debe incluir periodo de recuperación para atender las causas priorizadas?',
-    'Para responder “Que debe incluir periodo de recuperación para atender las causas priorizadas”, concéntrese en determinar cuándo se recupera la inversión. Use datos correspondientes a periodo de recuperación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En periodo de recuperación, se registrará la situación actual, el periodo analizado y la evidencia disponible para determinar cuándo se recupera la inversión.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a periodo de recuperación y no duplicar contenido de otro apartado.'
-),
-(199,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en periodo de recuperación?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en periodo de recuperación”, concéntrese en determinar cuándo se recupera la inversión. Use datos correspondientes a periodo de recuperación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre periodo de recuperación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a periodo de recuperación y no duplicar contenido de otro apartado.'
-),
-(199,
-    '¿Como se validará que periodo de recuperación es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que periodo de recuperación es efectiva, viable y coherente con los objetivos”, concéntrese en determinar cuándo se recupera la inversión. Use datos correspondientes a periodo de recuperación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de periodo de recuperación se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a periodo de recuperación y no duplicar contenido de otro apartado.'
-),
--- VAN y TIR
-(200,
-    '¿Que debe incluir van y tir para atender las causas priorizadas?',
-    'Para responder “Que debe incluir van y tir para atender las causas priorizadas”, concéntrese en evaluar inversiones de varios periodos cuando corresponda. Use datos correspondientes a van y tir, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En van y tir, se registrará la situación actual, el periodo analizado y la evidencia disponible para evaluar inversiones de varios periodos cuando corresponda.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a van y tir y no duplicar contenido de otro apartado.'
-),
-(200,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en van y tir?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en van y tir”, concéntrese en evaluar inversiones de varios periodos cuando corresponda. Use datos correspondientes a van y tir, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre van y tir.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a van y tir y no duplicar contenido de otro apartado.'
-),
-(200,
-    '¿Como se validará que van y tir es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que van y tir es efectiva, viable y coherente con los objetivos”, concéntrese en evaluar inversiones de varios periodos cuando corresponda. Use datos correspondientes a van y tir, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de van y tir se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a van y tir y no duplicar contenido de otro apartado.'
-),
--- Escenario probable
-(201,
-    '¿Que debe incluir escenario probable para atender las causas priorizadas?',
-    'Para responder “Que debe incluir escenario probable para atender las causas priorizadas”, concéntrese en establecer valores más plausibles y su evidencia. Use datos correspondientes a escenario probable, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En escenario probable, se registrará la situación actual, el periodo analizado y la evidencia disponible para establecer valores más plausibles y su evidencia.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a escenario probable y no duplicar contenido de otro apartado.'
-),
-(201,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en escenario probable?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en escenario probable”, concéntrese en establecer valores más plausibles y su evidencia. Use datos correspondientes a escenario probable, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre escenario probable.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a escenario probable y no duplicar contenido de otro apartado.'
-),
-(201,
-    '¿Como se validará que escenario probable es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que escenario probable es efectiva, viable y coherente con los objetivos”, concéntrese en establecer valores más plausibles y su evidencia. Use datos correspondientes a escenario probable, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de escenario probable se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a escenario probable y no duplicar contenido de otro apartado.'
-),
--- Escenario optimista
-(202,
-    '¿Que debe incluir escenario optimista para atender las causas priorizadas?',
-    'Para responder “Que debe incluir escenario optimista para atender las causas priorizadas”, concéntrese en evaluar mejor caso plausible sin convertirlo en promesa. Use datos correspondientes a escenario optimista, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En escenario optimista, se registrará la situación actual, el periodo analizado y la evidencia disponible para evaluar mejor caso plausible sin convertirlo en promesa.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a escenario optimista y no duplicar contenido de otro apartado.'
-),
-(202,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en escenario optimista?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en escenario optimista”, concéntrese en evaluar mejor caso plausible sin convertirlo en promesa. Use datos correspondientes a escenario optimista, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre escenario optimista.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a escenario optimista y no duplicar contenido de otro apartado.'
-),
-(202,
-    '¿Como se validará que escenario optimista es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que escenario optimista es efectiva, viable y coherente con los objetivos”, concéntrese en evaluar mejor caso plausible sin convertirlo en promesa. Use datos correspondientes a escenario optimista, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de escenario optimista se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a escenario optimista y no duplicar contenido de otro apartado.'
-),
--- Escenario pesimista
-(203,
-    '¿Que debe incluir escenario pesimista para atender las causas priorizadas?',
-    'Para responder “Que debe incluir escenario pesimista para atender las causas priorizadas”, concéntrese en evaluar menor adopción, retrasos y sobrecostos. Use datos correspondientes a escenario pesimista, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En escenario pesimista, se registrará la situación actual, el periodo analizado y la evidencia disponible para evaluar menor adopción, retrasos y sobrecostos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a escenario pesimista y no duplicar contenido de otro apartado.'
-),
-(203,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en escenario pesimista?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en escenario pesimista”, concéntrese en evaluar menor adopción, retrasos y sobrecostos. Use datos correspondientes a escenario pesimista, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre escenario pesimista.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a escenario pesimista y no duplicar contenido de otro apartado.'
-),
-(203,
-    '¿Como se validará que escenario pesimista es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que escenario pesimista es efectiva, viable y coherente con los objetivos”, concéntrese en evaluar menor adopción, retrasos y sobrecostos. Use datos correspondientes a escenario pesimista, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de escenario pesimista se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a escenario pesimista y no duplicar contenido de otro apartado.'
-),
--- Análisis de sensibilidad
-(204,
-    '¿Que debe incluir análisis de sensibilidad para atender las causas priorizadas?',
-    'Para responder “Que debe incluir análisis de sensibilidad para atender las causas priorizadas”, concéntrese en identificar variables críticas y umbrales. Use datos correspondientes a análisis de sensibilidad, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En análisis de sensibilidad, se registrará la situación actual, el periodo analizado y la evidencia disponible para identificar variables críticas y umbrales.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a análisis de sensibilidad y no duplicar contenido de otro apartado.'
-),
-(204,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en análisis de sensibilidad?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en análisis de sensibilidad”, concéntrese en identificar variables críticas y umbrales. Use datos correspondientes a análisis de sensibilidad, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre análisis de sensibilidad.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a análisis de sensibilidad y no duplicar contenido de otro apartado.'
-),
-(204,
-    '¿Como se validará que análisis de sensibilidad es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que análisis de sensibilidad es efectiva, viable y coherente con los objetivos”, concéntrese en identificar variables críticas y umbrales. Use datos correspondientes a análisis de sensibilidad, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de análisis de sensibilidad se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a análisis de sensibilidad y no duplicar contenido de otro apartado.'
-),
--- Viabilidad técnica
-(205,
-    '¿Que debe incluir viabilidad técnica para atender las causas priorizadas?',
-    'Para responder “Que debe incluir viabilidad técnica para atender las causas priorizadas”, concéntrese en comprobar infraestructura, compatibilidad, capacidad y soporte. Use datos correspondientes a viabilidad técnica, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En viabilidad técnica, se registrará la situación actual, el periodo analizado y la evidencia disponible para comprobar infraestructura, compatibilidad, capacidad y soporte.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a viabilidad técnica y no duplicar contenido de otro apartado.'
-),
-(205,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en viabilidad técnica?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en viabilidad técnica”, concéntrese en comprobar infraestructura, compatibilidad, capacidad y soporte. Use datos correspondientes a viabilidad técnica, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre viabilidad técnica.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a viabilidad técnica y no duplicar contenido de otro apartado.'
-),
-(205,
-    '¿Como se validará que viabilidad técnica es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que viabilidad técnica es efectiva, viable y coherente con los objetivos”, concéntrese en comprobar infraestructura, compatibilidad, capacidad y soporte. Use datos correspondientes a viabilidad técnica, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de viabilidad técnica se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a viabilidad técnica y no duplicar contenido de otro apartado.'
-),
--- Viabilidad operativa y organizacional
-(206,
-    '¿Que debe incluir viabilidad operativa y organizacional para atender las causas priorizadas?',
-    'Para responder “Que debe incluir viabilidad operativa y organizacional para atender las causas priorizadas”, concéntrese en comprobar roles, competencias, carga, cultura y respaldo. Use datos correspondientes a viabilidad operativa y organizacional, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En viabilidad operativa y organizacional, se registrará la situación actual, el periodo analizado y la evidencia disponible para comprobar roles, competencias, carga, cultura y respaldo.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a viabilidad operativa y organizacional y no duplicar contenido de otro apartado.'
-),
-(206,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en viabilidad operativa y organizacional?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en viabilidad operativa y organizacional”, concéntrese en comprobar roles, competencias, carga, cultura y respaldo. Use datos correspondientes a viabilidad operativa y organizacional, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre viabilidad operativa y organizacional.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a viabilidad operativa y organizacional y no duplicar contenido de otro apartado.'
-),
-(206,
-    '¿Como se validará que viabilidad operativa y organizacional es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que viabilidad operativa y organizacional es efectiva, viable y coherente con los objetivos”, concéntrese en comprobar roles, competencias, carga, cultura y respaldo. Use datos correspondientes a viabilidad operativa y organizacional, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de viabilidad operativa y organizacional se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a viabilidad operativa y organizacional y no duplicar contenido de otro apartado.'
-),
--- Viabilidad integral
-(207,
-    '¿Que debe incluir viabilidad integral para atender las causas priorizadas?',
-    'Para responder “Que debe incluir viabilidad integral para atender las causas priorizadas”, concéntrese en integrar viabilidad económica, legal, ambiental, temporal y organizacional. Use datos correspondientes a viabilidad integral, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En viabilidad integral, se registrará la situación actual, el periodo analizado y la evidencia disponible para integrar viabilidad económica, legal, ambiental, temporal y organizacional.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a viabilidad integral y no duplicar contenido de otro apartado.'
-),
-(207,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en viabilidad integral?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en viabilidad integral”, concéntrese en integrar viabilidad económica, legal, ambiental, temporal y organizacional. Use datos correspondientes a viabilidad integral, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre viabilidad integral.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a viabilidad integral y no duplicar contenido de otro apartado.'
-),
-(207,
-    '¿Como se validará que viabilidad integral es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que viabilidad integral es efectiva, viable y coherente con los objetivos”, concéntrese en integrar viabilidad económica, legal, ambiental, temporal y organizacional. Use datos correspondientes a viabilidad integral, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de viabilidad integral se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a viabilidad integral y no duplicar contenido de otro apartado.'
-),
--- Estrategia de implementación
-(209,
-    '¿Que debe incluir estrategia de implementación para atender las causas priorizadas?',
-    'Para responder “Que debe incluir estrategia de implementación para atender las causas priorizadas”, concéntrese en definir despliegue total, por fases o piloto, dependencias e hitos. Use datos correspondientes a estrategia de implementación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En estrategia de implementación, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir despliegue total, por fases o piloto, dependencias e hitos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a estrategia de implementación y no duplicar contenido de otro apartado.'
-),
-(209,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en estrategia de implementación?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en estrategia de implementación”, concéntrese en definir despliegue total, por fases o piloto, dependencias e hitos. Use datos correspondientes a estrategia de implementación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre estrategia de implementación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a estrategia de implementación y no duplicar contenido de otro apartado.'
-),
-(209,
-    '¿Como se validará que estrategia de implementación es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que estrategia de implementación es efectiva, viable y coherente con los objetivos”, concéntrese en definir despliegue total, por fases o piloto, dependencias e hitos. Use datos correspondientes a estrategia de implementación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de estrategia de implementación se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a estrategia de implementación y no duplicar contenido de otro apartado.'
-),
--- Plan de acción
-(210,
-    '¿Que debe incluir plan de acción para atender las causas priorizadas?',
-    'Para responder “Que debe incluir plan de acción para atender las causas priorizadas”, concéntrese en traducir estrategias en actividades, entregables, responsables, recursos y costos. Use datos correspondientes a plan de acción, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En plan de acción, se registrará la situación actual, el periodo analizado y la evidencia disponible para traducir estrategias en actividades, entregables, responsables, recursos y costos.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a plan de acción y no duplicar contenido de otro apartado.'
-),
-(210,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en plan de acción?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en plan de acción”, concéntrese en traducir estrategias en actividades, entregables, responsables, recursos y costos. Use datos correspondientes a plan de acción, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre plan de acción.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a plan de acción y no duplicar contenido de otro apartado.'
-),
-(210,
-    '¿Como se validará que plan de acción es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que plan de acción es efectiva, viable y coherente con los objetivos”, concéntrese en traducir estrategias en actividades, entregables, responsables, recursos y costos. Use datos correspondientes a plan de acción, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de plan de acción se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a plan de acción y no duplicar contenido de otro apartado.'
-),
--- Cronograma Gantt
-(211,
-    '¿Que debe incluir cronograma Gantt para atender las causas priorizadas?',
-    'Para responder “Que debe incluir cronograma Gantt para atender las causas priorizadas”, concéntrese en secuenciar fechas, duraciones, dependencias, hitos y ruta crítica. Use datos correspondientes a cronograma Gantt, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En cronograma Gantt, se registrará la situación actual, el periodo analizado y la evidencia disponible para secuenciar fechas, duraciones, dependencias, hitos y ruta crítica.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a cronograma Gantt y no duplicar contenido de otro apartado.'
-),
-(211,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en cronograma Gantt?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en cronograma Gantt”, concéntrese en secuenciar fechas, duraciones, dependencias, hitos y ruta crítica. Use datos correspondientes a cronograma Gantt, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre cronograma Gantt.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a cronograma Gantt y no duplicar contenido de otro apartado.'
-),
-(211,
-    '¿Como se validará que cronograma Gantt es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que cronograma Gantt es efectiva, viable y coherente con los objetivos”, concéntrese en secuenciar fechas, duraciones, dependencias, hitos y ruta crítica. Use datos correspondientes a cronograma Gantt, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de cronograma Gantt se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a cronograma Gantt y no duplicar contenido de otro apartado.'
-),
--- Matriz RACI
-(212,
-    '¿Que debe incluir matriz raci para atender las causas priorizadas?',
-    'Para responder “Que debe incluir matriz raci para atender las causas priorizadas”, concéntrese en aclarar quien ejecuta, aprueba, consulta e informa. Use datos correspondientes a matriz raci, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En matriz raci, se registrará la situación actual, el periodo analizado y la evidencia disponible para aclarar quien ejecuta, aprueba, consulta e informa.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a matriz raci y no duplicar contenido de otro apartado.'
-),
-(212,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en matriz raci?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en matriz raci”, concéntrese en aclarar quien ejecuta, aprueba, consulta e informa. Use datos correspondientes a matriz raci, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre matriz raci.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a matriz raci y no duplicar contenido de otro apartado.'
-),
-(212,
-    '¿Como se validará que matriz raci es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que matriz raci es efectiva, viable y coherente con los objetivos”, concéntrese en aclarar quien ejecuta, aprueba, consulta e informa. Use datos correspondientes a matriz raci, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de matriz raci se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a matriz raci y no duplicar contenido de otro apartado.'
-),
--- Plan de capacitación
-(213,
-    '¿Que debe incluir plan de capacitación para atender las causas priorizadas?',
-    'Para responder “Que debe incluir plan de capacitación para atender las causas priorizadas”, concéntrese en programar público, brechas, temas, método, evaluación y costo. Use datos correspondientes a plan de capacitación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En plan de capacitación, se registrará la situación actual, el periodo analizado y la evidencia disponible para programar público, brechas, temas, método, evaluación y costo.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a plan de capacitación y no duplicar contenido de otro apartado.'
-),
-(213,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en plan de capacitación?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en plan de capacitación”, concéntrese en programar público, brechas, temas, método, evaluación y costo. Use datos correspondientes a plan de capacitación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre plan de capacitación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a plan de capacitación y no duplicar contenido de otro apartado.'
-),
-(213,
-    '¿Como se validará que plan de capacitación es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que plan de capacitación es efectiva, viable y coherente con los objetivos”, concéntrese en programar público, brechas, temas, método, evaluación y costo. Use datos correspondientes a plan de capacitación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de plan de capacitación se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a plan de capacitación y no duplicar contenido de otro apartado.'
-),
--- Plan de comunicación
-(214,
-    '¿Que debe incluir plan de comunicación para atender las causas priorizadas?',
-    'Para responder “Que debe incluir plan de comunicación para atender las causas priorizadas”, concéntrese en definir grupos, mensajes, canales, fechas y retroalimentación. Use datos correspondientes a plan de comunicación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En plan de comunicación, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir grupos, mensajes, canales, fechas y retroalimentación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a plan de comunicación y no duplicar contenido de otro apartado.'
-),
-(214,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en plan de comunicación?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en plan de comunicación”, concéntrese en definir grupos, mensajes, canales, fechas y retroalimentación. Use datos correspondientes a plan de comunicación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre plan de comunicación.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a plan de comunicación y no duplicar contenido de otro apartado.'
-),
-(214,
-    '¿Como se validará que plan de comunicación es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que plan de comunicación es efectiva, viable y coherente con los objetivos”, concéntrese en definir grupos, mensajes, canales, fechas y retroalimentación. Use datos correspondientes a plan de comunicación, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de plan de comunicación se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a plan de comunicación y no duplicar contenido de otro apartado.'
-),
--- Gestión de resistencia
-(215,
-    '¿Que debe incluir gestión de resistencia para atender las causas priorizadas?',
-    'Para responder “Que debe incluir gestión de resistencia para atender las causas priorizadas”, concéntrese en identificar resistencias, causas y respuestas. Use datos correspondientes a gestión de resistencia, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En gestión de resistencia, se registrará la situación actual, el periodo analizado y la evidencia disponible para identificar resistencias, causas y respuestas.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a gestión de resistencia y no duplicar contenido de otro apartado.'
-),
-(215,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en gestión de resistencia?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en gestión de resistencia”, concéntrese en identificar resistencias, causas y respuestas. Use datos correspondientes a gestión de resistencia, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre gestión de resistencia.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a gestión de resistencia y no duplicar contenido de otro apartado.'
-),
-(215,
-    '¿Como se validará que gestión de resistencia es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que gestión de resistencia es efectiva, viable y coherente con los objetivos”, concéntrese en identificar resistencias, causas y respuestas. Use datos correspondientes a gestión de resistencia, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de gestión de resistencia se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a gestión de resistencia y no duplicar contenido de otro apartado.'
-),
--- Diseño del piloto
-(216,
-    '¿Que debe incluir diseño del piloto para atender las causas priorizadas?',
-    'Para responder “Que debe incluir diseño del piloto para atender las causas priorizadas”, concéntrese en definir alcance, duración, participantes, datos, criterios y reversa. Use datos correspondientes a diseño del piloto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En diseño del piloto, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir alcance, duración, participantes, datos, criterios y reversa.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a diseño del piloto y no duplicar contenido de otro apartado.'
-),
-(216,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en diseño del piloto?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en diseño del piloto”, concéntrese en definir alcance, duración, participantes, datos, criterios y reversa. Use datos correspondientes a diseño del piloto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre diseño del piloto.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a diseño del piloto y no duplicar contenido de otro apartado.'
-),
-(216,
-    '¿Como se validará que diseño del piloto es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que diseño del piloto es efectiva, viable y coherente con los objetivos”, concéntrese en definir alcance, duración, participantes, datos, criterios y reversa. Use datos correspondientes a diseño del piloto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de diseño del piloto se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a diseño del piloto y no duplicar contenido de otro apartado.'
-),
--- Ejecución y resultados del piloto
-(217,
-    '¿Que debe incluir ejecución y resultados del piloto para atender las causas priorizadas?',
-    'Para responder “Que debe incluir ejecución y resultados del piloto para atender las causas priorizadas”, concéntrese en documentar incidencias, resultados, aprendizaje y ajustes. Use datos correspondientes a ejecución y resultados del piloto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En ejecución y resultados del piloto, se registrará la situación actual, el periodo analizado y la evidencia disponible para documentar incidencias, resultados, aprendizaje y ajustes.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a ejecución y resultados del piloto y no duplicar contenido de otro apartado.'
-),
-(217,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en ejecución y resultados del piloto?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en ejecución y resultados del piloto”, concéntrese en documentar incidencias, resultados, aprendizaje y ajustes. Use datos correspondientes a ejecución y resultados del piloto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre ejecución y resultados del piloto.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a ejecución y resultados del piloto y no duplicar contenido de otro apartado.'
-),
-(217,
-    '¿Como se validará que ejecución y resultados del piloto es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que ejecución y resultados del piloto es efectiva, viable y coherente con los objetivos”, concéntrese en documentar incidencias, resultados, aprendizaje y ajustes. Use datos correspondientes a ejecución y resultados del piloto, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de ejecución y resultados del piloto se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a ejecución y resultados del piloto y no duplicar contenido de otro apartado.'
-),
--- Sistema de monitoreo
-(218,
-    '¿Que debe incluir sistema de monitoreo para atender las causas priorizadas?',
-    'Para responder “Que debe incluir sistema de monitoreo para atender las causas priorizadas”, concéntrese en definir datos, instrumentos, frecuencia, responsable y almacenamiento. Use datos correspondientes a sistema de monitoreo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En sistema de monitoreo, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir datos, instrumentos, frecuencia, responsable y almacenamiento.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    '“En sistema de monitoreo, se registrará la situación actual, el periodo analizado y la evidencia disponible para definir datos, instrumentos, frecuencia, responsable y almacenamiento.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.'
-),
-(218,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en sistema de monitoreo?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en sistema de monitoreo”, concéntrese en definir datos, instrumentos, frecuencia, responsable y almacenamiento. Use datos correspondientes a sistema de monitoreo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre sistema de monitoreo.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a sistema de monitoreo y no duplicar contenido de otro apartado.'
-),
-(218,
-    '¿Como se validará que sistema de monitoreo es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que sistema de monitoreo es efectiva, viable y coherente con los objetivos”, concéntrese en definir datos, instrumentos, frecuencia, responsable y almacenamiento. Use datos correspondientes a sistema de monitoreo, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de sistema de monitoreo se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a sistema de monitoreo y no duplicar contenido de otro apartado.'
-),
--- Definición de KPI
-(219,
-    '¿Que debe incluir definición de kpi para atender las causas priorizadas?',
-    'Para responder “Que debe incluir definición de kpi para atender las causas priorizadas”, concéntrese en crear ficha completa de indicador y semáforo. Use datos correspondientes a definición de kpi, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En definición de kpi, se registrará la situación actual, el periodo analizado y la evidencia disponible para crear ficha completa de indicador y semáforo.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a definición de kpi y no duplicar contenido de otro apartado.'
-),
-(219,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en definición de kpi?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en definición de kpi”, concéntrese en crear ficha completa de indicador y semáforo. Use datos correspondientes a definición de kpi, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre definición de kpi.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a definición de kpi y no duplicar contenido de otro apartado.'
-),
-(219,
-    '¿Como se validará que definición de kpi es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que definición de kpi es efectiva, viable y coherente con los objetivos”, concéntrese en crear ficha completa de indicador y semáforo. Use datos correspondientes a definición de kpi, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de definición de kpi se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a definición de kpi y no duplicar contenido de otro apartado.'
-),
--- Acciones correctivas
-(220,
-    '¿Que debe incluir acciones correctivas para atender las causas priorizadas?',
-    'Para responder “Que debe incluir acciones correctivas para atender las causas priorizadas”, concéntrese en establecer alertas, análisis, acción, plazo y cierre. Use datos correspondientes a acciones correctivas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En acciones correctivas, se registrará la situación actual, el periodo analizado y la evidencia disponible para establecer alertas, análisis, acción, plazo y cierre.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a acciones correctivas y no duplicar contenido de otro apartado.'
-),
-(220,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en acciones correctivas?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en acciones correctivas”, concéntrese en establecer alertas, análisis, acción, plazo y cierre. Use datos correspondientes a acciones correctivas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre acciones correctivas.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a acciones correctivas y no duplicar contenido de otro apartado.'
-),
-(220,
-    '¿Como se validará que acciones correctivas es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que acciones correctivas es efectiva, viable y coherente con los objetivos”, concéntrese en establecer alertas, análisis, acción, plazo y cierre. Use datos correspondientes a acciones correctivas, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de acciones correctivas se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a acciones correctivas y no duplicar contenido de otro apartado.'
-),
--- Evaluación antes-después
-(221,
-    '¿Que debe incluir evaluación antes-después para atender las causas priorizadas?',
-    'Para responder “Que debe incluir evaluación antes-después para atender las causas priorizadas”, concéntrese en comparar periodos equivalentes y atribución razonable. Use datos correspondientes a evaluación antes-después, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En evaluación antes-después, se registrará la situación actual, el periodo analizado y la evidencia disponible para comparar periodos equivalentes y atribución razonable.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a evaluación antes-después y no duplicar contenido de otro apartado.'
-),
-(221,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en evaluación antes-después?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en evaluación antes-después”, concéntrese en comparar periodos equivalentes y atribución razonable. Use datos correspondientes a evaluación antes-después, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre evaluación antes-después.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a evaluación antes-después y no duplicar contenido de otro apartado.'
-),
-(221,
-    '¿Como se validará que evaluación antes-después es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que evaluación antes-después es efectiva, viable y coherente con los objetivos”, concéntrese en comparar periodos equivalentes y atribución razonable. Use datos correspondientes a evaluación antes-después, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de evaluación antes-después se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a evaluación antes-después y no duplicar contenido de otro apartado.'
-),
--- Beneficios reales y lecciones
-(222,
-    '¿Que debe incluir beneficios reales y lecciones para atender las causas priorizadas?',
-    'Para responder “Que debe incluir beneficios reales y lecciones para atender las causas priorizadas”, concéntrese en registrar costos, beneficios, desviaciones y aprendizaje reales. Use datos correspondientes a beneficios reales y lecciones, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En beneficios reales y lecciones, se registrará la situación actual, el periodo analizado y la evidencia disponible para registrar costos, beneficios, desviaciones y aprendizaje reales.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a beneficios reales y lecciones y no duplicar contenido de otro apartado.'
-),
-(222,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en beneficios reales y lecciones?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en beneficios reales y lecciones”, concéntrese en registrar costos, beneficios, desviaciones y aprendizaje reales. Use datos correspondientes a beneficios reales y lecciones, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre beneficios reales y lecciones.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a beneficios reales y lecciones y no duplicar contenido de otro apartado.'
-),
-(222,
-    '¿Como se validará que beneficios reales y lecciones es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que beneficios reales y lecciones es efectiva, viable y coherente con los objetivos”, concéntrese en registrar costos, beneficios, desviaciones y aprendizaje reales. Use datos correspondientes a beneficios reales y lecciones, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de beneficios reales y lecciones se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a beneficios reales y lecciones y no duplicar contenido de otro apartado.'
-),
--- Estandarización
-(223,
-    '¿Que debe incluir estandarización para atender las causas priorizadas?',
-    'Para responder “Que debe incluir estandarización para atender las causas priorizadas”, concéntrese en incorporar procedimientos, formatos, versionado y auditoria. Use datos correspondientes a estandarización, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En estandarización, se registrará la situación actual, el periodo analizado y la evidencia disponible para incorporar procedimientos, formatos, versionado y auditoria.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a estandarización y no duplicar contenido de otro apartado.'
-),
-(223,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en estandarización?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en estandarización”, concéntrese en incorporar procedimientos, formatos, versionado y auditoria. Use datos correspondientes a estandarización, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre estandarización.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a estandarización y no duplicar contenido de otro apartado.'
-),
-(223,
-    '¿Como se validará que estandarización es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que estandarización es efectiva, viable y coherente con los objetivos”, concéntrese en incorporar procedimientos, formatos, versionado y auditoria. Use datos correspondientes a estandarización, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de estandarización se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a estandarización y no duplicar contenido de otro apartado.'
-),
--- Sostenibilidad y PHVA
-(224,
-    '¿Que debe incluir sostenibilidad y phva para atender las causas priorizadas?',
-    'Para responder “Que debe incluir sostenibilidad y phva para atender las causas priorizadas”, concéntrese en mantener la mejora mediante planear, hacer, verificar y actuar. Use datos correspondientes a sostenibilidad y phva, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En sostenibilidad y phva, se registrará la situación actual, el periodo analizado y la evidencia disponible para mantener la mejora mediante planear, hacer, verificar y actuar.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a sostenibilidad y phva y no duplicar contenido de otro apartado.'
-),
-(224,
-    '¿Qué recursos, responsables, reglas y riesgos intervienen en sostenibilidad y phva?',
-    'Para responder “Que recursos, responsables, reglas y riesgos intervienen en sostenibilidad y phva”, concéntrese en mantener la mejora mediante planear, hacer, verificar y actuar. Use datos correspondientes a sostenibilidad y phva, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre sostenibilidad y phva.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a sostenibilidad y phva y no duplicar contenido de otro apartado.'
-),
-(224,
-    '¿Como se validará que sostenibilidad y phva es efectiva, viable y coherente con los objetivos?',
-    'Para responder “Como se validará que sostenibilidad y phva es efectiva, viable y coherente con los objetivos”, concéntrese en mantener la mejora mediante planear, hacer, verificar y actuar. Use datos correspondientes a sostenibilidad y phva, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de sostenibilidad y phva se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a sostenibilidad y phva y no duplicar contenido de otro apartado.'
-),
--- Conclusiones
-(225,
-    '¿Qué información aprobada debe incluir conclusiones?',
-    'Para responder “Que información aprobada debe incluir conclusiones”, concéntrese en responder objetivos con hallazgos, evidencia y limitaciones. Use datos correspondientes a conclusiones, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En conclusiones, se registrará la situación actual, el periodo analizado y la evidencia disponible para responder objetivos con hallazgos, evidencia y limitaciones.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a conclusiones y no duplicar contenido de otro apartado.'
-),
-(225,
-    '¿Que evidencia y resultados sustentan conclusiones?',
-    'Para responder “Que evidencia y resultados sustentan conclusiones”, concéntrese en responder objetivos con hallazgos, evidencia y limitaciones. Use datos correspondientes a conclusiones, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre conclusiones.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a conclusiones y no duplicar contenido de otro apartado.'
-),
-(225,
-    '¿Qué control de coherencia y calidad debe superar conclusiones?',
-    'Para responder “Que control de coherencia y calidad debe superar conclusiones”, concéntrese en responder objetivos con hallazgos, evidencia y limitaciones. Use datos correspondientes a conclusiones, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de conclusiones se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a conclusiones y no duplicar contenido de otro apartado.'
-),
--- Recomendaciones
-(226,
-    '¿Qué información aprobada debe incluir recomendaciones?',
-    'Para responder “Que información aprobada debe incluir recomendaciones”, concéntrese en proponer acciones derivadas con responsable, prioridad, plazo e indicador. Use datos correspondientes a recomendaciones, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“En recomendaciones, se registrará la situación actual, el periodo analizado y la evidencia disponible para proponer acciones derivadas con responsable, prioridad, plazo e indicador.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No use afirmaciones generales sin delimitar empresa, área, proceso y periodo. Control especifico: la respuesta debe corresponder a recomendaciones y no duplicar contenido de otro apartado.'
-),
-(226,
-    '¿Que evidencia y resultados sustentan recomendaciones?',
-    'Para responder “Que evidencia y resultados sustentan recomendaciones”, concéntrese en proponer acciones derivadas con responsable, prioridad, plazo e indicador. Use datos correspondientes a recomendaciones, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“La empresa cuenta con un dato confirmado y un supuesto pendiente; ambos se mostrarán por separado antes de concluir sobre recomendaciones.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No convierta opiniones, propuestas o datos externos en hechos internos sin validación. Control especifico: la respuesta debe corresponder a recomendaciones y no duplicar contenido de otro apartado.'
-),
-(226,
-    '¿Qué control de coherencia y calidad debe superar recomendaciones?',
-    'Para responder “Que control de coherencia y calidad debe superar recomendaciones”, concéntrese en proponer acciones derivadas con responsable, prioridad, plazo e indicador. Use datos correspondientes a recomendaciones, indique periodo y origen, y separe hechos comprobados, estimaciones y propuestas.',
-    '“El resultado de recomendaciones se expresará mediante una tabla o indicador verificable y una conclusión vinculada con el problema.” El ejemplo no corresponde a una ciudad especifica y debe adaptarse al proyecto.',
-    'No cierre la sección si existe una contradicción material, una cifra sin fuente o una evidencia pendiente. Control especifico: la respuesta debe corresponder a recomendaciones y no duplicar contenido de otro apartado.'
+    '¿Qué acciones se recomiendan a partir de las conclusiones, los riesgos y las limitaciones?',
+    'Proponga acciones que se deriven de las conclusiones, de los riesgos y de las limitaciones del estudio. Si el estudio registra responsables (plan de acción), plazos (cronograma) o indicadores (monitoreo), inclúyalos; si no los registra, no los agregue.',
+    '“Implementar el programa de mantenimiento preventivo antes de la próxima temporada escolar, a cargo del jefe de planta. Extender la inspección en proceso al área de acabado una vez alcanzada la meta en costura.”',
+    'Cada recomendación debe derivarse de una conclusión, de un riesgo o de una limitación del estudio. No debe inventar responsables, plazos ni indicadores que no estén en el estudio.'
 );
+
+-- ==========================================================================
+-- VARIABLES DEL PLAN DE NEGOCIO
+-- Claves de los datos conocidos (assistantContextCatalog) que llena cada pregunta al guardarse.
+-- El nodo de la pregunta es el dueño del dato: su respuesta aprobada reemplaza el valor registrado.
+-- ==========================================================================
+UPDATE questions SET question_variables = '["ubicacion_alcance"]' WHERE plan_node_id = 5 AND question_text = '¿En qué consiste su idea de negocio?';
+UPDATE questions SET question_variables = '["producto_servicio"]' WHERE plan_node_id = 8 AND question_text = '¿Qué recibirá exactamente el cliente?';
+UPDATE questions SET question_variables = '["segmento_clientes"]' WHERE plan_node_id = 10 AND question_text = '¿Cuál será su cliente principal al inicio?';
+UPDATE questions SET question_variables = '["propuesta_valor"]' WHERE plan_node_id = 11 AND question_text = '¿Por qué un cliente elegiría su oferta en lugar de las alternativas?';
+UPDATE questions SET question_variables = '["canal_venta_entrega"]' WHERE plan_node_id = 12 AND question_text = '¿Por qué canales llegará el negocio a sus clientes?';
+UPDATE questions SET question_variables = '["nombre_negocio"]' WHERE plan_node_id = 20 AND question_text = '¿Cuáles son los datos de identificación de la empresa?';
+UPDATE questions SET question_variables = '["competidores"]' WHERE plan_node_id = 42 AND question_text = '¿Quiénes son sus competidores directos e indirectos?';
+UPDATE questions SET question_variables = '["precios_competencia"]' WHERE plan_node_id = 42 AND question_text = '¿Qué precios cobran sus competidores principales?';
+UPDATE questions SET question_variables = '["resultados_encuesta"]' WHERE plan_node_id = 52 AND question_text = '¿Qué disposición de pago y frecuencia de compra mostraron los encuestados?';
+UPDATE questions SET question_variables = '["mercado_potencial"]' WHERE plan_node_id = 53 AND question_text = '¿Cuál es el mercado potencial y de qué fuente proviene el dato?';
+UPDATE questions SET question_variables = '["mercado_objetivo","demanda_estimada"]' WHERE plan_node_id = 53 AND question_text = '¿Qué porcentajes aplicará para obtener el mercado disponible, efectivo y objetivo?';
+UPDATE questions SET question_variables = '["proyeccion_demanda"]' WHERE plan_node_id = 54 AND question_text = '¿Qué tasa de crecimiento usará para proyectar la demanda y de qué fuente proviene?';
+UPDATE questions SET question_variables = '["proyeccion_demanda"]' WHERE plan_node_id = 54 AND question_text = '¿Qué participación de la demanda objetivo espera captar cada año?';
+UPDATE questions SET question_variables = '["precio_o_tarifa"]' WHERE plan_node_id = 56 AND question_text = '¿Qué precio cobrará por cada producto o servicio?';
+UPDATE questions SET question_variables = '["presupuesto_marketing"]' WHERE plan_node_id = 62 AND question_text = '¿Cuánto costará cada acción de marketing y con qué frecuencia se realizará?';
+UPDATE questions SET question_variables = '["meta_ventas"]' WHERE plan_node_id = 63 AND question_text = '¿Cuál es su meta de ventas para el primer año y cómo la distribuirá por mes?';
+UPDATE questions SET question_variables = '["insumos_por_unidad"]' WHERE plan_node_id = 66 AND question_text = '¿Qué insumos, materiales y tiempo requiere cada unidad o servicio?';
+UPDATE questions SET question_variables = '["capacidad_operativa"]' WHERE plan_node_id = 68 AND question_text = '¿Cuánto puede producir o atender el negocio por día o por mes con sus recursos?';
+UPDATE questions SET question_variables = '["vida_util_equipos"]' WHERE plan_node_id = 69 AND question_text = '¿Qué mantenimiento y vida útil tendrá cada equipo?';
+UPDATE questions SET question_variables = '["costos_principales"]' WHERE plan_node_id = 90 AND question_text = '¿Qué costos operativos y logísticos tendrá el negocio cada mes?';
+UPDATE questions SET question_variables = '["gastos_administrativos"]' WHERE plan_node_id = 90 AND question_text = '¿Qué gastos administrativos tendrá el negocio cada mes?';
+UPDATE questions SET question_variables = '["remuneraciones"]' WHERE plan_node_id = 80 AND question_text = '¿Qué remuneración mensual tendrá cada puesto?';
+UPDATE questions SET question_variables = '["remuneraciones"]' WHERE plan_node_id = 80 AND question_text = '¿Qué beneficios y aportes asumirá la empresa por cada trabajador?';
+UPDATE questions SET question_variables = '["regimen_tributario"]' WHERE plan_node_id = 83 AND question_text = '¿En qué régimen tributario se acogerá el negocio y por qué?';
+UPDATE questions SET question_variables = '["horizonte_evaluacion"]' WHERE plan_node_id = 87 AND question_text = '¿En qué horizonte y con qué periodicidad hará las proyecciones financieras?';
+UPDATE questions SET question_variables = '["tasas_proyeccion"]' WHERE plan_node_id = 87 AND question_text = '¿Qué tasas usará en las proyecciones y de qué fuente proviene cada una?';
+UPDATE questions SET question_variables = '["inversion_inicial"]' WHERE plan_node_id = 88 AND question_text = '¿Qué activos fijos e intangibles requiere y cuánto cuesta cada uno?';
+UPDATE questions SET question_variables = '["inversion_inicial"]' WHERE plan_node_id = 88 AND question_text = '¿Qué gastos preoperativos tendrá y cuánto cuesta cada uno?';
+UPDATE questions SET question_variables = '["financiamiento"]' WHERE plan_node_id = 89 AND question_text = '¿Cuánto aportarán los socios o titulares?';
+UPDATE questions SET question_variables = '["financiamiento"]' WHERE plan_node_id = 89 AND question_text = '¿Qué financiamiento externo usará y con qué condiciones?';
+UPDATE questions SET question_variables = '["costo_unitario"]' WHERE plan_node_id = 91 AND question_text = '¿Cuánto cuesta cada insumo que se usa en una unidad o servicio?';
+UPDATE questions SET question_variables = '["punto_equilibrio"]' WHERE plan_node_id = 92 AND question_text = '¿Qué nivel de ventas necesita el negocio para cubrir sus costos?';
+UPDATE questions SET question_variables = '["evaluacion_financiera"]' WHERE plan_node_id = 96 AND question_text = '¿Qué tasa de descuento usará para evaluar el proyecto y cómo la obtuvo?';
+
+-- ==========================================================================
+-- VARIABLES DEL PLAN DE MEJORA
+-- Claves de los datos conocidos (assistantContextCatalog) que llena cada pregunta al guardarse.
+-- El nodo de la pregunta es el dueño del dato: su respuesta aprobada reemplaza el valor registrado.
+-- ==========================================================================
+UPDATE questions SET question_variables = '["evidencias_disponibles"]' WHERE plan_node_id = 107 AND question_text = '¿Qué evidencia tiene de esa situación?';
+UPDATE questions SET question_variables = '["alcance_estudio"]' WHERE plan_node_id = 109 AND question_text = '¿Qué área, proceso, sede y periodo abarcará el estudio?';
+UPDATE questions SET question_variables = '["nombre_empresa","rubro_empresa"]' WHERE plan_node_id = 114 AND question_text = '¿Cuáles son los datos de identificación de la empresa?';
+UPDATE questions SET question_variables = '["datos_del_proceso"]' WHERE plan_node_id = 128 AND question_text = '¿Qué tiempos, volúmenes y tasas de error tiene el proceso?';
+UPDATE questions SET question_variables = '["indicador_linea_base"]' WHERE plan_node_id = 131 AND question_text = '¿Qué indicadores medirán el problema y cómo se calcula cada uno?';
+UPDATE questions SET question_variables = '["indicador_linea_base"]' WHERE plan_node_id = 131 AND question_text = '¿Cuál es el valor actual de cada indicador y de qué periodo proviene?';
+UPDATE questions SET question_variables = '["area_o_proceso_critico"]' WHERE plan_node_id = 133 AND question_text = '¿Qué proceso se intervendrá y por qué es el crítico?';
+UPDATE questions SET question_variables = '["problema_central"]' WHERE plan_node_id = 134 AND question_text = '¿Cuál es el problema central, expresado como una brecha medible?';
+UPDATE questions SET question_variables = '["consecuencias_visibles"]' WHERE plan_node_id = 135 AND question_text = '¿Qué efectos tiene el problema en los tiempos, la calidad, los clientes, el personal o la seguridad?';
+UPDATE questions SET question_variables = '["causas_principales"]' WHERE plan_node_id = 140 AND question_text = '¿Qué causas resultan prioritarias?';
+UPDATE questions SET question_variables = '["meta_de_mejora"]' WHERE plan_node_id = 142 AND question_text = '¿Qué meta y qué plazo tendrá cada indicador de la línea base?';
+UPDATE questions SET question_variables = '["solucion_propuesta"]' WHERE plan_node_id = 144 AND question_text = '¿En qué consiste la solución y cuáles son sus componentes?';
+UPDATE questions SET question_variables = '["inversion_de_la_mejora"]' WHERE plan_node_id = 152 AND question_text = '¿Qué inversión requiere la mejora y cuánto cuesta cada elemento?';
+UPDATE questions SET question_variables = '["costos_recurrentes"]' WHERE plan_node_id = 152 AND question_text = '¿Qué costos recurrentes y qué contingencia tendrá la mejora?';
+UPDATE questions SET question_variables = '["costo_actual_del_problema"]' WHERE plan_node_id = 153 AND question_text = '¿Cuánto le cuesta hoy el problema a la empresa?';
+UPDATE questions SET question_variables = '["beneficio_esperado"]' WHERE plan_node_id = 154 AND question_text = '¿Qué ahorros o ingresos adicionales generará la mejora cada año?';
+UPDATE questions SET question_variables = '["tasa_descuento"]' WHERE plan_node_id = 157 AND question_text = '¿Qué tasa de descuento y qué horizonte usará para evaluar la mejora?';
+UPDATE questions SET question_variables = '["modalidad_implementacion"]' WHERE plan_node_id = 161 AND question_text = '¿Cómo se desplegará la mejora: de una vez, por fases o con un piloto?';
+
+-- ==========================================================================
+-- ROLES FINANCIEROS DEL PLAN DE NEGOCIO (motor de cálculo)
+-- extrae: grupos de financial_data que la IA propone al aprobarse la respuesta (parametro:clave = un parámetro).
+-- calcula: resultado del motor que la pregunta muestra; su respuesta se propone con ese resultado.
+-- ==========================================================================
+UPDATE questions SET financial_role = '{"extrae": ["producto", "parametro:precio_incluye_igv", "parametro:ventas_afectas_igv", "parametro:aumento_precio"]}' WHERE plan_node_id = 56 AND question_text = '¿Qué precio cobrará por cada producto o servicio?';
+UPDATE questions SET financial_role = '{"extrae": ["promocion", "reparto", "parametro:ventas_credito", "parametro:dias_cobro", "parametro:detraccion_tasa", "parametro:ventas_detraccion"]}' WHERE plan_node_id = 56 AND question_text = '¿Qué descuentos o condiciones de pago aplicará?';
+UPDATE questions SET financial_role = '{"extrae": ["promocion"]}' WHERE plan_node_id = 58 AND question_text = '¿Qué acciones de promoción realizará?';
+UPDATE questions SET financial_role = '{"extrae": ["costo_fijo", "preoperativo"]}' WHERE plan_node_id = 62 AND question_text = '¿Cuánto costará cada acción de marketing y con qué frecuencia se realizará?';
+UPDATE questions SET financial_role = '{"extrae":["venta"],"tabla":"pronostico_ventas"}' WHERE plan_node_id = 63 AND question_text = '¿Cuál es su meta de ventas para el primer año y cómo la distribuirá por mes?';
+UPDATE questions SET financial_role = '{"extrae": ["insumo", "parametro:merma"]}' WHERE plan_node_id = 66 AND question_text = '¿Qué insumos, materiales y tiempo requiere cada unidad o servicio?';
+UPDATE questions SET financial_role = '{"extrae": ["activo"]}' WHERE plan_node_id = 69 AND question_text = '¿Qué mantenimiento y vida útil tendrá cada equipo?';
+UPDATE questions SET financial_role = '{"extrae": ["puesto"]}' WHERE plan_node_id = 80 AND question_text = '¿Qué remuneración mensual tendrá cada puesto?';
+UPDATE questions SET financial_role = '{"extrae":["parametro:regimen_laboral","parametro:participacion_trabajadores","parametro:actividad"],"tabla":"planilla"}' WHERE plan_node_id = 80 AND question_text = '¿Qué beneficios y aportes asumirá la empresa por cada trabajador?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:tipo_empresa", "parametro:reparto_utilidades"]}' WHERE plan_node_id = 81 AND question_text = '¿Qué tipo de empresa constituirá y por qué?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:regimen_tributario", "parametro:ventas_afectas_igv"]}' WHERE plan_node_id = 83 AND question_text = '¿En qué régimen tributario se acogerá el negocio y por qué?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:horizonte_anios"]}' WHERE plan_node_id = 87 AND question_text = '¿En qué horizonte y con qué periodicidad hará las proyecciones financieras?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:crecimiento_ventas", "parametro:inflacion_costos", "parametro:regimen_tributario", "parametro:aumento_precio", "parametro:ventas_dolares", "parametro:compras_dolares", "parametro:variacion_tipo_cambio", "parametro:ventas_exportacion"]}' WHERE plan_node_id = 87 AND question_text = '¿Qué tasas usará en las proyecciones y de qué fuente proviene cada una?';
+UPDATE questions SET financial_role = '{"extrae":["activo"],"tabla":"inversion_activos"}' WHERE plan_node_id = 88 AND question_text = '¿Qué activos fijos e intangibles requiere y cuánto cuesta cada uno?';
+UPDATE questions SET financial_role = '{"extrae": ["preoperativo", "garantia"]}' WHERE plan_node_id = 88 AND question_text = '¿Qué gastos preoperativos tendrá y cuánto cuesta cada uno?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:meses_capital_trabajo"]}' WHERE plan_node_id = 88 AND question_text = '¿Cuántos meses de gastos necesita cubrir antes de que las ventas sean suficientes?';
+UPDATE questions SET financial_role = '{"extrae": ["aporte"]}' WHERE plan_node_id = 89 AND question_text = '¿Cuánto aportarán los socios o titulares?';
+UPDATE questions SET financial_role = '{"extrae": ["prestamo"]}' WHERE plan_node_id = 89 AND question_text = '¿Qué financiamiento externo usará y con qué condiciones?';
+UPDATE questions SET financial_role = '{"extrae": ["costo_fijo", "costo_variable", "comision"]}' WHERE plan_node_id = 90 AND question_text = '¿Qué costos operativos y logísticos tendrá el negocio cada mes?';
+UPDATE questions SET financial_role = '{"extrae": ["costo_fijo"]}' WHERE plan_node_id = 90 AND question_text = '¿Qué gastos administrativos tendrá el negocio cada mes?';
+UPDATE questions SET financial_role = '{"calcula": "clasificacion_costos"}' WHERE plan_node_id = 90 AND question_text = '¿Qué costos del negocio son fijos y cuáles son variables?';
+UPDATE questions SET financial_role = '{"extrae": ["insumo", "parametro:merma"]}' WHERE plan_node_id = 91 AND question_text = '¿Cuánto cuesta cada insumo que se usa en una unidad o servicio?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:compras_credito", "parametro:dias_pago"]}' WHERE plan_node_id = 73 AND question_text = '¿Qué proveedor abastecerá cada insumo principal y qué alternativa tiene?';
+UPDATE questions SET financial_role = '{"extrae": ["inventario"]}' WHERE plan_node_id = 74 AND question_text = '¿Qué stock mínimo y de seguridad mantendrá?';
+UPDATE questions SET financial_role = '{"calcula": "punto_equilibrio"}' WHERE plan_node_id = 92 AND question_text = '¿Qué nivel de ventas necesita el negocio para cubrir sus costos?';
+UPDATE questions SET financial_role = '{"calcula": "estado_resultados"}' WHERE plan_node_id = 93 AND question_text = '¿Qué utilidad proyecta el negocio en cada año?';
+UPDATE questions SET financial_role = '{"calcula": "flujo_caja"}' WHERE plan_node_id = 95 AND question_text = '¿Qué flujo de caja tendrá el negocio en cada periodo?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:tipo_tasa", "parametro:costo_capital_propio", "parametro:capm_tasa_libre", "parametro:capm_beta", "parametro:capm_prima_mercado", "parametro:capm_riesgo_pais"]}' WHERE plan_node_id = 96 AND question_text = '¿Qué tasa de descuento usará para evaluar el proyecto y cómo la obtuvo?';
+UPDATE questions SET financial_role = '{"calcula": "rentabilidad"}' WHERE plan_node_id = 96 AND question_text = '¿Qué VAN, TIR y periodo de recuperación tiene el proyecto?';
+UPDATE questions SET financial_role = '{"calcula": "balance_general"}' WHERE plan_node_id = 94 AND question_text = '¿Cómo quedará la situación financiera del negocio al cierre de cada año?';
+UPDATE questions SET financial_role = '{"calcula": "ratios"}' WHERE plan_node_id = 97 AND question_text = '¿Qué ratios financieros son relevantes para su negocio y qué resultados muestran?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:escenario_pesimista_ventas", "parametro:escenario_pesimista_costos", "parametro:escenario_optimista_ventas", "parametro:escenario_optimista_costos"]}' WHERE plan_node_id = 99 AND question_text = '¿Qué supuestos tendrá cada escenario: pesimista, probable y optimista?';
+UPDATE questions SET financial_role = '{"calcula": "escenarios"}' WHERE plan_node_id = 99 AND question_text = '¿Qué resultados obtiene el negocio en cada escenario?';
+UPDATE questions SET financial_role = '{"calcula": "sensibilidad"}' WHERE plan_node_id = 99 AND question_text = '¿Cómo cambia el VAN si varían el precio, las ventas o los costos?';
+UPDATE questions SET financial_role = '{"calcula": "viabilidad"}' WHERE plan_node_id = 100 AND question_text = '¿Qué conclusión obtiene sobre la viabilidad del negocio?';
+
+-- Fase 3: mercado y operaciones (muestra, mercado, demanda, capacidad)
+UPDATE questions SET financial_role = '{"extrae": ["parametro:poblacion"]}' WHERE plan_node_id = 50 AND question_text = '¿Cuál es la población de estudio y cuántos la conforman?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:nivel_confianza", "parametro:margen_error", "parametro:proporcion"]}' WHERE plan_node_id = 50 AND question_text = '¿Qué nivel de confianza y margen de error usará para calcular la muestra?';
+UPDATE questions SET financial_role = '{"calcula": "muestra"}' WHERE plan_node_id = 50 AND question_text = '¿Cuál es el tamaño de la muestra?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:consumo_por_cliente"]}' WHERE plan_node_id = 52 AND question_text = '¿Qué disposición de pago y frecuencia de compra mostraron los encuestados?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:mercado_potencial"]}' WHERE plan_node_id = 53 AND question_text = '¿Cuál es el mercado potencial y de qué fuente proviene el dato?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:pct_disponible", "parametro:pct_efectivo", "parametro:pct_objetivo"]}' WHERE plan_node_id = 53 AND question_text = '¿Qué porcentajes aplicará para obtener el mercado disponible, efectivo y objetivo?';
+UPDATE questions SET financial_role = '{"calcula": "mercado"}' WHERE plan_node_id = 53 AND question_text = '¿Cuál es la demanda objetivo del negocio?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:crecimiento_demanda"]}' WHERE plan_node_id = 54 AND question_text = '¿Qué tasa de crecimiento usará para proyectar la demanda y de qué fuente proviene?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:participacion"]}' WHERE plan_node_id = 54 AND question_text = '¿Qué participación del mercado efectivo espera captar cada año?';
+UPDATE questions SET financial_role = '{"calcula": "demanda"}' WHERE plan_node_id = 54 AND question_text = '¿Cuál es la demanda proyectada para cada año?';
+UPDATE questions SET financial_role = '{"extrae": ["parametro:capacidad", "parametro:dias_atencion_mes", "parametro:ventas_almacenables", "parametro:capacidad_ampliada"]}' WHERE plan_node_id = 68 AND question_text = '¿Cuánto puede producir o atender el negocio por día o por mes con sus recursos?';
+UPDATE questions SET financial_role = '{"calcula": "capacidad"}' WHERE plan_node_id = 68 AND question_text = '¿Qué porcentaje de esa capacidad usará el primer año?';
+
+-- Fase 4: matrices MEFI y MEFE calculadas y tabla FODA cruzada
+UPDATE questions SET financial_role = '{"extrae": ["factor"]}' WHERE plan_node_id = 21 AND question_text = '¿Qué peso le asigna a cada fortaleza y debilidad clave?';
+UPDATE questions SET financial_role = '{"extrae": ["factor"]}' WHERE plan_node_id = 21 AND question_text = '¿Qué calificación de 1 a 4 le da a cada factor y por qué?';
+UPDATE questions SET financial_role = '{"calcula": "mefi"}' WHERE plan_node_id = 21 AND question_text = '¿Qué resultado obtiene el negocio en la matriz MEFI?';
+UPDATE questions SET financial_role = '{"extrae": ["factor"]}' WHERE plan_node_id = 46 AND question_text = '¿Qué peso le asigna a cada oportunidad y amenaza clave?';
+UPDATE questions SET financial_role = '{"extrae": ["factor"]}' WHERE plan_node_id = 46 AND question_text = '¿Qué calificación de 1 a 4 le da a la respuesta del negocio ante cada factor?';
+UPDATE questions SET financial_role = '{"calcula": "mefe"}' WHERE plan_node_id = 46 AND question_text = '¿Qué resultado obtiene el negocio en la matriz MEFE?';
+UPDATE questions SET financial_role = '{"tabla": "foda_cruzada"}' WHERE plan_node_id = 28 AND question_text = '¿Qué estrategias surgen al cruzar los factores de la FODA?';
+
+-- Figuras de contenido que salen solas con la respuesta (FigureService): financial_role.figura. Por texto de la
+-- pregunta, para que también lo tengan las estructuras ya copiadas a cada plan.
+UPDATE questions SET financial_role = JSON_SET(COALESCE(financial_role, JSON_OBJECT()), '$.figura', 'canvas') WHERE question_text = '¿Cuáles serán los principales costos del negocio?';
+UPDATE questions SET financial_role = JSON_SET(COALESCE(financial_role, JSON_OBJECT()), '$.figura', 'pestel') WHERE question_text = '¿Qué factores ambientales afectan al negocio?';
+UPDATE questions SET financial_role = JSON_SET(COALESCE(financial_role, JSON_OBJECT()), '$.figura', 'porter') WHERE question_text = '¿Qué tan fácil es que ingresen nuevos competidores al mercado?';
+UPDATE questions SET financial_role = JSON_SET(COALESCE(financial_role, JSON_OBJECT()), '$.figura', 'gantt') WHERE question_text = '¿Quién será responsable de cada acción y en qué meses se ejecutará?';
+UPDATE questions SET financial_role = JSON_SET(COALESCE(financial_role, JSON_OBJECT()), '$.figura', 'flujograma') WHERE question_text = '¿Cuáles son las etapas del proceso, desde el pedido o el insumo hasta la entrega?';
+UPDATE questions SET financial_role = JSON_SET(COALESCE(financial_role, JSON_OBJECT()), '$.figura', 'organigrama') WHERE question_text = '¿A quién reporta cada puesto?';
+UPDATE questions SET financial_role = JSON_SET(COALESCE(financial_role, JSON_OBJECT()), '$.figura', 'gantt') WHERE question_text = '¿En qué orden y en cuánto tiempo realizará cada actividad?';
+
+-- Cronograma de puesta en marcha: termina antes del primer mes de ventas (revisión del Word, SP12-05). Por texto de
+-- la pregunta, para las estructuras ya copiadas a cada plan
+UPDATE questions SET
+    question_detail = 'Indique la secuencia de las actividades, la duración de cada una y cuáles dependen de otras, y cuándo empezará a vender: la puesta en marcha termina antes del primer mes de ventas. Con esto se arma el cronograma (diagrama de Gantt); puede adjuntarlo.',
+    validation_detail = 'La respuesta debe indicar el orden y la duración de las actividades principales. Si el plan registra permisos, debe ser coherente con sus plazos. Las actividades indispensables para operar (licencia, acondicionamiento, canales de venta) deben terminar antes del primer mes de ventas de la meta registrada; si la meta empieza en un mes del calendario, la puesta en marcha va antes de ese mes.'
+WHERE question_text = '¿En qué orden y en cuánto tiempo realizará cada actividad?';
+
+-- Unidad del mercado y unidad de venta (revisión del Word, SP12-02): si una compra reúne a varios clientes del mercado
+-- (un alquiler para varias familias), cuántos; la demanda en unidades se divide entre ese número
+UPDATE questions SET
+    question_detail = 'Indique cuánto están dispuestos a pagar los encuestados y con qué frecuencia comprarían, con el porcentaje y la base de cada resultado. Indique también, con cifras, cuántas unidades compra un cliente y cada cuánto (por ejemplo, 2 vasos por semana o 3 tortas al año): con ese dato se calcula la demanda en unidades. Si una sola compra reúne a varios clientes de la población (por ejemplo, un alquiler para un grupo de varias familias, cuando la población está en hogares), indique cuántos en promedio.',
+    financial_role = '{"extrae": ["parametro:consumo_por_cliente", "parametro:clientes_por_compra"]}'
+WHERE question_text = '¿Qué disposición de pago y frecuencia de compra mostraron los encuestados?';
+
+-- Tipo de muestreo según cómo se aplicó el instrumento (revisión del Word, SP12-01)
+UPDATE questions SET
+    question_detail = 'Indique el número de respuestas válidas, las fechas y los lugares o medios en que aplicó el instrumento, si descartó respuestas incompletas y cómo eligió a los encuestados (al azar, por cuotas, o a quienes respondieron una publicación o un enlace compartido).',
+    validation_detail = 'La respuesta debe indicar el número de respuestas válidas. Si el instrumento se difundió por redes sociales, grupos o entre conocidos, el muestreo es no probabilístico (por conveniencia): la respuesta no debe afirmar que es probabilístico ni que la muestra es representativa.'
+WHERE question_text = '¿Cuántas respuestas válidas obtuvo, y cuándo y dónde aplicó el instrumento?';
+
+-- FODA cruzada y ventaja competitiva (revisión del Word, SP12-12): los cuatro cuadrantes, cada estrategia responde
+-- a su factor, y una ventaja que la competencia también tiene no es difícil de imitar
+UPDATE questions SET validation_detail = 'La respuesta debe proponer al menos una estrategia en cada cuadrante (FO, FA, DO y DA), y cada estrategia debe nombrar el factor interno y el factor externo que cruza. La acción debe responder a ese factor externo: ante el alza del costo de la luz, informar las fechas libres no responde; reducir el consumo o ajustar el precio sí. Si falta un cuadrante o una estrategia no responde a su factor, indique cuál y pida corregirla.'
+WHERE question_text = '¿Qué estrategias surgen al cruzar los factores de la FODA?';
+UPDATE questions SET validation_detail = 'La respuesta debe indicar una ventaja y por qué es difícil de imitar. Evite aceptar afirmaciones genéricas como “mejor calidad” sin sustento. Si en otra respuesta el tesista dijo que la competencia ya tiene ese mismo recurso (por ejemplo, locales o casas propias), no es difícil de imitar: pida que explique qué lo distingue de la competencia.'
+WHERE question_text = '¿Qué ventaja del negocio sería difícil de copiar por la competencia?';
+
+-- Permisos y licencias (revisión del Word, SP12-07 y SP12-08): zonificación, ITSE y permiso sanitario del sector;
+-- la licencia de funcionamiento no se renueva (vigencia indeterminada), el ITSE sí
+UPDATE questions SET question_detail = 'Mencione las licencias, registros, autorizaciones o certificados que necesita el negocio y la entidad que otorga cada uno: la licencia de funcionamiento (municipalidad), que exige que la zonificación del lugar permita la actividad; el certificado de inspección técnica de seguridad en edificaciones (ITSE); y los permisos del sector según lo que haga el negocio (por ejemplo, autorización sanitaria para vender alimentos o para una piscina de uso colectivo, o el registro del ministerio del sector). Si el negocio no necesita alguno, diga por qué.', validation_detail = 'La respuesta debe mencionar los permisos principales con la entidad que los otorga. Si el negocio tiene un local o un inmueble donde atiende al público, debe incluir la licencia de funcionamiento y el certificado ITSE; si trabaja con alimentos, salud o una piscina de uso colectivo, el permiso sanitario. Se acepta que diga que no necesita un permiso si explica por qué. No invente nombres ni números de normas.' WHERE question_text = '¿Qué licencias, registros o permisos necesita para operar?';
+UPDATE questions SET question_detail = 'Para cada permiso, indique sus requisitos principales, su costo, el plazo del trámite y su vigencia, con la fuente (portal o tarifario de la entidad). Señale cuáles debe tener antes de abrir. La licencia de funcionamiento tiene vigencia indeterminada: no se renueva; el certificado ITSE sí tiene vigencia y se renueva. Estos costos se sumarán a los gastos preoperativos.', validation_detail = 'La respuesta debe indicar los requisitos o el costo de al menos un permiso. Los costos y plazos deben tener fuente; sin fuente, se mencionan sin cifras. No acepte que la licencia de funcionamiento se renueve periódicamente: su vigencia es indeterminada (Ley 28976); lo que se renueva es el certificado ITSE.' WHERE question_text = '¿Qué requisitos, costo y plazo tiene cada permiso?';
+UPDATE questions SET validation_detail = 'La respuesta debe mencionar las obligaciones principales. Ninguna obligación legal puede presentarse como opcional. No acepte que la licencia de funcionamiento se renueve periódicamente: su vigencia es indeterminada (Ley 28976); lo que se renueva es el certificado ITSE.' WHERE question_text = '¿Qué obligaciones tributarias y laborales periódicas deberá cumplir?';

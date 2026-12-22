@@ -127,6 +127,11 @@ class ConversationService
                     'question_detail'   => $question->question_detail,
                     'question_example'  => $question->question_example,
                     'validation_detail' => $question->validation_detail,
+                    // Claves de los datos conocidos que llena la pregunta al guardarse
+                    'question_variables' => $question->question_variables,
+                    // Rol en el motor financiero (de qué datos es fuente o qué resultado muestra).
+                    // Inserción masiva: el JSON se escribe tal cual, sin el cast del modelo
+                    'financial_role'    => $question->getRawOriginal('financial_role'),
                     'order_index'       => $question->order_index,
                     'created_at'        => now(),
                     'updated_at'        => now(),
@@ -177,60 +182,176 @@ class ConversationService
         })->values()->toArray();
     }
 
-    public function getHistoryLimit10(int $idConversation): array
+    // Ya no se usa: el contexto de cada pregunta lo arma chapterHistory (resumen de cada respuesta
+    // del capítulo en curso y las 2 últimas completas)
+    // public function getHistoryLimit10(int $idConversation): array
+    // {
+    //      return UserAnswers::where('conversation_id', $idConversation)
+    //             ->orderBy('created_at', 'desc')
+    //             ->limit(5)
+    //             ->get()
+    //             ->filter(function ($row) {
+    //                 return !empty($row->answer_text);
+    //             })
+    //             ->reverse()
+    //             ->map(function ($row) {
+    //                 return [
+    //                     'role' => 'user',
+    //                     'content' => $row->answer_text,
+    //                 ];
+    //             })
+    //             ->values()
+    //             ->toArray();
+    // }
+
+    // Respuestas completas que acompañan a los resúmenes en el contexto del capítulo en curso
+    private const CHAPTER_FULL_ANSWERS = 2;
+
+    public function hasGeneralSummary(int $conversationId): bool
     {
-         return UserAnswers::where('conversation_id', $idConversation)
-                ->orderBy('created_at', 'desc')
-                ->limit(5)
-                ->get()
-                ->filter(function ($row) {
-                    return !empty($row->answer_text);
-                })
-                ->reverse()
-                ->map(function ($row) {
-                    return [
-                        'role' => 'user',
-                        'content' => $row->answer_text,
-                    ];
-                })
-                ->values()
-                ->toArray();
+        $context = ThesisContext::where('conversation_id', $conversationId)->first();
+
+        return trim((string) ($context?->plan_context['resumen_general'] ?? '')) !== '';
     }
 
-    // Historial para redactar: últimas $limit respuestas del capítulo (y del anterior si no tiene resumen)
-    public function chapterHistory(int $conversationId, int $questionId, int $limit = 5): array
+    // Contexto del capítulo en curso, el mismo para redactar, validar, sugerir e Impulsa: el resumen de
+    /**
+     * Todo lo que escribió el estudiante en la conversación (sus mensajes originales, sin la redacción) y el
+     * diagnóstico: el origen válido de las cifras de sus respuestas.
+     */
+    public function studentWritings(int $conversationId): string
     {
-        $question = Question::find($questionId);
-        $node = $question ? PlanNode::find($question->plan_node_id) : null;
+        $messages = DB::table('conversation_messages')->where('conversation_id', $conversationId)->where('role', 'user')
+            ->orderBy('id')->pluck('message_text')
+            ->map(fn ($text) => trim(str_replace(self::LABEL_RESPUESTA, '', (string) $text)))->filter()->all();
+        $context = \App\Models\ThesisContext::where('conversation_id', $conversationId)->first();
+        $diagnostic = app(ThesisContextService::class)->diagnosticText($context);
 
-        if (!$node) {
-            return $this->getHistoryLimit10($conversationId);
+        return trim(implode("\n", [...$messages, $diagnostic]));
+    }
+
+    // cada respuesta anterior del capítulo (desde la primera) y el texto completo de las 2 últimas.
+    // - Siempre va también el diagnóstico (datos base del negocio).
+    // - Si el capítulo anterior aún no tiene su resumen consolidado, sus respuestas también entran.
+    // - Si el capítulo recién empieza, las últimas respuestas del capítulo anterior completan las 2 completas.
+    // Sin $questionId se toma el capítulo de la última respuesta guardada.
+    public function chapterHistory(int $conversationId, ?int $questionId = null): array
+    {
+        $history = [];
+
+        // El diagnóstico va siempre: son los datos base del negocio (quién trabaja, dónde, a quién vende, cómo cobra)
+        // y es corto. El resumen general no siempre conserva esos detalles, y sin ellos la IA vuelve a preguntarlos
+        $diagnostic = app(ThesisContextService::class)->diagnosticText(
+            ThesisContext::where('conversation_id', $conversationId)->first()
+        );
+
+        if ($diagnostic !== '') {
+            $history[] = ['role' => 'user', 'content' => $diagnostic];
         }
 
-        $chapter = $node;
+        [$scope, $previous] = $this->chapterScope($conversationId, $questionId);
+
+        $answersIn = fn (?array $questionIds) => UserAnswers::where('conversation_id', $conversationId)
+            ->when($questionIds !== null, fn ($query) => $query->whereIn('question_id', $questionIds))
+            ->when($questionId, fn ($query) => $query->where('question_id', '!=', $questionId))
+            ->whereNotNull('answer_text')
+            ->where('answer_text', '!=', '')
+            ->orderBy('created_at')
+            ->orderBy('id')
+            ->get(['question_id', 'answer_text', 'answer_summary']);
+
+        $answers = $answersIn($scope);
+        $older = $answers->slice(0, max(0, $answers->count() - self::CHAPTER_FULL_ANSWERS));
+        $recent = $answers->slice($older->count())->values();
+
+        // Inicio de capítulo: las últimas del capítulo anterior completan las respuestas completas
+        if ($recent->count() < self::CHAPTER_FULL_ANSWERS && $previous) {
+            $recent = $answersIn($previous)->slice(-(self::CHAPTER_FULL_ANSWERS - $recent->count()))->values()->concat($recent);
+        }
+
+        // Lo que escribió el estudiante en cada pregunta (su último mensaje): la IA trabaja sobre lo que él dijo, no sobre
+        // redacciones o resúmenes que ya lo reinterpretaron (así no se arrastran exageraciones ni datos cambiados de una
+        // respuesta a otra). Las respuestas que calcula el sistema van con su texto, que sale del cálculo
+        $originals = $this->studentOriginals($conversationId, [...$older->pluck('question_id'), ...$recent->pluck('question_id')]);
+        $textOf = fn ($row, bool $summary) => isset($originals[$row->question_id])
+            ? 'Lo que escribió el estudiante: ' . $originals[$row->question_id]
+            : ($summary && trim((string) $row->answer_summary) !== '' ? $row->answer_summary : $row->answer_text);
+
+        if ($older->isNotEmpty()) {
+            $questions = Question::whereIn('id', $older->pluck('question_id'))->pluck('question_text', 'id');
+
+            // Una respuesta sin resumen (aún no se generó o no conservó sus cifras) va completa
+            $lines = $older->map(fn ($row) => '- ' . ($questions[$row->question_id] ?? 'Pregunta') . ': ' . $textOf($row, true));
+
+            $history[] = [
+                'role' => 'user',
+                'content' => "RESPUESTAS ANTERIORES DEL CAPÍTULO EN CURSO (en orden):\n" . $lines->implode("\n"),
+            ];
+        }
+
+        foreach ($recent as $row) {
+            $history[] = ['role' => 'user', 'content' => $textOf($row, false)];
+        }
+
+        return $history;
+    }
+
+    /**
+     * Último texto que escribió el estudiante en cada pregunta (sin la etiqueta), solo en las preguntas que no calcula el
+     * sistema. [question_id => texto]
+     */
+    public function studentOriginals(int $conversationId, array $questionIds): array
+    {
+        $questionIds = array_values(array_unique(array_filter(array_map('intval', $questionIds))));
+        if (!$questionIds) {
+            return [];
+        }
+        $calculated = Question::whereIn('id', $questionIds)->get(['id', 'financial_role'])
+            ->filter(fn ($q) => !empty($q->financial_role['calcula']))->pluck('id')->all();
+
+        return DB::table('conversation_messages')->where('conversation_id', $conversationId)->where('role', 'user')
+            ->whereIn('question_id', array_diff($questionIds, $calculated))
+            ->orderBy('id')->get(['question_id', 'message_text'])
+            ->mapWithKeys(fn ($m) => [(int) $m->question_id => trim(str_replace(self::LABEL_RESPUESTA, '', (string) $m->message_text))])
+            ->filter(fn ($text) => $text !== '')
+            ->all();
+    }
+
+    // El mismo contexto como texto (para los prompts que lo reciben en un solo bloque)
+    public function chapterHistoryText(int $conversationId, ?int $questionId = null): string
+    {
+        return implode("\n\n", array_column($this->chapterHistory($conversationId, $questionId), 'content'));
+    }
+
+    // [preguntas del capítulo en curso (null = todas), preguntas del capítulo anterior para completar
+    // el inicio de capítulo (null si no aplica)]. Si el capítulo anterior no tiene su resumen consolidado,
+    // sus preguntas pasan al alcance del capítulo en curso
+    private function chapterScope(int $conversationId, ?int $questionId): array
+    {
+        $questionId ??= UserAnswers::where('conversation_id', $conversationId)
+            ->whereNotNull('answer_text')
+            ->where('answer_text', '!=', '')
+            ->orderBy('created_at', 'desc')
+            ->orderBy('id', 'desc')
+            ->value('question_id');
+
+        $question = $questionId ? Question::find($questionId) : null;
+        $chapter = $question ? PlanNode::find($question->plan_node_id) : null;
+
+        if (!$chapter || !$chapter->user_plan_id) {
+            return [null, null];
+        }
+
         while ($chapter->parent_id !== null && ($parent = PlanNode::find($chapter->parent_id))) {
             $chapter = $parent;
         }
 
-        $answersOf = function (int $chapterId) use ($conversationId, $questionId, $limit, $chapter): array {
-            $questionIds = Question::whereIn('plan_node_id', $this->subtreeNodeIds($chapter->user_plan_id, $chapterId))->pluck('id');
+        $questionsOf = fn (int $chapterId) => Question::whereIn('plan_node_id', $this->subtreeNodeIds($chapter->user_plan_id, $chapterId))
+            ->pluck('id')
+            ->all();
 
-            return UserAnswers::where('conversation_id', $conversationId)
-                ->whereIn('question_id', $questionIds)
-                ->where('question_id', '!=', $questionId)
-                ->whereNotNull('answer_text')
-                ->where('answer_text', '!=', '')
-                ->orderBy('created_at', 'desc')
-                ->orderBy('id', 'desc')
-                ->limit($limit)
-                ->get()
-                ->reverse()
-                ->map(fn ($row) => ['role' => 'user', 'content' => $row->answer_text])
-                ->values()
-                ->toArray();
-        };
-
-        $history = $answersOf($chapter->id);
+        $scope = $questionsOf($chapter->id);
+        $previous = null;
 
         if ((int) $chapter->execution_phase === 1) {
             $roots = PlanNode::where('user_plan_id', $chapter->user_plan_id)
@@ -244,15 +365,159 @@ class ConversationService
 
             // El capítulo anterior es el cap_{$index} del resumen
             if ($index !== false && $index > 0) {
+                $previousIds = $questionsOf($roots[$index - 1]);
                 $planContext = ThesisContext::where('conversation_id', $conversationId)->first()?->plan_context ?? [];
 
                 if (trim((string) ($planContext['cap_' . $index] ?? '')) === '') {
-                    $history = array_merge($answersOf($roots[$index - 1]), $history);
+                    $scope = array_merge($previousIds, $scope);
+                } else {
+                    $previous = $previousIds;
                 }
             }
         }
 
-        return $history;
+        return [$scope, $previous];
+    }
+
+    // Fase 2: respuestas completas de los nodos clave del plan (objetivos y resultados que el resumen
+    // general puede haber abreviado) y de las secciones de cierre ya redactadas
+    public function phase2Context(int $conversationId, int $userPlanId, array $keyTitles, int $excludeQuestionId): string
+    {
+        $answersOf = function ($nodes) use ($conversationId, $excludeQuestionId): array {
+            $questions = Question::whereIn('plan_node_id', $nodes->pluck('id'))
+                ->where('id', '!=', $excludeQuestionId)
+                ->orderBy('order_index')
+                ->orderBy('id')
+                ->get(['id', 'plan_node_id', 'question_text']);
+
+            $answers = UserAnswers::where('conversation_id', $conversationId)
+                ->whereIn('question_id', $questions->pluck('id'))
+                ->whereNotNull('answer_text')
+                ->where('answer_text', '!=', '')
+                ->pluck('answer_text', 'question_id');
+
+            $lines = [];
+            foreach ($nodes as $node) {
+                foreach ($questions->where('plan_node_id', $node->id) as $question) {
+                    if (isset($answers[$question->id])) {
+                        $lines[] = trim("{$node->codigo} {$node->titulo}") . " — {$question->question_text}\n{$answers[$question->id]}";
+                    }
+                }
+            }
+
+            return $lines;
+        };
+
+        // Por título (sin distinguir mayúsculas ni el punto final): los códigos del plan del usuario se renumeran
+        $normalize = fn ($title) => mb_strtolower(rtrim(trim((string) $title), '.'));
+        $wanted = array_map($normalize, $keyTitles);
+        $keyAnswers = $answersOf(
+            PlanNode::where('user_plan_id', $userPlanId)->where('execution_phase', 1)->orderBy('id')->get(['id', 'codigo', 'titulo'])
+                ->filter(fn ($node) => in_array($normalize($node->titulo), $wanted, true))
+        );
+        $closingAnswers = $answersOf(
+            PlanNode::where('user_plan_id', $userPlanId)->where('execution_phase', 2)->orderBy('id')->get(['id', 'codigo', 'titulo'])
+        );
+
+        $blocks = [];
+        if ($keyAnswers) {
+            $blocks[] = "RESULTADOS CLAVE DEL PLAN (respuestas completas):\n\n" . implode("\n\n", $keyAnswers);
+        }
+        if ($closingAnswers) {
+            $blocks[] = "SECCIONES DE CIERRE YA REDACTADAS:\n\n" . implode("\n\n", $closingAnswers);
+        }
+
+        return implode("\n\n", $blocks);
+    }
+
+    // Después de guardar una respuesta: su resumen (contexto del capítulo) y las variables que llena en los datos
+    // conocidos. Se procesan después de responder al estudiante, para que guardar no tarde más
+    private function queueAnswerProcessing(int $conversationId, int $questionId): void
+    {
+        // Datos de mercado y operaciones: se extraen antes de responder, porque la pregunta calculada que sigue
+        // (muestra, mercado, demanda, capacidad) los necesita en cuanto el estudiante avanza
+        $extracts = (array) (Question::find($questionId)?->financial_role['extrae'] ?? []);
+        $marketKeys = array_map(fn ($key) => 'parametro:' . $key, \App\Services\Finance\MarketResultsService::PARAMETROS);
+        $extractNow = (bool) array_intersect($extracts, [...$marketKeys, 'factor']);
+        if ($extractNow) {
+            app(\App\Services\Finance\FinancialExtractionService::class)->extractFromAnswer($conversationId, $questionId);
+        }
+
+        dispatch(function () use ($conversationId, $questionId, $extractNow) {
+            $service = app(ConversationService::class);
+            $service->registerAnswerVariables($conversationId, $questionId);
+            $service->summarizeAnswer($conversationId, $questionId);
+            // Motor financiero: si la pregunta aporta datos financieros, sus cifras pasan a la tabla
+            if (!$extractNow) {
+                app(\App\Services\Finance\FinancialExtractionService::class)->extractFromAnswer($conversationId, $questionId);
+            }
+            // Tablas de plantilla del apartado (FODA cruzada): se rearman con las respuestas actuales
+            app(\App\Services\TableTemplateService::class)->refreshForNode($conversationId, $questionId);
+            // Si con esta respuesta el capítulo quedó completo (o cambió uno ya completo), se revisa
+            app(ChapterReviewService::class)->reviewIfComplete($conversationId, $questionId);
+        })->afterResponse();
+    }
+
+    // Variables de la pregunta (question_variables): su respuesta aprobada actualiza los datos conocidos
+    public function registerAnswerVariables(int $conversationId, int $questionId): void
+    {
+        try {
+            $question = Question::find($questionId);
+            $keys = json_decode((string) $question?->question_variables, true);
+
+            if (!is_array($keys) || empty($keys)) {
+                return;
+            }
+
+            $answer = (string) UserAnswers::where('conversation_id', $conversationId)->where('question_id', $questionId)->value('answer_text');
+            $context = ThesisContext::where('conversation_id', $conversationId)->first();
+
+            if (!$context || trim($answer) === '') {
+                return;
+            }
+
+            app(ThesisContextService::class)->knownDataFromAnswer(
+                $context,
+                app(\App\Services\Prompts\PlanPromptResolver::class)->forConversation($conversationId),
+                $keys,
+                (string) $question->question_text,
+                $answer,
+                $questionId
+            );
+        } catch (\Throwable $e) {
+            \Log::warning('No se pudieron registrar las variables de la respuesta: ' . $e->getMessage());
+        }
+    }
+
+    // Resumen de una respuesta, para el contexto del capítulo en curso (chapterHistory). Se descarta si
+    // pierde alguna cifra de la respuesta: en ese caso el contexto usa el texto completo
+    public function summarizeAnswer(int $conversationId, int $questionId): void
+    {
+        try {
+            $answer = UserAnswers::where('conversation_id', $conversationId)->where('question_id', $questionId)->first();
+            $text = trim((string) $answer?->answer_text);
+
+            if ($text === '') {
+                return;
+            }
+
+            $plan = app(\App\Services\Prompts\PlanPromptResolver::class)->forConversation($conversationId);
+            $result = app(OpenAIService::class)->json(
+                app(PromptService::class)->promptAnswerSummary($plan, (string) Question::find($questionId)?->question_text, $text)
+            );
+            $summary = trim((string) ($result['resumen'] ?? ''));
+            $missing = $summary === '' ? [] : app(CalculationService::class)->missingFigures($text, $summary);
+
+            if ($summary === '' || !empty($missing)) {
+                \Log::info('RESUMEN DE RESPUESTA DESCARTADO', ['question_id' => $questionId, 'cifras_omitidas' => $missing]);
+                return;
+            }
+
+            // Solo si la respuesta no cambió mientras se generaba el resumen
+            UserAnswers::where('id', $answer->id)->where('answer_text', $answer->answer_text)->update(['answer_summary' => $summary]);
+        } catch (\Throwable $e) {
+            \Log::warning('No se pudo resumir la respuesta: ' . $e->getMessage());
+        }
     }
 
    public function getHistorysentens(int $idConversation): array
@@ -342,6 +607,7 @@ class ConversationService
             [
                 'user_id' => auth()->id(),
                 'answer_text' => $reply,
+                'answer_summary' => null,
             ]
         );
 
@@ -349,6 +615,8 @@ class ConversationService
 
         // Dispara la consolidación si esta respuesta automática completa el capítulo
         $this->checkAndConsolidateChapter($conversationId, $questionId);
+
+        $this->queueAnswerProcessing((int) $conversationId, (int) $questionId);
     }
 
     public function saveUserAnswer(
@@ -357,6 +625,11 @@ class ConversationService
         array $metadata = [],
         array $references = []
     ) {
+
+        // Mientras una modificación actualiza el plan, no se guardan otras respuestas (evita brechas)
+        if (\App\Models\AnswerModification::inProgress((int) ($data['idConversation'] ?? 0))) {
+            throw new \DomainException('Se está actualizando tu plan por una modificación. Espera a que termine.');
+        }
 
         // Del Excel solo se usa la primera hoja: con varias, la tabla podría no ser la esperada
         foreach ($files as $file) {
@@ -392,6 +665,7 @@ class ConversationService
                     'user_id' => auth()->id(),
                     // 'section_id' => $sectionId,
                     'answer_text' => $reply,
+                    'answer_summary' => null,
                 ]
             );
 
@@ -557,6 +831,9 @@ class ConversationService
                 ]);
             }
 
+            // GRÁFICO DEL MOTOR FINANCIERO: el mismo de "Datos financieros", como figura de la respuesta
+            $this->saveFinancialChart($userAnswer->id, $data);
+
             /**
              * ============================================
              * GUARDAR REFERENCIAS (solo las que siguen citadas en el texto final)
@@ -576,6 +853,8 @@ class ConversationService
 
             DB::commit();
 
+            $this->queueAnswerProcessing((int) $conversationId, (int) $questionId);
+
             return [
                 'success' => true,
                 'answer_id' => $userAnswer->id
@@ -594,6 +873,58 @@ class ConversationService
         }
     }
 
+    public const FINANCIAL_CHART_NAME = 'grafico_financiero.png';
+
+    /**
+     * Guarda el gráfico del motor financiero (PNG en base64 que dibujó el navegador) como figura de la respuesta.
+     * Solo actúa si el guardado trae el campo (respuesta de una pregunta calculada): reemplaza el gráfico anterior,
+     * o lo quita si llega vacío (el estudiante no quiso incluirlo).
+     */
+    public function saveFinancialChart(int $answerId, array $data): void
+    {
+        if (!array_key_exists('chart_image', $data)) {
+            return;
+        }
+
+        $previous = DB::table('answer_files')
+            ->where('answer_id', $answerId)
+            ->where('original_name', self::FINANCIAL_CHART_NAME)
+            ->get();
+
+        foreach ($previous as $file) {
+            Storage::disk('public')->delete($file->file_path);
+        }
+        DB::table('answer_files')->whereIn('id', $previous->pluck('id'))->delete();
+
+        $image = (string) ($data['chart_image'] ?? '');
+        if (!preg_match('#^data:image/png;base64,(.+)$#s', $image, $match)) {
+            return;
+        }
+
+        $bytes = base64_decode($match[1], true);
+        $info = $bytes ? @getimagesizefromstring($bytes) : false;
+        if (!$info || ($info['mime'] ?? '') !== 'image/png') {
+            \Log::warning('Gráfico financiero no válido', ['answer_id' => $answerId]);
+
+            return;
+        }
+
+        $path = "answers/{$answerId}/grafico_financiero_" . now()->format('YmdHisv') . '.png';
+        Storage::disk('public')->put($path, $bytes);
+
+        DB::table('answer_files')->insert([
+            'answer_id' => $answerId,
+            'file_type' => 'image',
+            'file_path' => $path,
+            'original_name' => self::FINANCIAL_CHART_NAME,
+            'mime_type' => 'image/png',
+            'size' => strlen($bytes),
+            'description' => trim((string) ($data['chart_title'] ?? '')) ?: 'Gráfico financiero',
+            'fuente' => trim((string) ($data['chart_note'] ?? '')) ?: 'Elaboración propia con base en los datos financieros del plan.',
+            'created_at' => now(),
+        ]);
+    }
+
     public function sectionCompleted( $sectionId, $conversationId){
 
         $questionIds = Question::where('section_id', $sectionId)->pluck('id');
@@ -608,7 +939,7 @@ class ConversationService
 
     }
 
-    private function checkAndConsolidateChapter(int $conversationId, int $questionId): void
+    public function checkAndConsolidateChapter(int $conversationId, int $questionId): void
     {
         try {
             $question = Question::find($questionId);
@@ -661,12 +992,16 @@ class ConversationService
             $index = array_search($chapterNode->id, $rootNodes);
             $numeroCapitulo = ($index !== false) ? ($index + 1) : 1;
 
+                // Cada respuesta va con lo que escribió el estudiante: el resumen toma de ahí los datos y la medida
+                // de cada afirmación, y de la redacción solo el contexto (las respuestas calculadas no tienen original)
+                $originals = $this->studentOriginals($conversationId, $answeredList->pluck('question_id')->all());
                 $qaData = [];
                 foreach ($chapterQuestions as $q) {
                     $ans = $answeredList->firstWhere('question_id', $q->id);
                     if ($ans) {
                         $qaData[] = [
                             'pregunta' => $q->question_text,
+                            'estudiante' => $originals[$q->id] ?? null,
                             'respuesta' => $ans->answer_text,
                         ];
                     }
@@ -879,8 +1214,71 @@ class ConversationService
     }
 
     // Guarda la modificación; si es de fondo, borra lo posterior, actualiza los datos conocidos y el resumen
+    /**
+     * Texto de una respuesta modificada, en lenguaje académico. En "Modificar respuesta" el estudiante suele editar la
+     * redacción guardada; si en cambio escribe en sus palabras, en primera persona ("mis amigos me piden…", "la encuesta
+     * que hice…"), se redacta como una respuesta normal: mismas cifras y datos, nada agregado. Si la redacción cambia o
+     * agrega una cifra, o falla, se guarda el texto tal como lo escribió.
+     */
+    public function academicText(int $conversationId, int $questionId, string $text): string
+    {
+        $plain = mb_strtolower(\Illuminate\Support\Str::ascii($text));
+        if (!preg_match('/\b(yo|mi|mis|me|nosotros|nuestro|nuestra|nuestros|nuestras|tengo|pongo|quiero|pienso|creo|cobro|cobrare|hice|hare|pedire|vendere|compro|comprare|pago|pagare|contratare|atiendo)\b/u', $plain)) {
+            return $text;
+        }
+        $question = $questionId > 0 ? Question::find($questionId) : null;
+        $prompt = <<<PROMPT
+Redacta en lenguaje académico, en tercera persona, la respuesta del autor de un plan de negocio de tesis a esta pregunta.
+
+PREGUNTA: {$question?->question_text}
+INDICACIÓN: {$question?->question_detail}
+
+TEXTO DEL AUTOR:
+{$text}
+
+REGLAS:
+- Conserva exactamente todas las cifras, con su unidad, y todos los datos, nombres y condiciones del texto.
+- No agregues información, causas, beneficios, promesas, conclusiones ni cifras que el texto no tenga. No escribas lo que no se dijo ("no se especifica…").
+- No menciones al autor, al tesista ni al estudiante: el texto es la tesis misma.
+- Sigue el formato de la INDICACIÓN si lo tiene; si no, entre 30 y 200 palabras, sin alargar.
+
+Responde solo con este JSON: {"resp": "..."}
+PROMPT;
+        try {
+            $result = app(OpenAIService::class)->json($prompt, ['model' => config('services.openai.generation_model'), 'temperature' => 0]);
+            $redacted = trim((string) ($result['resp'] ?? ''));
+        } catch (\Throwable $e) {
+            \Log::warning('Modificar respuesta: no se pudo redactar el texto: ' . $e->getMessage());
+
+            return $text;
+        }
+        $calculator = app(CalculationService::class);
+        $origins = $calculator->originsText($text, (string) $question?->question_text);
+        if ($redacted === '' || $calculator->missingFigures($text, $redacted) || $calculator->untracedFigures($redacted, $origins)) {
+            \Log::info('Modificar respuesta: la redacción cambiaba cifras, se guarda el texto del estudiante', ['question_id' => $questionId]);
+
+            return $text;
+        }
+        // Si la redacción afirma más de lo que dijo el estudiante ("garantiza", "inexistencia de…"), vale más su texto
+        try {
+            $writings = $this->studentWritings($conversationId) . "\n" . $text;
+        } catch (\Throwable $e) {
+            $writings = $text;
+        }
+        if ($calculator->exaggerations($redacted, $writings) || $calculator->periodMismatches($redacted, $text)) {
+            \Log::info('Modificar respuesta: la redacción exageraba, se guarda el texto del estudiante', ['question_id' => $questionId]);
+
+            return $text;
+        }
+
+        return $calculator->withoutMissingInfoSentences($redacted) ?? $redacted;
+    }
+
     public function applyModification(Conversation $conversation, int $questionId, string $text, bool $deep): array
     {
+        // Lo que se guarda como respuesta va redactado; lo que escribió el estudiante queda en su mensaje (de ahí se
+        // leen las cifras)
+        $stored = $this->academicText($conversation->id, $questionId, $text);
         $ordered = $this->orderedQuestions($conversation->user_plan_id, 1);
         $index = $this->questionStartIndex($ordered, $questionId);
 
@@ -894,7 +1292,7 @@ class ConversationService
 
         $deleted = 0;
 
-        DB::transaction(function () use ($conversation, $questionId, $text, $deep, $ordered, $index, $answer, &$deleted) {
+        DB::transaction(function () use ($conversation, $questionId, $text, $stored, $deep, $ordered, $index, $answer, &$deleted) {
 
             if ($deep) {
                 $after = array_slice($ordered, $index + 1);
@@ -920,11 +1318,22 @@ class ConversationService
                 );
             }
 
-            $answer->answer_text = $text;
+            $answer->answer_text = $stored;
+            $answer->answer_summary = null;
             $answer->save();
 
+            // El texto nuevo queda como lo último que escribió el estudiante: de él se extraen las cifras
+            DB::table('conversation_messages')->insert([
+                'conversation_id' => $conversation->id,
+                'question_id' => $questionId,
+                'role' => 'user',
+                'message_text' => self::LABEL_RESPUESTA . "\n" . $text,
+                'image_ia_count' => 0,
+                'created_at' => now(),
+            ]);
+
             // Una cita que se borró del texto ya no debe figurar en las referencias
-            app(ReferenceService::class)->pruneUncited($conversation->id, $answer->id, $text);
+            app(ReferenceService::class)->pruneUncited($conversation->id, $answer->id, $stored);
         });
 
         if ($deep) {
@@ -942,6 +1351,8 @@ class ConversationService
             // Si el capítulo sigue completo (la pregunta modificada era la última), se resume de nuevo
             $this->checkAndConsolidateChapter($conversation->id, $questionId);
         }
+
+        $this->queueAnswerProcessing($conversation->id, $questionId);
 
         return ['deep' => $deep, 'deleted_answers_count' => $deleted];
     }
@@ -993,6 +1404,34 @@ class ConversationService
     }
 
     // Elimina las respuestas de esas preguntas con sus archivos, tablas, referencias y mensajes de la bitácora
+    /**
+     * Datos financieros que salieron de esas respuestas: se borran con ellas (sus ventas y costos por producto
+     * caen en cascada). Si ya no queda ninguna cifra de una respuesta, también se borran los supuestos que se
+     * agregaron en la ventana, para empezar de cero. La confirmación anterior deja de valer.
+     */
+    private function deleteFinancialDataOf(int $conversationId, array $questionIds): void
+    {
+        $deleted = \App\Models\FinancialData::where('conversation_id', $conversationId)
+            ->whereIn('question_id', $questionIds)
+            ->delete();
+
+        if (!$deleted) {
+            return;
+        }
+
+        if (!\App\Models\FinancialData::where('conversation_id', $conversationId)->whereNotNull('question_id')->exists()) {
+            \App\Models\FinancialData::where('conversation_id', $conversationId)->delete();
+        }
+
+        $context = ThesisContext::where('conversation_id', $conversationId)->first();
+        if ($context && isset(($context->plan_context ?? [])['finanzas'])) {
+            $planContext = $context->plan_context;
+            unset($planContext['finanzas']);
+            $context->plan_context = $planContext;
+            $context->save();
+        }
+    }
+
     private function deleteAnswersOf(int $conversationId, array $questionIds): void
     {
         if (empty($questionIds)) {
@@ -1021,6 +1460,8 @@ class ConversationService
             // Referencias que ya no cita ninguna respuesta
             app(ReferenceService::class)->deleteOrphans((int) $conversationId);
         }
+
+        $this->deleteFinancialDataOf($conversationId, $questionIds);
 
         // Eliminar historial de mensajes IA de esas preguntas
         DB::table('conversation_messages')

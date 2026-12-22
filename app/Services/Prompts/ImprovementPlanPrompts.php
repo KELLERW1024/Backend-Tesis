@@ -145,9 +145,9 @@ CONTROL DE REDUNDANCIA:
 - Antes de desarrollar la respuesta, identifica qué información ya fue expresada dentro de la propia respuesta y evita repetirla.
 - Cada párrafo debe cumplir una función diferente dentro de la respuesta.
 - No repitas la descripción de la empresa, del área o proceso, del problema, de sus causas o de los indicadores previamente explicados, salvo que sea necesario para desarrollar un aspecto diferente.
-- Cuando una información ya haya sido presentada, desarrolla sus implicancias, su relación con la pregunta, sus causas o sus consecuencias en lugar de volver a describirla.
+- Cuando una información ya haya sido presentada, relaciónala con la pregunta en lugar de volver a describirla, sin agregarle causas ni consecuencias que el tesista no planteó.
 - No utilices sinónimos para repetir una misma idea.
-- La extensión de la respuesta debe estar determinada por la cantidad y complejidad de la información necesaria para responder la pregunta, no por la necesidad de alcanzar una determinada longitud.
+- Extensión: la que necesite la pregunta, entre 30 y 250 palabras; no alargues para llegar a un mínimo. Un enunciado (visión, misión, un valor, un objetivo, un bloque del modelo Canvas) va breve, entre 30 y 70 palabras: se enuncia, no se explica, y no repite lo que ya dicen otros bloques o respuestas. Una explicación o un análisis (el problema, la oportunidad, los factores del entorno, los resultados) va entre 60 y 250 palabras (uno a tres párrafos); si el tesista dio una o dos frases, entre 60 y 120 palabras, sin agregar contenido para alargarla. Solo si la pregunta pide un cálculo, una tabla o un análisis con varios elementos, hasta 350 palabras.
 
 
 REGLAS SOBRE LA INFORMACIÓN DEL TESISTA:
@@ -156,6 +156,9 @@ REGLAS SOBRE LA INFORMACIÓN DEL TESISTA:
 - No inventes datos, indicadores, mediciones, resultados, estadísticas, metodologías o conclusiones.
 - No cambies la intención original de la respuesta.
 - No conviertas instrucciones del tesista en hechos académicos.
+- Redacción fiel, idea por idea: cada idea del tesista va en la respuesta, en el mismo orden y con la misma medida. Mejora la forma (tercera persona, lenguaje académico, conectores), no el contenido.
+- No agregues causas, beneficios, tendencias, promesas ni conclusiones que el tesista no escribió. Si la respuesta queda corta con sus ideas, queda corta.
+- Mantén la intensidad de sus afirmaciones: "a veces se retrasa" no es "retrasos constantes"; "busca reducir" no es "garantiza eliminar"; "algunos clientes se quejan" no es "una insatisfacción generalizada".
 TEXT;
     }
 
@@ -240,7 +243,7 @@ TEXT;
             'alcance_estudio'           => ['label' => 'Alcance', 'description' => 'Sede, área, proceso y periodo que abarca el estudio.'],
             'problema_central'          => ['label' => 'Problema', 'description' => 'Situación que preocupa y que se quiere resolver.'],
             'consecuencias_visibles'    => ['label' => 'Consecuencias', 'description' => 'Efectos visibles que produce el problema.'],
-            'causas_principales'        => ['label' => 'Causas', 'description' => 'Causas del problema que identificó el usuario.'],
+            'causas_principales'        => ['label' => 'Causas', 'description' => 'Causas del problema; al priorizarlas, las causas prioritarias que atenderá la propuesta.'],
             'evidencias_disponibles'    => ['label' => 'Evidencias', 'description' => 'Registros, reportes o datos con los que cuenta la empresa.'],
             'indicador_linea_base'      => ['label' => 'Línea base', 'description' => 'Indicador del problema y su valor actual, antes de la mejora.', 'glosario' => true],
             'meta_de_mejora'            => ['label' => 'Meta', 'description' => 'Valor que se espera que alcance el indicador con la mejora; se compara con la línea base.', 'glosario' => true],
@@ -249,6 +252,11 @@ TEXT;
             'costo_actual_del_problema' => ['label' => 'Costo del problema', 'description' => 'Cuánto le cuesta hoy el problema a la empresa en un periodo.', 'glosario' => true],
             'inversion_de_la_mejora'    => ['label' => 'Inversión', 'description' => 'Costo de implementar la mejora (se paga una vez o durante la implementación).', 'glosario' => true],
             'beneficio_esperado'        => ['label' => 'Beneficio', 'description' => 'Ahorro o ganancia que se espera con la mejora en un periodo; no es el costo actual del problema.', 'glosario' => true],
+
+            // Datos que otro capítulo necesita con su valor exacto (su pregunta dueña indica la clave en question_variables)
+            'datos_del_proceso'         => ['label' => 'Datos del proceso', 'description' => 'Producción, tiempos y tasas de error del proceso, con su periodo y su fuente.'],
+            'costos_recurrentes'        => ['label' => 'Costos recurrentes', 'description' => 'Costos que se repiten mientras funciona la mejora (por mes o por año) y la contingencia para imprevistos.', 'glosario' => true],
+            'tasa_descuento'            => ['label' => 'Tasa de descuento', 'description' => 'Tasa con la que se descuentan los flujos de la mejora y horizonte de evaluación.', 'glosario' => true],
         ];
     }
 
@@ -258,15 +266,98 @@ TEXT;
     }
 
     // Nodos obligatorios del plan de mejora
-    public function mandatoryCodes(): array
+    // Preguntas de hechos (evidencias, datos externos, resultados medidos y cotizaciones): nunca se sugieren
+    public function factQuestions(): array
     {
         return [
-            '2', '2.3',
-            '3', '3.3', '3.4', '3.5', '3.6', '3.7', '3.8', '3.13', '3.14',
-            '4', '4.2', '4.4', '4.7', '4.10',
-            '5', '5.2', '5.3', '5.4', '5.5', '5.6',
-            '6', '6.*',
-            '7', '7.2', '7.3', '7.11',
+            '¿Qué evidencia tiene de esa situación?',
+            '¿Qué hitos de su trayectoria se relacionan con la situación actual?',
+            '¿Cómo genera sus ingresos y quiénes son sus proveedores principales?',
+            '¿Cuáles son la misión, la visión y los valores de la empresa?',
+            '¿Cómo está organizada la empresa?',
+            '¿Quiénes participan en el área o proceso que se mejorará y qué funciones cumplen?',
+            '¿Qué conceptos y herramientas de mejora sustentan el estudio?',
+            '¿Qué estudios anteriores abordaron un problema similar?',
+            '¿Qué factores externos influyen en el problema o en la mejora?',
+            '¿Con qué empresas o referentes compara el desempeño de la empresa y en qué indicadores?',
+            '¿Qué buenas prácticas de esos referentes podría adaptar la empresa?',
+            '¿Qué causas posibles identifica en cada categoría del diagrama?',
+            '¿Qué resultados económicos muestran el efecto del problema?',
+            '¿Qué muestran los reclamos, la satisfacción o la retención de los clientes?',
+            '¿Cómo funciona hoy el proceso y dónde se presentan los errores, demoras o cuellos de botella?',
+            '¿Qué tiempos, volúmenes y tasas de error tiene el proceso?',
+            '¿Con qué personas, competencias, tecnología e infraestructura cuenta el área?',
+            '¿Cuál es el valor actual de cada indicador y de qué periodo proviene?',
+            '¿Cuántas veces ocurrió cada tipo de defecto o problema en el periodo analizado?',
+            '¿Qué evidencia respalda cada causa?',
+            '¿Qué inversión requiere la mejora y cuánto cuesta cada elemento?',
+            '¿Qué costos recurrentes y qué contingencia tendrá la mejora?',
+            // Cálculos que reúnen muchos datos: los hace el generador al validar
+            '¿Cuánto le cuesta hoy el problema a la empresa?',
+            '¿Qué flujo incremental tendrá la mejora en cada periodo?',
+            '¿Qué relación beneficio-costo, retorno sobre la inversión y periodo de recuperación tiene la mejora?',
+            '¿Qué conclusión de viabilidad obtiene?',
+            // Decisiones financieras y de análisis del estudiante
+            '¿Qué tasa de descuento y qué horizonte usará para evaluar la mejora?',
+            '¿Qué supuestos tendrá cada escenario y cuál es la variable crítica?',
+            '¿Qué riesgos podrían impedir que la mejora logre sus metas?',
+            '¿Qué acciones de prevención y contingencia aplicará y quién será responsable?',
+            '¿Qué resultados obtuvo el piloto y qué ajustes hará?',
+            '¿Cómo cambiaron los indicadores antes y después de la mejora?',
+            '¿Qué beneficios reales se obtuvieron y qué lecciones deja la mejora?',
+        ];
+    }
+
+    public function mandatoryCodes(): array
+    {
+        // Base de cualquier plan de mejora (40 apartados con preguntas): la cadena problema → causas →
+        // propuesta → evaluación → control. Quedan opcionales (14), con su criterio en optionalNodeCriteria,
+        // los que dependen del tipo de mejora o de lo que pida la universidad: marco conceptual, partes
+        // interesadas, instrumentos, benchmarking, cinco porqués, Pareto, árbol del problema, componentes
+        // tecnológico y comercial, VAN y TIR, escenarios, capacitación, piloto y evaluación de resultados
+        return [
+            '1', '1.1', '1.2', '1.3', '1.4', '1.5',
+            '2', '2.1', '2.2', '2.3', '2.4', '2.5',
+            '3', '3.1', '3.3', '3.5', '3.5.*', '3.6', '3.7',
+            '4', '4.1', '4.2', '4.3', '4.4', '4.8',
+            '5', '5.1', '5.2', '5.3', '5.4', '5.5', '5.5.1', '5.6',
+            '6', '6.1', '6.2', '6.3', '6.4', '6.5', '6.8',
+            '7', '7.1', '7.2', '7.4', '7.6', '7.8',
+        ];
+    }
+
+    // Opcionales del plan de mejora: título => cuándo aplica (la IA que arma la estructura los incluye
+    // solo si el diagnóstico cumple la condición)
+    public function optionalNodeCriteria(): array
+    {
+        $asked = 'la universidad o el asesor lo pidió';
+
+        return [
+            'Marco conceptual' => 'la universidad o el asesor pidió un marco conceptual o teórico',
+            'Partes interesadas' => 'la mejora involucra a grupos externos (proveedores, clientes institucionales, comunidad o entidades del Estado), o ' . $asked,
+            'Instrumentos y validación' => 'el diagnóstico usará encuestas, entrevistas, fichas de observación u otro instrumento propio',
+            'Benchmarking y competencia' => 'la organización compite en un mercado con otras empresas (por lo general no aplica a entidades públicas)',
+            'Cinco porqués' => $asked,
+            'Análisis de Pareto' => 'se tienen datos de frecuencia o de costo por tipo de problema, defecto o reclamo',
+            'Árbol del problema' => $asked,
+            'Componente tecnológico' => 'la mejora usa o implementa una herramienta, sistema, software o equipo',
+            'Componente comercial o de clientes' => 'la mejora cambia la oferta, los canales de venta o la atención a los clientes',
+            'VAN y TIR' => 'la inversión o los beneficios de la mejora abarcan varios años',
+            'Escenarios' => 'la inversión de la mejora es significativa para la organización, o ' . $asked,
+            'Capacitación y desarrollo del personal' => 'el problema involucra la forma en que el personal realiza sus tareas, o la mejora requiere que adquiera nuevas competencias',
+            'Piloto' => 'se hará una prueba piloto de la mejora',
+            'Evaluación de resultados' => 'la mejora se implementará durante el estudio y se podrán medir sus resultados',
+        ];
+    }
+
+    // Objetivos, método del diagnóstico (para las limitaciones), línea base, problema, metas, solución,
+    // presupuesto, costos del problema, beneficios, B/C, VAN y TIR, riesgos y viabilidad
+    public function phase2KeyTitles(): array
+    {
+        return [
+            'Objetivo general', 'Objetivos específicos', 'Metodología del diagnóstico', 'Línea base', 'Formulación del problema',
+            'Metas de la mejora', 'Descripción de la solución', 'Gestión de riesgos', 'Presupuesto de implementación',
+            'Costos actuales del problema', 'Beneficios esperados', 'Indicadores de rentabilidad', 'VAN y TIR', 'Viabilidad integral',
         ];
     }
 }

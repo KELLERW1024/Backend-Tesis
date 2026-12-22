@@ -49,7 +49,8 @@ class OpenAIService
             ?? throw new \Exception('Sin respuesta');
     }
 
-    public function json(string $prompt): array
+    // $options reemplaza parámetros de la llamada; por ejemplo, ['model' => 'gpt-4.1']
+    public function json(string $prompt, array $options = []): array
     {
         $response = $this->client()
             ->post($this->url, [
@@ -59,7 +60,8 @@ class OpenAIService
                     'format' => [
                         'type' => 'json_object'
                     ]
-                ]
+                ],
+                ...$options,
             ]);
 
         if ($response->failed()) {
@@ -73,6 +75,49 @@ class OpenAIService
             ?? '{}';
 
         return json_decode($content, true);
+    }
+
+    /**
+     * Varios json() a la vez (en paralelo). Devuelve [clave => respuesta]; una llamada que falla se repite sola,
+     * con los reintentos de json(), y si vuelve a fallar queda en null.
+     */
+    public function jsonMany(array $prompts, array $options = []): array
+    {
+        if (!$prompts) {
+            return [];
+        }
+
+        $responses = Http::pool(fn (\Illuminate\Http\Client\Pool $pool) => array_map(
+            fn ($key) => $pool->as((string) $key)
+                ->withToken(config('services.openai.key'))
+                ->timeout(90)
+                ->post($this->url, [
+                    'model' => 'gpt-4.1-mini',
+                    'input' => $prompts[$key],
+                    'text' => ['format' => ['type' => 'json_object']],
+                    ...$options,
+                ]),
+            array_keys($prompts)
+        ));
+
+        $results = [];
+        foreach ($prompts as $key => $prompt) {
+            $response = $responses[(string) $key] ?? null;
+
+            if ($response instanceof \Illuminate\Http\Client\Response && $response->successful()) {
+                $this->tokenUsageService->record($response->json('usage'));
+                $results[$key] = json_decode($response->json()['output'][0]['content'][0]['text'] ?? '{}', true);
+                continue;
+            }
+
+            try {
+                $results[$key] = $this->json($prompt, $options);
+            } catch (\Throwable $e) {
+                $results[$key] = null;
+            }
+        }
+
+        return $results;
     }
 
     public function imageInputStringOutput(string $prompt, string $image): string

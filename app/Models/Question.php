@@ -14,7 +14,14 @@ class Question extends Model
         'question_detail',
         'question_example',
         'validation_detail',
+        'question_variables',
+        // Motor financiero: {"extrae": [grupos]} o {"calcula": "resultado"}
+        'financial_role',
         'order_index',
+    ];
+
+    protected $casts = [
+        'financial_role' => 'array',
     ];
     public function section()
     {

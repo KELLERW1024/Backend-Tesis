@@ -69,7 +69,7 @@ class SourceController extends Controller
             'authors' => 'required|array|min:1',
             'authors.*' => 'nullable|string|max:255',
             'year' => 'nullable|string|max:10',
-            'title' => 'required|string|max:500',
+            'title' => 'nullable|string|max:500',
             'source_type' => 'required|in:book,journal_article,web_page,thesis,report,conference_paper',
             'container_title' => 'nullable|string|max:255',
             'volume' => 'nullable|string|max:50',
@@ -86,7 +86,7 @@ class SourceController extends Controller
         if (!$reference) {
             return response()->json([
                 'success' => false,
-                'message' => 'Completa el autor o la institución y el título de la fuente.',
+                'message' => 'Completa el autor o la institución de la fuente.',
             ], 422);
         }
 

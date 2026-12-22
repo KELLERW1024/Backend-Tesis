@@ -11,8 +11,10 @@ use App\Models\UserAnswers;
 use App\Models\PlanNode;
 use App\Models\Annex;
 use App\Services\ExcelService;
+use App\Services\Finance\FinancialAnnexService;
 use App\Services\ReferenceService;
 use App\Services\ThesisContextService;
+use App\Services\Document\WordIndexService;
 use App\Services\Prompts\PlanPromptResolver;
 use App\Models\UserSubscription;
 use Illuminate\Support\Facades\Log;
@@ -27,6 +29,10 @@ use Throwable;
 
 class DocumentController extends Controller
 {
+    // Entradas de los índices de tablas y de figuras ([tipo => [número => "Tabla 1. Título"]]).
+    // Solo en generarDocument; null en los demás generadores (sin marcas de índice)
+    private ?array $indexEntries = null;
+
 
     public function generar(Request $request)
     {
@@ -142,7 +148,7 @@ class DocumentController extends Controller
         }
     }
 
-    // Portada en hoja propia; lo que falta va resaltado en amarillo para completarlo en Word
+    // Portada en hoja propia; lo que falta queda con el nombre del dato (sin corchetes ni resaltado) para completarlo en Word
     private function addCover($section, array $cover, string $author): void
     {
         $center = ['alignment' => Jc::CENTER, 'spaceBefore' => 0, 'spaceAfter' => 0, 'lineHeight' => 1.0];
@@ -152,37 +158,39 @@ class DocumentController extends Controller
 
             $section->addText(
                 $this->cleanText($value !== '' ? $value : $placeholder),
-                $value !== '' ? $font : [...$font, 'fgColor' => 'yellow'],
+                $font,
                 $center
             );
         };
         $gap = fn (int $lines = 1) => $section->addTextBreak($lines, ['size' => 11], $center);
 
-        $line(mb_strtoupper($cover['universidad'] ?? ''), '[NOMBRE DE LA UNIVERSIDAD]', ['bold' => true]);
-        $line($cover['facultad'] ?? '', '[Facultad]');
-        $line($cover['escuela'] ?? '', '[Escuela profesional]');
+        $line(mb_strtoupper($cover['universidad'] ?? ''), 'NOMBRE DE LA UNIVERSIDAD', ['bold' => true]);
+        $line($cover['facultad'] ?? '', 'Facultad');
+        $line($cover['escuela'] ?? '', 'Escuela profesional');
         $gap(4);
 
-        $line($cover['titulo'] ?? '', '[Título de la tesis]', ['bold' => true, 'size' => 14]);
+        $line($cover['titulo'] ?? '', 'Título de la tesis', ['bold' => true, 'size' => 14]);
         $gap(3);
 
         $line('Tesis para optar el título profesional de', '');
-        $line($cover['titulo_profesional'] ?? '', '[Título profesional]');
+        $line($cover['titulo_profesional'] ?? '', 'Título profesional');
         $gap(3);
 
         $line('Autor', '', ['bold' => true]);
-        $line($author, '[Nombre del autor]');
+        $line($author, 'Nombre del autor');
         $gap();
 
         $line('Asesor', '', ['bold' => true]);
-        $line($cover['asesor'] ?? '', '[Nombre del asesor]');
+        $line($cover['asesor'] ?? '', 'Nombre del asesor');
         $gap(4);
 
-        $line(($cover['ciudad'] ?? '') !== '' ? $cover['ciudad'] . ' – Perú' : '', '[Ciudad] – Perú');
+        $line(($cover['ciudad'] ?? '') !== '' ? $cover['ciudad'] . ' – Perú' : '', 'Ciudad – Perú');
         $line((string) now()->year, '');
     }
 
-    // Índice (niveles 1 a 3) con vínculos; Word completa los números de página al abrir
+    // Índice (niveles 1 a 3) con vínculos. Los números de página solo los calcula Word al paginar, y si
+    // los actualiza al abrir el archivo lo hace antes de terminar (todo queda en la página 1). Por eso se
+    // deja una indicación resaltada, como los marcadores de la portada, para actualizarlo a mano
     private function addTableOfContents($section): void
     {
         $section->addText(
@@ -191,7 +199,34 @@ class DocumentController extends Controller
             ['alignment' => Jc::CENTER, 'pageBreakBefore' => true, 'spaceAfter' => 240]
         );
 
+        $section->addText(
+            '[Para ver los números de página: en cada índice (general, de tablas y de figuras), clic derecho > Actualizar campos > Actualizar toda la tabla. Luego borra esta línea]',
+            ['name' => 'Arial', 'size' => 11, 'fgColor' => 'yellow'],
+            ['alignment' => Jc::CENTER, 'spaceAfter' => 240]
+        );
+
         $section->addTOC(['name' => 'Arial', 'size' => 11], ['tabLeader' => 'dot'], 1, 3);
+    }
+
+    // "Tabla 1" / "Figura 1" en negrita (APA 7; el título va debajo, en cursiva). Con los índices activos,
+    // lleva además la marca de su entrada: "Tabla 1. Título"
+    private function addCaption($section, string $kind, int $number, string $title, array $paragraphStyle): void
+    {
+        $label = ($kind === WordIndexService::TABLAS ? 'Tabla ' : 'Figura ') . $number;
+
+        if ($this->indexEntries === null) {
+            $section->addText($label, ['bold' => true], $paragraphStyle);
+
+            return;
+        }
+
+        // cleanText escapa para el XML; el servicio de índices escapa de nuevo, así que aquí va el texto plano
+        $title = trim(html_entity_decode($this->cleanText($title), ENT_XML1 | ENT_QUOTES, 'UTF-8'));
+        $this->indexEntries[$kind][$number] = $title !== '' ? "{$label}. {$title}" : $label;
+
+        $run = $section->addTextRun($paragraphStyle);
+        $run->addText($label, ['bold' => true]);
+        $run->addText(app(WordIndexService::class)->entryMarker($kind, $number));
     }
 
     // Nota APA bajo tablas y figuras: "Nota." en cursiva y la fuente (o "Elaboración propia")
@@ -716,8 +751,14 @@ class DocumentController extends Controller
             );
             $this->addTableOfContents($section);
 
-            // Word actualiza los campos al abrir el archivo: así el índice muestra los números de página
-            $phpWord->getSettings()->setUpdateFields(true);
+            // Índices de tablas y de figuras: se llenan al guardar, con lo que se numeró en el contenido
+            $wordIndex = app(WordIndexService::class);
+            $this->indexEntries = [WordIndexService::TABLAS => [], WordIndexService::FIGURAS => []];
+            $section->addText($wordIndex->listMarker(WordIndexService::TABLAS));
+            $section->addText($wordIndex->listMarker(WordIndexService::FIGURAS));
+
+            // Sin actualizar campos al abrir: Word lo haría antes de paginar y dejaría todo el índice en la
+            // página 1. El estudiante lo actualiza a mano (indicación resaltada en addTableOfContents)
 
             /*
             |--------------------------------------------------------------------------
@@ -774,6 +815,10 @@ class DocumentController extends Controller
             );
 
             $writer->save($tempFile);
+
+            if ($this->indexEntries !== null) {
+                $wordIndex->applyToFile($tempFile, $this->indexEntries);
+            }
 
             /*
             |--------------------------------------------------------------------------
@@ -912,8 +957,11 @@ class DocumentController extends Controller
             for ($i = 0; $i < $numColumns; $i++) {
                 $cell = $row[$i] ?? '';
 
-                $table->addCell($cellWidth, $rowIndex === $lastRow ? $lastRowBorders : [])
-                    ->addText($this->cleanText((string) $cell));
+                // Una celda con varias líneas (listas de la FODA cruzada): un párrafo por línea
+                $cellElement = $table->addCell($cellWidth, $rowIndex === $lastRow ? $lastRowBorders : []);
+                foreach (explode("\n", (string) $cell) as $line) {
+                    $cellElement->addText($this->cleanText($line));
+                }
             }
         }
     }
@@ -961,7 +1009,16 @@ class DocumentController extends Controller
     {
         $anexos = Annex::where('conversation_id', $conversationId)->orderBy('sort_order')->orderBy('id')->get();
 
-        if ($anexos->isEmpty()) {
+        // Memoria de cálculo financiero: solo si el plan tiene cálculos financieros con los datos completos.
+        // Va al final, para no cambiar el número de los anexos que subió el estudiante
+        try {
+            $memoria = app(FinancialAnnexService::class)->forConversation($conversationId);
+        } catch (Throwable $e) {
+            Log::error('Memoria de cálculo: no se pudo generar', ['conversation_id' => $conversationId, 'message' => $e->getMessage()]);
+            $memoria = null;
+        }
+
+        if ($anexos->isEmpty() && !$memoria) {
             return;
         }
 
@@ -1007,6 +1064,60 @@ class DocumentController extends Controller
             $this->addNote($section, $anexo->source);
 
             $numero++;
+        }
+
+        if ($memoria) {
+            $this->addFinancialAnnex($section, $memoria, $numero);
+        }
+    }
+
+    /**
+     * Tablas guardadas de la respuesta y, en el apartado de supuestos financieros (la pregunta que extrae el
+     * horizonte), la tabla de supuestos del cálculo, armada en el momento con los datos confirmados.
+     */
+    private function answerTables($question, $answer): array
+    {
+        $tables = $answer->tables->all();
+        if (!in_array('parametro:horizonte_anios', $question->financial_role['extrae'] ?? [], true)) {
+            return $tables;
+        }
+        try {
+            $data = app(FinancialAnnexService::class)->assumptionsForChapter((int) $answer->conversation_id);
+        } catch (Throwable $e) {
+            Log::error('Supuestos financieros: no se pudo armar la tabla', ['conversation_id' => $answer->conversation_id, 'message' => $e->getMessage()]);
+            $data = null;
+        }
+        if ($data) {
+            $tables[] = (object) [
+                'nombre' => 'Supuestos financieros del plan',
+                'data' => $data,
+                'fuente' => 'Elaboración propia con base en los datos financieros del plan.',
+            ];
+        }
+
+        return $tables;
+    }
+
+    // Anexo con los datos, supuestos, fórmulas y tablas de apoyo del cálculo financiero (FinancialAnnexService)
+    private function addFinancialAnnex($section, array $memoria, int $numero): void
+    {
+        $section->addTextBreak();
+        $section->addText(
+            'Anexo ' . $numero . '. ' . $this->cleanText($memoria['titulo']),
+            ['bold' => true],
+            ['keepNext' => true, 'keepLines' => true]
+        );
+        $section->addText($this->cleanText($memoria['intro']), [], ['alignment' => Jc::BOTH, 'spaceAfter' => 120]);
+
+        foreach ($memoria['partes'] as $parte) {
+            if (empty($parte['tabla']['rows'])) {
+                continue;
+            }
+
+            $section->addTextBreak();
+            $section->addText($this->cleanText($parte['titulo']), ['italic' => true], ['keepNext' => true, 'keepLines' => true]);
+            $this->addDataTable($section, $parte['tabla']);
+            $this->addNote($section, $parte['nota']);
         }
     }
 
@@ -1179,13 +1290,7 @@ class DocumentController extends Controller
                 */
 
                 // APA 7: "Figura 1" en negrita y, debajo, el título en cursiva
-                $section->addText(
-                    'Figura ' . $contadorFigura,
-                    [
-                        'bold' => true,
-                    ],
-                    $noBreakStyle
-                );
+                $this->addCaption($section, WordIndexService::FIGURAS, $contadorFigura, (string) $file->description, $noBreakStyle);
 
                 /*
                 |--------------------------------------------------------------------------
@@ -1213,10 +1318,11 @@ class DocumentController extends Controller
                 |--------------------------------------------------------------------------
                 */
 
+                // Los gráficos del motor financiero van al ancho de la página (sus ejes y leyendas deben leerse)
                 $section->addImage(
                     $fullPath,
                     [
-                        'width' => 350,
+                        'width' => ($file->original_name ?? null) === \App\Services\ConversationService::FINANCIAL_CHART_NAME ? 440 : 350,
                         'alignment' => Jc::CENTER,
                         'wrappingStyle' => 'inline',
                     ]
@@ -1241,7 +1347,7 @@ class DocumentController extends Controller
             |--------------------------------------------------------------------------
             */
 
-            foreach ($answer->tables as $tableInfo) {
+            foreach ($this->answerTables($question, $answer) as $tableInfo) {
 
                 if (empty($tableInfo->data)) {
                     continue;
@@ -1285,15 +1391,7 @@ class DocumentController extends Controller
                 |--------------------------------------------------------------------------
                 */
 
-                $section->addText(
-                    'Tabla ' . $contadorTabla,
-                    [
-                        'bold' => true,
-                    ],
-                    [
-                        'keepNext' => true,
-                    ]
-                );
+                $this->addCaption($section, WordIndexService::TABLAS, $contadorTabla, self::readableTitle((string) $tableInfo->nombre), ['keepNext' => true]);
 
                 /*
                 |--------------------------------------------------------------------------

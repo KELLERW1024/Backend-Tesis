@@ -119,6 +119,7 @@ class ConversationController extends Controller
             // 3. Obtener los nodos base del plan para que la IA los filtre basados en el diagnóstico completo
             $plansNode = PlanNode::whereNull('user_plan_id')
                 ->where('plan_id', $planId)
+                ->where('execution_phase', '!=', 0)
                 ->oldest('id')
                 ->get();
 
@@ -130,12 +131,15 @@ class ConversationController extends Controller
                     || ((int) $node->execution_phase !== 0 && $planPrompts->isMandatory($node->codigo))
             );
 
-            $nodesForAI = $optionalNodes->map(function ($node) {
-                return [
+            $nodesForAI = $optionalNodes->map(function ($node) use ($planPrompts) {
+                $criterion = $planPrompts->optionalNodeCriterion($node->titulo);
+
+                return array_filter([
                     'id' => $node->id,
                     'codigo' => $node->codigo,
                     'titulo' => $node->titulo,
-                ];
+                    'aplica_si' => $criterion,
+                ], fn ($value) => $value !== null);
             })->values()->toArray();
 
             // Títulos de capítulos y apartados obligatorios, para que la IA no duplique su contenido
@@ -148,14 +152,23 @@ class ConversationController extends Controller
             // ... Recolectar respuestas del diagnóstico y obtener nodos maestros
             // SE REALIZARA UN FILTRO DE NODOS POR PLAN EN EL PROMPT
 
+            // El filtro recibe cada respuesta con el texto de su pregunta: respuestas cortas ("No", "Solo yo")
+            // no se entienden sin saber a qué responden. Lo que se guarda del diagnóstico no cambia
+            $diagnosticQuestions = \App\Models\Question::whereIn('id', array_column($diagnosticoArray, 'id_question'))->pluck('question_text', 'id');
+            $diagnosticoParaFiltro = array_map(fn ($item) => [
+                'pregunta' => (string) ($diagnosticQuestions[$item['id_question']] ?? ''),
+                'respuesta' => $item['answer'],
+            ], $diagnosticoArray);
+
         $promptFiltroNodes = $this->promptService->promptFiltroNodePorDiagnostico(
             $planPrompts,
-            $diagnosticoArray,
+            $diagnosticoParaFiltro,
             $nodesForAI,
             $includedTitles
         );
 
-        $resultFiltro = $this->openAIService->json($promptFiltroNodes);
+        // gpt-4.1: decide qué apartados opcionales aplican al negocio (una sola llamada por plan)
+        $resultFiltro = $this->openAIService->json($promptFiltroNodes, ['model' => config('services.openai.structure_model')]);
 
             // Opcionales que eligió la IA (solo ids que existen en la lista enviada) + obligatorios siempre
             $nodeIdsFiltrados = array_values(array_unique(array_merge(
@@ -258,6 +271,9 @@ public function flattenNodeIds(array $nodes): array
             'attachments' => 'nullable|array|max:2',
             'attachments.*.name' => 'required|string|max:255',
             'attachments.*.text' => 'required|string|max:12000',
+            // Brechas fijadas en la primera respuesta del asistente: ya no cambian, solo se marcan como resueltas
+            'fixed_gaps' => 'nullable|array|max:15',
+            'fixed_gaps.*' => 'string|max:500',
         ]);
 
         $conversation = Conversation::with(['userPlan.plan'])->findOrFail($validated['idConversation']);
@@ -284,24 +300,18 @@ public function flattenNodeIds(array $nodes): array
         $resumenGeneralAnterior = $thesisContext->plan_context['resumen_general'] ?? '';
         $textoMemoria = "";
 
-        // 1. EL PASADO: Si hay resumen general, lo usamos. Si no, usamos el diagnóstico inicial
-        //    (con cada pregunta y su respuesta).
-        if (!empty(trim($resumenGeneralAnterior))) {
-            $textoMemoria = "RESUMEN DE CAPÍTULOS COMPLETADOS:\n" . $resumenGeneralAnterior . "\n";
-        } else {
-            $diagnostico = $this->thesisContextService->diagnosticText($thesisContext);
-            if ($diagnostico !== '') {
-                $textoMemoria = $diagnostico . "\n";
-            }
-        }
+        $historialCapitulo = $this->conversationService->chapterHistoryText($conversation->id, $question->id);
 
-        // 2. EL PRESENTE: SIEMPRE jalamos las últimas 5 respuestas formales del capítulo en curso
-        $historialReciente = $this->conversationService->getHistoryLimit10($conversation->id);
-        if (!empty($historialReciente)) {
-            $textoMemoria .= "\nÚLTIMAS RESPUESTAS DEL CAPÍTULO EN CURSO:\n";
-            foreach ($historialReciente as $item) {
-                $textoMemoria .= "- {$item['content']}\n";
+        if (!empty(trim($resumenGeneralAnterior))) {
+            // 1. EL PASADO: el resumen general de los capítulos cerrados
+            $textoMemoria = "RESUMEN DE CAPÍTULOS COMPLETADOS:\n" . $resumenGeneralAnterior . "\n";
+
+            // 2. EL PRESENTE: el capítulo en curso
+            if (trim($historialCapitulo) !== '') {
+                $textoMemoria .= "\nCAPÍTULO EN CURSO:\n" . $historialCapitulo . "\n";
             }
+        } else {
+            $textoMemoria = $historialCapitulo;
         }
 
         $resumenGeneral = trim($textoMemoria);
@@ -329,25 +339,56 @@ public function flattenNodeIds(array $nodes): array
         // LOG PARA DEPURAR QUÉ CONTEXTO ESTÁ RECIBIENDO REALMENTE LA IA
         // =========================================================================
 
+        // Apertura del asistente (sin mensajes del chat): fija las brechas y arma el primer borrador
+        $isOpening = empty($validated['messages']) && trim((string) ($validated['user_message'] ?? '')) === '';
+
+        // Brechas guardadas de esta pregunta: si se vuelve a abrir o se reinicia con el mismo texto base
+        // (respuesta y adjuntos), se reutilizan tal cual, para que no cambien de redacción
+        $attachmentsText = $this->attachmentsText($validated['attachments'] ?? []);
+        $gapBase = sha1(trim((string) ($validated['current_answer'] ?? '')) . "\n" . trim($attachmentsText));
+        $storedGaps = $thesisContext->plan_context['impulsa_brechas'][$question->id] ?? null;
+        $reusedGaps = $isOpening && empty($validated['fixed_gaps'])
+            && ($storedGaps['base'] ?? null) === $gapBase && !empty($storedGaps['brechas'])
+            ? $storedGaps['brechas']
+            : [];
+        $fixedGaps = !empty($validated['fixed_gaps']) ? $validated['fixed_gaps'] : array_column($reusedGaps, 'dato');
+
+        // Motor financiero: las cifras de resultado las calcula el sistema; el agente no las recalcula
+        [$financialMode, $financialFacts] = $this->assistantFinancialMode($conversation->id, $question);
+
         // Construir el prompt: el catálogo del plan con el valor actual de cada dato
         $prompt = $this->promptService->promptAssistantCoCreation($planPrompts, [
             'question' => $question->question_text,
             'detail' => $question->question_detail,
+            // Lo mínimo que exige Validar información: define qué brechas son necesarias
+            'validation' => $question->validation_detail,
             'objective' => $planNode?->objective ?? $planNode?->titulo ?? '',
             'resumen_general' => $resumenGeneral,
             'assistant_context_text' => $this->thesisContextService->catalogForPrompt($thesisContext, $planPrompts),
             'chat_messages' => $chatMessages,
             'structure' => $this->thesisContextService->structureText($conversation->id),
             'current_answer' => $validated['current_answer'] ?? '',
-            'attachments_text' => $this->attachmentsText($validated['attachments'] ?? []),
+            'attachments_text' => $attachmentsText,
+            'fixed_gaps' => $fixedGaps,
+            'financial_rule' => $this->assistantFinancialRule($financialMode, $financialFacts),
+            // Lo que pide otra pregunta del mismo apartado no es brecha de esta (igual que en Validar información)
+            'sibling_questions' => Question::where('plan_node_id', $question->plan_node_id)
+                ->where('id', '!=', $question->id)
+                ->orderBy('order_index')
+                ->orderBy('id')
+                ->pluck('question_text')
+                ->all(),
         ]);
 
         try {
-            $aiResult = $this->openAIService->json($prompt);
+            // La apertura usa gpt-4.1 (respeta mejor lo ya dado en el diagnóstico), con temperatura 0 para que
+            // la misma respuesta dé las mismas brechas; los mensajes siguientes, el modelo por defecto
+            $aiResult = $isOpening
+                ? $this->openAIService->json($prompt, ['model' => config('services.openai.assistant_opening_model'), 'temperature' => 0])
+                : $this->openAIService->json($prompt);
 
             // =========================================================================
             // Al abrir el asistente se registra lo ya escrito en la respuesta; después, cada mensaje del chat
-            $isOpening = empty($validated['messages']) && trim((string) ($validated['user_message'] ?? '')) === '';
             $this->thesisContextService->extractKnownDataFromMessage(
                 $thesisContext,
                 $planPrompts,
@@ -357,6 +398,20 @@ public function flattenNodeIds(array $nodes): array
 
             // Las cifras calculadas vienen como {{operación}}: las calcula CalculationService
             $calculator = app(CalculationService::class);
+            $knownData = $this->thesisContextService->knownData($thesisContext, $planPrompts);
+            // Las cifras ya registradas en el catálogo también son datos del usuario
+            $userText = $this->userTextOfChat($validated) . "\n" . implode("\n", array_map(fn ($dato) => (string) $dato['value'], $knownData));
+            $fixedCount = count($fixedGaps);
+
+            // Brechas nuevas (apertura sin brechas guardadas para este texto base): se guardan para reutilizarlas
+            $detectedGaps = $aiResult['brechas_detectadas'] ?? [];
+            if ($isOpening && !$fixedCount) {
+                $detectedGaps = array_values(array_filter(
+                    (array) $detectedGaps,
+                    fn ($gap) => is_array($gap) && trim((string) ($gap['dato'] ?? '')) !== ''
+                ));
+                $this->storeAssistantGaps($thesisContext->id, $question->id, $gapBase, $detectedGaps);
+            }
 
             return response()->json([
                 'success' => true,
@@ -367,17 +422,26 @@ public function flattenNodeIds(array $nodes): array
                     'progress_percentage' => (int)($aiResult['progress_percentage'] ?? 20),
                     'metrics_summary' => $aiResult['metrics_summary'] ?? null,
                     
-                    'brechas_detectadas' => $aiResult['brechas_detectadas'] ?? [],
+                    // Brechas guardadas que se reutilizan, o las nuevas; con brechas fijadas en el chat no se
+                    // envían nuevas: solo los números de las resueltas
+                    'brechas_detectadas' => $reusedGaps ?: ($fixedCount ? [] : $detectedGaps),
+                    'brechas_resueltas' => array_values(array_unique(array_filter(
+                        array_map('intval', (array) ($aiResult['brechas_resueltas'] ?? [])),
+                        fn ($n) => $n >= 1 && $n <= $fixedCount
+                    ))),
                     // El estado lo propone el modelo; aquí se verifica
                     'variables_negocio' => $this->checkBusinessVariables(
-                        $this->calculateVariables((array) ($aiResult['variables_negocio'] ?? []), $calculator),
-                        $this->userTextOfChat($validated)
+                        (array) ($aiResult['variables_negocio'] ?? []),
+                        $userText,
+                        $calculator,
+                        $financialMode,
+                        $financialFacts
                     ),
                     'formulas_utilizadas' => $aiResult['formulas_utilizadas'] ?? [],
                     
                     'contexto_general' => $resumenGeneral,
                     // [{key, label, value}] en el orden del catálogo
-                    'datos_conocidos' => $this->thesisContextService->knownData($thesisContext, $planPrompts)
+                    'datos_conocidos' => $knownData
                 ]
             ]);
         } catch (\Throwable $e) {
@@ -389,38 +453,95 @@ public function flattenNodeIds(array $nodes): array
         }
     }
 
-    // El valor de una variable "Calculado" se obtiene de su fórmula, no del modelo
-    private function calculateVariables(array $variables, CalculationService $calculator): array
+    /**
+     * Papel de la pregunta en el cálculo financiero, para el agente IA: 'resultado' (sus cifras las calcula el
+     * sistema; van con ellas, o null si aún no se pueden calcular), 'datos' (aporta datos de entrada) o null.
+     *
+     * @return array{0: ?string, 1: ?string}
+     */
+    private function assistantFinancialMode(int $conversationId, Question $question): array
     {
-        foreach ($variables as &$variable) {
-            if (!is_array($variable)) {
-                continue;
+        $role = $question->financial_role ?? [];
+        // Matrices (MEFI, MEFE) y resultados del mercado: salen de las preguntas anteriores de su apartado, no del plan
+        // financiero; si aún no se pueden calcular, se le dice eso (no que complete los datos financieros)
+        if (!empty($role['calcula']) && \App\Services\Finance\MarketResultsService::handles($role['calcula'])) {
+            try {
+                $facts = app(\App\Services\Finance\FinancialResultsService::class)->resultFacts($conversationId, $role['calcula']);
+            } catch (\Throwable $e) {
+                $facts = null;
             }
 
-            $value = (string) ($variable['valor'] ?? '');
-            $formula = str_replace(['{{', '}}'], '', (string) ($variable['formula'] ?? ''));
-            $variable['formula'] = $formula;
+            return [$facts ? 'resultado' : 'resultado_apartado', $facts];
+        }
+        if (!empty($role['calcula'])) {
+            try {
+                return ['resultado', app(\App\Services\Finance\FinancialResultsService::class)->resultFacts($conversationId, $role['calcula'])];
+            } catch (\Throwable $e) {
+                \Log::error('Agente IA: no se pudieron leer las cifras del cálculo', ['conversation_id' => $conversationId, 'message' => $e->getMessage()]);
 
-            if (str_contains($value, '{{')) {
-                $variable['valor'] = $calculator->resolve($value)['text'];
-                continue;
-            }
-
-            if (($variable['estado'] ?? '') === 'Calculado' && ($result = $calculator->evaluateFormula($formula)) !== null) {
-                $formatted = $calculator->format($result);
-                $variable['valor'] = preg_match('/\d/', $value)
-                    ? preg_replace('/\d[\d,]*(?:\.\d+)?/', $formatted, $value, 1)
-                    : $formatted;
+                return ['resultado', null];
             }
         }
-        unset($variable);
 
-        return $variables;
+        if (empty($role['extrae'])) {
+            return [null, null];
+        }
+
+        // Pregunta que aporta datos al cálculo: lo que el plan ya sabe y el valor que usa el cálculo si el estudiante
+        // no lo indica (tasas, régimen, tasa de descuento, horizonte, escenarios, vida útil, beneficios, IGV), para que
+        // le proponga un supuesto a quien no sabe en lugar de pedirle datos técnicos
+        try {
+            return ['datos', app(\App\Services\Finance\FinancialResultsService::class)->assistantGuidance($conversationId, (array) $role['extrae'])];
+        } catch (\Throwable $e) {
+            \Log::warning('Agente IA: no se pudieron armar las referencias del cálculo', ['conversation_id' => $conversationId, 'message' => $e->getMessage()]);
+
+            return ['datos', null];
+        }
     }
 
-    // Corrige el estado de cada variable: solo cifras; "Calculado" exige operación; lo que dio el estudiante
-    // es "Dato del usuario" y lo demás "Supuesto"
-    private function checkBusinessVariables(array $variables, string $userText): array
+    private function assistantFinancialRule(?string $mode, ?string $facts): string
+    {
+        if ($mode === 'resultado' && $facts) {
+            return "CIFRAS DEL CÁLCULO FINANCIERO DEL PLAN (las calculó el sistema con los datos del estudiante; son fijas):\n{$facts}\n\n"
+                . 'REGLA FINANCIERA (PRIORIDAD SOBRE LAS REGLAS DE VALORES NUMÉRICOS Y DE CÁLCULOS): no calcules, estimes ni propongas ninguna cifra. Usa estas cifras tal cual en el borrador y en tus mensajes. '
+                . 'En "variables_negocio" pon solo cifras de esta lista (como máximo 5), con estado "Datos financieros" y "formula" vacía. '
+                . 'Las brechas solo pueden ser de interpretación o de justificación, nunca cifras. '
+                . 'Si el usuario quiere cambiar una cifra, explícale que debe cambiar el dato de origen en "Datos financieros" y volver a confirmarlos, porque el resultado se recalcula desde ahí.';
+        }
+        if ($mode === 'resultado_apartado') {
+            return 'REGLA FINANCIERA (PRIORIDAD SOBRE LAS DEMÁS REGLAS): el resultado de esta pregunta (una matriz o un resultado del estudio de mercado) lo calcula el sistema con las respuestas anteriores de este mismo apartado, y todavía no se puede calcular. '
+                . 'No calcules ni propongas cifras, y no pidas datos financieros (precios, costos): no se usan aquí. En "chat_message" explica que primero debe responder las preguntas anteriores de este apartado (por ejemplo, los factores con su peso y su calificación, o los datos del mercado); después la respuesta se propone sola. '
+                . '"draft_text" vacío, "variables_negocio" vacío y una sola brecha "Necesario": "Responder las preguntas anteriores de este apartado".';
+        }
+        if ($mode === 'resultado') {
+            return 'REGLA FINANCIERA (PRIORIDAD SOBRE LAS DEMÁS REGLAS): las cifras de esta pregunta las calcula el sistema con los datos del plan, y todavía no se pueden calcular. '
+                . 'No calcules, estimes ni propongas cifras. En "chat_message" explica que primero debe responder las preguntas que aportan esos datos y, en el capítulo financiero, completar y confirmar los "Datos financieros"; después la respuesta se propone sola con las cifras calculadas. '
+                . '"draft_text" vacío, "variables_negocio" vacío y una sola brecha "Necesario": "Completar y confirmar los datos que usa este cálculo".';
+        }
+        if ($mode === 'datos') {
+            $base = 'REGLA FINANCIERA (PRIORIDAD SOBRE LA REGLA DE CÁLCULOS): esta pregunta aporta datos de entrada al cálculo financiero del plan, que hace el sistema en "Datos financieros". '
+                . 'Reúne solo los datos que pide la pregunta (precios, cantidades, costos por unidad o por mes, sueldos, montos, plazos, tasas, porcentajes). '
+                . 'No calcules resultados en soles: ventas anuales, costos totales, planilla anual, inversión total, utilidades, punto de equilibrio, flujos, VAN ni TIR. El sistema los calcula con IGV, inflación e impuestos y aparecen en sus propios apartados; si los calculas tú, el plan tendría cifras distintas. '
+                . 'Solo puedes usar "Calculado" para operaciones simples con los datos del usuario que la propia pregunta pide (por ejemplo, clientes al mes a partir de los clientes por día).';
+            if (!$facts) {
+                return $base;
+            }
+
+            return "LO QUE EL PLAN YA SABE Y LOS VALORES QUE USA SI EL USUARIO NO LOS INDICA (calculados con sus datos o de referencia, con su origen):" . PHP_EOL . $facts . PHP_EOL . PHP_EOL
+                . $base . ' '
+                . 'No le pidas al usuario lo que ya está en esa lista (sus ventas, su ubicación) ni datos técnicos que una persona sin formación en finanzas no conoce (tasas, rentabilidades, betas, vidas útiles, beneficios de ley, porcentajes de escenarios, régimen tributario). '
+                . 'Si el usuario no sabe uno de esos datos, propón en el borrador el valor de esa lista como supuesto del plan, con su origen, y respeta lo que ya dijo. Usa esas cifras tal cual; no inventes otras ni otras fuentes. '
+                . 'Los datos propios de su negocio que no están en la lista (precios, cantidades, costos, sueldos, compras) sí pregúntalos, con un ejemplo sencillo. '
+                . 'En el borrador no menciones "el sistema" ni "la plataforma": escribe "supuesto del plan" o "valor de referencia".';
+        }
+
+        return '';
+    }
+
+    // 3. "Calculado" se obtiene de su fórmula; 4. "Calculado" sin operación es "Supuesto".
+    // Motor financiero: en las preguntas de resultado solo quedan las cifras del cálculo ("Datos financieros");
+    // en las que aportan datos, no quedan resultados en soles calculados por el agente
+    private function checkBusinessVariables(array $variables, string $userText, CalculationService $calculator, ?string $financialMode = null, ?string $financialFacts = null): array
     {
         $numbers = function (string $text): array {
             preg_match_all('/\d+(?:[.,]\d+)?/u', $text, $match);
@@ -435,19 +556,35 @@ public function flattenNodeIds(array $nodes): array
                 continue;
             }
 
-            $valueNumbers = $numbers((string) ($variable['valor'] ?? ''));
+            $value = (string) ($variable['valor'] ?? '');
+            $variable['formula'] = str_replace(['{{', '}}'], '', (string) ($variable['formula'] ?? ''));
 
-            if (empty($valueNumbers)) {
+            if (str_contains($value, '{{')) {
+                $value = $calculator->resolve($value)['text'];
+            }
+
+            // 1. Una variable es una cifra: empieza con un número o una moneda ("escolares de 8 a 16 años" no lo es)
+            $valueNumbers = $numbers($value);
+
+            if (empty($valueNumbers) || !preg_match('/^\s*(S\/\.?|US\$|\$|€|[-+~≈]?\s*\d|entre\b|aprox)/iu', $value)) {
                 continue;
             }
 
-            // "S/" (soles) no es una división
-            $formula = preg_replace('/\bS\/\.?/iu', '', (string) ($variable['formula'] ?? ''));
-            $hasOperation = (bool) preg_match('/[+*\/×÷=]|\d\s*[-x%]\s*\d/u', $formula);
             $fromUser = !array_diff($valueNumbers, $userNumbers);
             $state = $variable['estado'] ?? '';
 
-            if (!$hasOperation && $fromUser) {
+            // 3. Si no es del estudiante y es "Calculado", el valor sale de su fórmula
+            if (!$fromUser && $state === 'Calculado' && ($computed = $calculator->evaluateFormula($variable['formula'])) !== null) {
+                $value = preg_replace('/\d[\d,]*(?:\.\d+)?/', $calculator->format($computed), $value, 1);
+            }
+
+            $variable['valor'] = $value;
+
+            // "S/" (soles) no es una división
+            $formula = preg_replace('/\bS\/\.?/iu', '', $variable['formula']);
+            $hasOperation = (bool) preg_match('/[+*\/×÷=]|\d\s*[-x%]\s*\d/u', $formula);
+
+            if ($fromUser) {
                 $state = 'Dato del usuario';
             } elseif ($state === 'Calculado' && !$hasOperation) {
                 $state = 'Supuesto';
@@ -455,6 +592,21 @@ public function flattenNodeIds(array $nodes): array
                 $state = $hasOperation ? 'Calculado' : 'Supuesto';
             } elseif (!in_array($state, ['Calculado', 'Supuesto', 'Dato del usuario'], true)) {
                 $state = $hasOperation ? 'Calculado' : 'Supuesto';
+            }
+
+            if ($financialMode === 'resultado') {
+                // Solo cifras del cálculo del sistema
+                if (!$financialFacts || array_diff($valueNumbers, $numbers($financialFacts))) {
+                    continue;
+                }
+                $state = 'Datos financieros';
+                $variable['formula'] = '';
+            } elseif ($financialMode === 'datos' && $financialFacts && $valueNumbers && !array_diff($valueNumbers, $numbers($financialFacts))) {
+                // Las ventas del año y los topes los calculó el sistema
+                $state = 'Datos financieros';
+                $variable['formula'] = '';
+            } elseif ($financialMode === 'datos' && $state === 'Calculado' && preg_match('/^\s*S\/|soles/iu', $value)) {
+                continue;
             }
 
             $variable['estado'] = $state;
@@ -475,7 +627,7 @@ public function flattenNodeIds(array $nodes): array
         $validated = $request->validate([
             'idConversation' => 'required|integer',
             'idQuestion' => 'required|integer|exists:questions,id',
-            'file' => 'required|file|mimes:jpg,jpeg,png,pdf,doc,docx,xls,xlsx|max:5120',
+            'file' => 'required|file|mimes:jpg,jpeg,png,pdf,docx,xlsx|max:5120',
         ]);
 
         $conversation = Conversation::where('id', $validated['idConversation'])
@@ -533,6 +685,27 @@ public function flattenNodeIds(array $nodes): array
     }
 
     // Texto de los adjuntos del asistente para el prompt
+    // ¿La frase que citó la IA está en el historial? Sin distinguir mayúsculas, comillas, puntuación ni espacios.
+    // Si la IA recortó la frase con "…", cada parte debe estar en el historial
+    private function quoteInHistory(string $quote, string $history): bool
+    {
+        $normalize = fn (string $text) => trim(preg_replace('/\s+/u', ' ', preg_replace('/[^\p{L}\p{N}%\/\s]/u', ' ', mb_strtolower($text))));
+        $history = $normalize($history);
+        $parts = array_filter(array_map($normalize, preg_split('/\.\.\.|…/u', $quote)), fn ($part) => $part !== '');
+
+        if (!$parts || count(explode(' ', implode(' ', $parts))) < 3) {
+            return false;
+        }
+
+        foreach ($parts as $part) {
+            if (!str_contains($history, $part)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private function attachmentsText(array $attachments): string
     {
         $parts = [];
@@ -542,6 +715,28 @@ public function flattenNodeIds(array $nodes): array
         }
 
         return implode("\n\n", $parts);
+    }
+
+    // Brechas de Impulsa por pregunta (plan_context.impulsa_brechas), con la huella del texto base del que salieron.
+    // Se lee el contexto de nuevo: la extracción de datos conocidos pudo guardarlo en esta misma petición
+    private function storeAssistantGaps(int $thesisContextId, int $questionId, string $base, array $gaps): void
+    {
+        $context = \App\Models\ThesisContext::find($thesisContextId);
+        if (!$context) {
+            return;
+        }
+
+        $planContext = $context->plan_context ?? [];
+        $planContext['impulsa_brechas'][$questionId] = [
+            'base' => $base,
+            'brechas' => array_map(fn ($gap) => [
+                'dato' => (string) $gap['dato'],
+                'criticidad' => (string) ($gap['criticidad'] ?? 'Necesario'),
+            ], $gaps),
+        ];
+
+        $context->plan_context = $planContext;
+        $context->save();
     }
 
     // Todo lo que escribió el estudiante: el cuadro de respuesta, sus archivos y sus mensajes del chat
@@ -580,6 +775,11 @@ public function flattenNodeIds(array $nodes): array
             'metadata' => 'nullable|string',
             'references' => 'nullable|string',
             'table' => 'nullable|string',
+
+            // Gráfico del motor financiero: imagen PNG en base64 (data URI), con su título y nota APA
+            'chart_image' => 'nullable|string|max:4000000',
+            'chart_title' => 'nullable|string|max:255',
+            'chart_note' => 'nullable|string|max:1000',
 
             'url_imagen_ia' => 'nullable|string',
             'desc_imagen_ia' => 'nullable|string',
@@ -883,6 +1083,9 @@ public function flattenNodeIds(array $nodes): array
                 ->orderBy('id')
                 ->get();
 
+            // La IA redacta la fase 2 en otro orden que el del documento (el Resumen ejecutivo al
+            // final, porque resume las Conclusiones). El orden se cambia solo en memoria, no se guarda
+            $nodes->each(fn ($node) => $node->setAttribute('orden', $planPrompts->phase2GenerationRank((string) $node->titulo)));
         }
 
         // =========================================================
@@ -989,6 +1192,31 @@ public function flattenNodeIds(array $nodes): array
                 ]);
             }
 
+            // Motor financiero: una pregunta de resultado (punto de equilibrio, estados, VAN y TIR, viabilidad) se
+            // propone con las cifras calculadas y su tabla, siempre que los datos financieros estén confirmados.
+            // Sin datos confirmados se muestra la pregunta y el frontend abre la tabla de datos financieros
+            if (!empty($question->financial_role['calcula'])) {
+                $proposal = app(\App\Services\Finance\FinancialResultsService::class)
+                    ->proposal($conversation->id, $question, $planPrompts);
+
+                return response()->json([
+                    'completed' => false,
+                    'plan_name' => $planName,
+                    'node' => $node,
+                    'parent_node' => $node->parent,
+                    'question' => $question,
+                    'go_back' => $goBack,
+                    ...($proposal ? [
+                        'auto_generated' => true,
+                        'suggested_answer' => $proposal['text'],
+                        // Tabla del motor: se guarda con la respuesta y el documento Word la presenta en APA
+                        'suggested_table' => $proposal['table'],
+                        // Figura: el frontend dibuja el mismo gráfico de "Datos financieros" y lo envía como imagen
+                        'suggested_chart' => $proposal['chart'],
+                    ] : []),
+                ]);
+            }
+
             // Si la IA ya respondió 2 preguntas automáticamente
             if (!$triggerAi ||!$isPhase2 && $automaticAnswerCount >= $maxAutomaticAnswers) {
                 return response()->json([
@@ -1008,18 +1236,47 @@ public function flattenNodeIds(array $nodes): array
             $thesisContext = \App\Models\ThesisContext::where('conversation_id', $idConversation)->first();
             $resumenGeneral = $thesisContext?->plan_context['resumen_general'] ?? null;
 
-            // Si ya existe resumen consolidado: resumen + datos conocidos del catálogo del plan
+            $historialCapitulo = $this->conversationService->chapterHistoryText($idConversation, $question->id);
+
+            // Si ya existe resumen consolidado: resumen + datos conocidos del catálogo del plan + capítulo en curso
             if (!empty($resumenGeneral)) {
-                $contextoParaValidar = "RESUMEN GENERAL CONSOLIDADO DEL PROYECTO:\n" . $resumenGeneral . "\n\n"
-                    . $this->thesisContextService->knownDataText(
+                $contextoParaValidar = implode("\n\n", array_filter([
+                    "RESUMEN GENERAL CONSOLIDADO DEL PROYECTO:\n" . $resumenGeneral,
+                    $this->thesisContextService->knownDataText(
                         $thesisContext,
                         $planPrompts,
                         'DATOS ESPECÍFICOS Y CUANTITATIVOS REGISTRADOS'
-                    );
+                    ),
+                    // Motor financiero: resultados calculados con los datos confirmados (también para la Fase 2)
+                    app(\App\Services\Finance\FinancialResultsService::class)->factsText($idConversation),
+                    trim($historialCapitulo) !== '' ? "CAPÍTULO EN CURSO:\n" . $historialCapitulo : '',
+                ]));
             } else {
-                $contextoParaValidar = $this->conversationService->getHistoryLimit10($idConversation);
+                $contextoParaValidar = $historialCapitulo;
             }
-            
+
+            // Fase 2: además del resumen, las respuestas completas de los nodos clave (objetivos y
+            // resultados que el resumen puede haber abreviado) y las secciones de cierre ya redactadas
+            if ($isPhase2) {
+                $contextoParaValidar = implode("\n\n", array_filter([
+                    is_array($contextoParaValidar) ? implode("\n\n", array_column($contextoParaValidar, 'content')) : $contextoParaValidar,
+                    $this->conversationService->phase2Context($idConversation, $userPlanId, $planPrompts->phase2KeyTitles(), $question->id),
+                ]));
+            }
+
+            // Preguntas de hechos (evidencias, datos externos, resultados medidos, cotizaciones): las responde
+            // siempre el estudiante. No se consulta a la IA, porque tiende a deducirlas de información parecida
+            if (!$isPhase2 && $planPrompts->isFactQuestion($question->question_text)) {
+                return response()->json([
+                    'completed' => false,
+                    'plan_name' => $planName,
+                    'node' => $node,
+                    'parent_node' => $node->parent,
+                    'question' => $question,
+                    'go_back' => $goBack
+                ]);
+            }
+
             // =====================================================
             // 9. PREGUNTAR A LA IA SI PUEDE RESPONDERLA
             // =====================================================
@@ -1034,10 +1291,13 @@ public function flattenNodeIds(array $nodes): array
                         $contextoParaValidar,
                         $question->question_text,
                         $isPhase2,
-                        $this->thesisContextService->structureText($conversation->id)
+                        $this->thesisContextService->structureText($conversation->id),
+                        // La indicación dice qué datos reunir y qué calcula el sistema
+                        (string) $question->question_detail
                     );
 
-                $resultIA = $this->openAIService->json($promptQuestion);
+                // gpt-4.1: la sugerencia se guarda tal cual, y el modelo menor no se limita al foco de la pregunta
+                $resultIA = $this->openAIService->json($promptQuestion, ['model' => config('services.openai.suggestion_model')]);
 
             } catch (\Throwable $e) {
                 \Log::warning('Error o timeout al consultar IA en getConversationPlan: ' . $e->getMessage());
@@ -1060,6 +1320,17 @@ public function flattenNodeIds(array $nodes): array
 
                 $responseAutomatic = $resultIA['resp'] ?? '';
 
+                // Fase 1: la sugerencia debe basarse en algo que el estudiante dijo. La IA copia la frase del
+                // historial que responde la pregunta; si esa frase no está en el historial, dedujo o inventó
+                // la respuesta (por ejemplo, el problema de los clientes a partir de la idea del negocio)
+                if (!$isPhase2 && !$this->quoteInHistory((string) ($resultIA['cita_historial'] ?? ''), (string) $contextoParaValidar)) {
+                    \Log::info('RESPUESTA SUGERIDA DESCARTADA: SIN FRASE DEL HISTORIAL QUE LA RESPALDE', [
+                        'question_id' => $question->id,
+                        'cita' => $resultIA['cita_historial'] ?? null,
+                    ]);
+                    $responseAutomatic = '';
+                }
+
                 // Cifras calculadas ({{operación}}). Si alguna no se pudo calcular, no se sugiere:
                 // el usuario responde la pregunta
                 $calculation = app(CalculationService::class)->resolve((string) $responseAutomatic);
@@ -1067,6 +1338,80 @@ public function flattenNodeIds(array $nodes): array
 
                 if (!empty($calculation['errors'])) {
                     \Log::info('RESPUESTA SUGERIDA DESCARTADA: CÁLCULO NO VÁLIDO', ['errors' => $calculation['errors']]);
+                }
+
+                // Oraciones sobre lo que el estudiante no dio ("no se han detallado…"): no van en la tesis,
+                // igual que en la redacción de las respuestas del estudiante
+                $withoutMissing = app(CalculationService::class)->withoutMissingInfoSentences((string) $responseAutomatic);
+                if ($withoutMissing !== null) {
+                    $responseAutomatic = $withoutMissing;
+                }
+
+                // Fase 1: una sugerencia que deja datos para después ("se definirá posteriormente", "serán desarrolladas
+                // en el capítulo III") está incompleta, y la pregunta siguiente puede necesitarlos: responde el estudiante
+                if (!$isPhase2 && trim((string) $responseAutomatic) !== '' && app(CalculationService::class)->postponesInformation((string) $responseAutomatic)) {
+                    \Log::info('RESPUESTA SUGERIDA DESCARTADA: DEJA INFORMACIÓN PARA DESPUÉS', [
+                        'question_id' => $question->id,
+                        'response' => $responseAutomatic,
+                    ]);
+                    $responseAutomatic = '';
+                }
+
+                // Fase 1: una sugerencia con afirmaciones que el estudiante no hizo ("garantiza", "inexistencia de
+                // oferta", "creciente demanda") se guardaría tal cual al aceptarla: responde el estudiante
+                if (!$isPhase2 && trim((string) $responseAutomatic) !== '') {
+                    $exaggerations = app(CalculationService::class)->exaggerations(
+                        (string) $responseAutomatic,
+                        $this->conversationService->studentWritings($idConversation)
+                    );
+                    if ($exaggerations) {
+                        \Log::info('RESPUESTA SUGERIDA DESCARTADA: AFIRMACIONES QUE EL ESTUDIANTE NO HIZO', [
+                            'question_id' => $question->id,
+                            'expresiones' => $exaggerations,
+                        ]);
+                        $responseAutomatic = '';
+                    }
+                }
+
+                // Cifras que no vienen del historial que recibió la IA (por ejemplo, una suma escrita sin
+                // llaves): se le pide una vez corregirlas. Si siguen, en la Fase 1 no se sugiere (responde el
+                // estudiante); en la Fase 2 se muestra con un aviso, porque esas secciones las redacta la IA
+                $suggestionWarning = null;
+
+                if (trim($responseAutomatic) !== '') {
+                    $calculator = app(CalculationService::class);
+                    $origins = $calculator->originsText($contextoParaValidar, $question->question_text, $this->thesisContextService->structureText($conversation->id));
+                    $untraced = $calculator->untracedFigures($responseAutomatic, $origins, $calculation['calculations']);
+
+                    if (!empty($untraced)) {
+                        \Log::info('RESPUESTA SUGERIDA: CIFRAS SIN ORIGEN, SE REGENERA', ['figures' => $untraced]);
+
+                        try {
+                            $retry = json_decode($this->openAIService->chat([
+                                ['role' => 'user', 'content' => $promptQuestion],
+                                ['role' => 'assistant', 'content' => json_encode($resultIA, JSON_UNESCAPED_UNICODE)],
+                                ['role' => 'user', 'content' => $this->promptService->promptFixFigures($untraced, [])],
+                            ]), true);
+                            $retryCalculation = $calculator->resolve((string) ($retry['resp'] ?? ''));
+
+                            if (trim($retryCalculation['text']) !== '' && empty($retryCalculation['errors'])) {
+                                $responseAutomatic = $retryCalculation['text'];
+                                $calculation = $retryCalculation;
+                                $untraced = $calculator->untracedFigures($responseAutomatic, $origins, $calculation['calculations']);
+                            }
+                        } catch (\Throwable $e) {
+                            \Log::warning('Error al regenerar la respuesta sugerida: ' . $e->getMessage());
+                        }
+
+                        if (!empty($untraced) && $isPhase2) {
+                            \Log::info('RESPUESTA SUGERIDA DE FASE 2 CON CIFRAS SIN ORIGEN (se muestra con aviso)', ['figures' => $untraced]);
+                            $suggestionWarning = 'La respuesta incluye cifras que no aparecen en la información del plan ('
+                                . implode(', ', $untraced) . '). Revísalas antes de guardar.';
+                        } elseif (!empty($untraced)) {
+                            \Log::info('RESPUESTA SUGERIDA DESCARTADA: CIFRAS SIN ORIGEN', ['figures' => $untraced]);
+                            $responseAutomatic = '';
+                        }
+                    }
                 }
 
                 // Antes de mostrarla, la sugerencia pasa por las mismas revisiones de
@@ -1106,6 +1451,10 @@ public function flattenNodeIds(array $nodes): array
                         'question' => $question,
                         'auto_generated' => true,
                         'suggested_answer' => $responseAutomatic,
+                        // Figura de la pregunta (organigrama, Canvas…), armada con la respuesta propuesta
+                        'suggested_figure' => app(\App\Services\FigureService::class)->build($conversation->id, $question, $responseAutomatic),
+                        // Fase 2: cifras que siguen sin origen tras regenerar
+                        'suggested_warning' => $suggestionWarning,
                         'go_back' => $goBack
                     ]);
                 }
@@ -1445,6 +1794,9 @@ public function flattenNodeIds(array $nodes): array
                                 'question_detail'   => $mq->question_detail,
                                 'question_example'  => $mq->question_example,
                                 'validation_detail' => $mq->validation_detail,
+                                // Datos conocidos y rol en el motor financiero: el nodo predefinido funciona igual que en la estructura original
+                                'question_variables' => $mq->question_variables,
+                                'financial_role'    => $mq->getRawOriginal('financial_role'),
                                 'order_index'       => $mq->order_index,
                                 'created_at'        => now(),
                                 'updated_at'        => now(),
@@ -1758,7 +2110,6 @@ public function flattenNodeIds(array $nodes): array
     }
 
     // "Validar" de Modificar respuesta: revisa la respuesta sin redactar texto nuevo y decide si es menor o de fondo
-    // (contradecir lo registrado se toma como de fondo, no como rechazo)
     public function modificationAnalyze(Request $request, AnswerModificationService $modification)
     {
         $validated = $request->validate([
@@ -1782,6 +2133,8 @@ public function flattenNodeIds(array $nodes): array
                 'question' => $question?->question_text ?? '',
                 'validation' => $question?->validation_detail ?? '',
                 'response' => $validated['text'],
+                // La diferencia con lo registrado antes no invalida: el cambio de fondo se propaga a todo el plan
+                'modificacion' => true,
             ]);
 
             if (empty($validation['result']['is_valid'])) {
@@ -1815,17 +2168,105 @@ public function flattenNodeIds(array $nodes): array
             $questionId = (int) $validated['idQuestion'];
             $before = $this->conversationService->modificationData($conversation, $questionId)['answer_text'];
 
-            // Un cambio de cifras nunca se guarda como menor, aunque lo pida el cliente
             if ($validated['type'] === AnswerModificationService::MINOR && $modification->numbersChanged($before, $validated['text'])) {
                 throw new \DomainException('Esta modificación cambia cifras e influye en lo avanzado. Vuelve a validarla para ver el aviso.');
             }
 
-            return $this->conversationService->applyModification(
-                $conversation,
-                $questionId,
-                $validated['text'],
-                $validated['type'] === AnswerModificationService::DEEP
-            );
+            if ($validated['type'] === AnswerModificationService::MINOR) {
+                if (\App\Models\AnswerModification::inProgress($conversation->id)) {
+                    throw new \DomainException('Ya se está actualizando tu plan. Espera a que termine.');
+                }
+
+                return $this->conversationService->applyModification($conversation, $questionId, $validated['text'], false);
+            }
+
+            // De fondo: se registra y la pantalla lo pone a correr con modificationRun (petición aparte que dura todo
+            // el proceso) mientras consulta el avance con modificationStatus
+            $record = app(\App\Services\Modification\PlanModificationService::class)->start($conversation, $questionId, $validated['text']);
+
+            return ['deep' => true, 'modification_id' => $record->id];
+        });
+    }
+
+    // Corre la modificación de fondo: actualiza todo el plan (textos, cálculos, tablas, resúmenes). Tarda; la
+    // pantalla no espera esta respuesta, sigue el avance con modificationStatus
+    public function modificationRun(Request $request)
+    {
+        $validated = $request->validate([
+            'idConversation' => 'required|integer',
+            'idModification' => 'required|integer',
+        ]);
+
+        return $this->withModificationConversation($validated['idConversation'], function (Conversation $conversation) use ($validated) {
+            $record = \App\Models\AnswerModification::where('conversation_id', $conversation->id)->findOrFail($validated['idModification']);
+            $started = app(\App\Services\Modification\PlanModificationService::class)->runOnce($record);
+
+            return ['started' => $started, 'estado' => $record->fresh()->estado];
+        });
+    }
+
+    // Avance y resultado de una modificación de fondo (ventana de progreso y "Ver cambios")
+    public function modificationStatus(Request $request)
+    {
+        $validated = $request->validate([
+            'idConversation' => 'required|integer',
+            'idModification' => 'required|integer',
+        ]);
+
+        return $this->withModificationConversation($validated['idConversation'], function (Conversation $conversation) use ($validated) {
+            $record = \App\Models\AnswerModification::where('conversation_id', $conversation->id)->findOrFail($validated['idModification']);
+
+            // Un proceso caído (más de VENCE_MINUTOS sin terminar) se informa como fallido
+            if ($record->estado === \App\Models\AnswerModification::PROCESANDO
+                && $record->created_at->lt(now()->subMinutes(\App\Models\AnswerModification::VENCE_MINUTOS))) {
+                $record->update(['estado' => \App\Models\AnswerModification::FALLO, 'error' => 'La actualización no terminó. Vuelve a intentarlo.', 'terminado_en' => now()]);
+            }
+
+            return [
+                'estado' => $record->estado,
+                'paso' => $record->estado === \App\Models\AnswerModification::PROCESANDO
+                    ? app(\App\Services\Modification\PlanModificationService::class)->currentStep($record)
+                    : null,
+                'error' => $record->error,
+                'cambios' => $record->cambios,
+                // Cada respuesta con su apartado y su pregunta, para mostrar el resultado y "Ver cambios"
+                'detalle' => collect($record->detalle ?? [])->map(function ($item) {
+                    $question = Question::find($item['question_id'] ?? 0);
+                    $node = $question ? \App\Models\PlanNode::find($question->plan_node_id) : null;
+
+                    return [
+                        ...$item,
+                        'seccion' => $node ? trim($node->codigo . ' ' . $node->titulo) : '',
+                        'pregunta' => (string) $question?->question_text,
+                    ];
+                })->values(),
+            ];
+        });
+    }
+
+    // Gráfico de una respuesta calculada, redibujado por la pantalla con las cifras nuevas
+    public function modificationChart(Request $request)
+    {
+        $validated = $request->validate([
+            'idConversation' => 'required|integer',
+            'idModification' => 'required|integer',
+            'answerId' => 'required|integer',
+            'chart_image' => 'present|nullable|string',
+            'chart_title' => 'nullable|string|max:255',
+            'chart_note' => 'nullable|string',
+        ]);
+
+        return $this->withModificationConversation($validated['idConversation'], function (Conversation $conversation) use ($validated) {
+            $record = \App\Models\AnswerModification::where('conversation_id', $conversation->id)->findOrFail($validated['idModification']);
+            $pending = collect($record->cambios['graficos'] ?? [])->pluck('answer_id')->map(fn ($id) => (int) $id);
+
+            if (!$pending->contains((int) $validated['answerId'])) {
+                throw new \DomainException('Ese gráfico no forma parte de la modificación.');
+            }
+
+            $this->conversationService->saveFinancialChart((int) $validated['answerId'], $validated);
+
+            return ['saved' => true];
         });
     }
 

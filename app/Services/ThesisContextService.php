@@ -16,7 +16,6 @@ class ThesisContextService
 
     }
     // ============ INICIO GUARDAR ACTUALIZAR CONTEXTO 
-    // ======================================
     public function updateContextFromAnswer(
         int $conversationId,
         int $userPlanId,
@@ -177,49 +176,29 @@ class ThesisContextService
 
     /**
      * Convertir el contexto a un texto compacto para validar incongruencias.
-     * Si hay resumen_general (Cap 2+), lo usa junto con los datos específicos.
-     * Si no hay resumen (Cap 1), usa las últimas 5 respuestas del usuario.
+     * Capítulo 2 en adelante: el resumen general, los datos específicos y el capítulo en curso.
+     * Capítulo 1 (aún sin resumen general): el diagnóstico y el capítulo en curso.
+     * El capítulo en curso es el resumen de cada respuesta anterior y las 2 últimas completas.
      */
     public function buildValidationText(
-        int $conversationId
+        int $conversationId,
+        ?int $questionId = null
     ): string {
         $context = $this->getContext($conversationId);
 
         $resumenGeneral = $context?->plan_context['resumen_general'] ?? null;
+        $capituloEnCurso = app(ConversationService::class)->chapterHistoryText($conversationId, $questionId);
 
         // Si ya hay resumen general consolidado (Capítulo 2 en adelante)
         if (!empty($resumenGeneral)) {
-            $texto = "RESUMEN CONSOLIDADO DEL PROYECTO:\n" . $resumenGeneral . "\n\n";
-            $texto .= $this->knownDataText($context, $this->planPromptResolver->forConversation($conversationId));
-
-            return trim($texto);
+            return trim(implode("\n\n", array_filter([
+                "RESUMEN CONSOLIDADO DEL PROYECTO:\n" . $resumenGeneral,
+                $this->knownDataText($context, $this->planPromptResolver->forConversation($conversationId)),
+                trim($capituloEnCurso) !== '' ? "CAPÍTULO EN CURSO:\n" . $capituloEnCurso : '',
+            ])));
         }
 
-        // Diagnóstico inicial, con cada pregunta y su respuesta
-        $textoDiagnostico = $this->diagnosticText($context);
-        $textoDiagnostico = $textoDiagnostico !== '' ? $textoDiagnostico . "\n\n" : '';
-
-
-        // Si estamos en el Capítulo 1 (aún no hay resumen general):
-        // Obtenemos las últimas 5 respuestas usando ConversationService
-        $conversationService = app(ConversationService::class);
-        $historial5 = $conversationService->getHistoryLimit10($conversationId);
-
-        $textoHistorial = "";
-        if (!empty($historial5)) {
-            $textoHistorial = "RESPUESTAS RECIENTES DADAS POR EL USUARIO (CAPÍTULO 1):\n";
-            foreach ($historial5 as $item) {
-                $textoHistorial .= "- {$item['content']}\n\n";
-            }
-        }
-
-        $textoCompleto = trim($textoDiagnostico . $textoHistorial);
-
-        if (!empty($textoCompleto)) {
-            return $textoCompleto;
-        }
-
-        return '';
+        return trim($capituloEnCurso);
     }
 
     // ===========================================
@@ -471,6 +450,42 @@ class ThesisContextService
         }
     }
 
+    // Respuesta aprobada: registra las variables de su pregunta (question_variables). La pregunta es la
+    // dueña de esos datos, así que su valor reemplaza al registrado (por ejemplo, el del diagnóstico)
+    public function knownDataFromAnswer(ThesisContext $context, PlanPrompts $plan, array $keys, string $question, string $answer, int $questionId): void
+    {
+        $catalog = array_intersect_key($plan->assistantContextCatalog(), array_flip($keys));
+
+        if (empty($catalog) || trim($answer) === '') {
+            return;
+        }
+
+        $data = $context->assistant_context ?? [];
+        $lines = [];
+
+        foreach ($catalog as $key => $item) {
+            $value = trim((string) ($data[$key] ?? ''));
+            $lines[] = "- {$key} ({$item['label']}): {$item['description']} Valor actual: " . ($value !== '' ? $value : '(vacío)');
+        }
+
+        try {
+            $result = $this->openAIService->json($this->promptService->promptExtractAnswerVariables(
+                $plan,
+                implode("\n", $lines),
+                $question,
+                $answer
+            )) ?? [];
+
+            $updates = array_intersect_key(is_array($result['datos'] ?? null) ? $result['datos'] : [], $catalog);
+
+            if ($updates) {
+                $this->saveKnownData($context, $plan, $updates, $questionId, true);
+            }
+        } catch (\Throwable $e) {
+            \Log::warning('No se pudieron registrar las variables de la respuesta: ' . $e->getMessage());
+        }
+    }
+
     // Modificar respuesta (de fondo): registra los datos del texto y reemplaza los que contradice
     public function knownDataFromModification(ThesisContext $context, PlanPrompts $plan, string $text, int $questionId): void
     {
@@ -573,13 +588,15 @@ class ThesisContextService
 
 public function validateResponseAgainstContext(
     int $conversationId,
-    string $response
+    string $response,
+    ?int $questionId = null
 ): array {
 
     /*
      * Obtener el contexto actual de la conversación.
      */
-    $contextText = $this->buildValidationText($conversationId);
+    // Sin la pregunta que se valida: al modificarla, su versión anterior no cuenta como contexto
+    $contextText = $this->buildValidationText($conversationId, $questionId);
     
     /*
      * Si todavía no existe contexto,
@@ -610,20 +627,82 @@ public function validateResponseAgainstContext(
     $prompt = $this->promptService->promptCoherenceContext(
         $this->planPromptResolver->forConversation($conversationId),
         $contextText,
-        $response
+        $response,
+        $questionId ? (string) Question::whereKey($questionId)->value('question_text') : ''
     );
 
     /*
      * Consultar a OpenAI.
      */
-    $result = $this->openAIService->json($prompt);
+    $result = $this->openAIService->json($prompt, ['model' => config('services.openai.validation_model')]);
 
     /*
      * Normalizar el resultado para que el método
      * siempre devuelva la misma estructura.
      */
+    $inconsistent = (bool) ($result['is_inconsistent'] ?? false);
+    $reason = trim((string) ($result['motivo'] ?? ''));
+    // Una capacidad (o un máximo, un aforo) mayor que la meta es holgura, no contradicción: aunque el prompt lo dice,
+    // la IA a veces lo marca. Solo es contradicción si la meta supera la capacidad
+    if ($inconsistent && self::isAbsenceNotContradiction($reason)) {
+        \Illuminate\Support\Facades\Log::info('Coherencia: un dato nuevo no es contradicción', ['question_id' => $questionId, 'motivo' => $reason]);
+        $inconsistent = false;
+        $reason = '';
+    }
+    if ($inconsistent && self::isSlackNotContradiction($reason)) {
+        \Illuminate\Support\Facades\Log::info('Coherencia: capacidad mayor que la meta no es contradicción', ['question_id' => $questionId, 'motivo' => $reason]);
+        $inconsistent = false;
+        $reason = '';
+    }
+
     return [
-        'is_inconsistent' => (bool) ($result['is_inconsistent'] ?? false)
+        'is_inconsistent' => $inconsistent,
+        // Qué dato contradice qué dato registrado: se muestra al estudiante para que sepa qué corregir
+        'motivo' => $reason,
     ];
+}
+
+// El motivo solo dice que el dato es nuevo ("no se mencionó", "no está registrado"): eso es información adicional.
+// Si además dice que el contexto afirma otra cosa ("pero indicaste", "en cambio"), sí es una contradicción
+public static function isAbsenceNotContradiction(string $reason): bool
+{
+    $text = mb_strtolower($reason);
+    $absence = preg_match('/no (?:se )?(?:ha(?:b[ií]a)?s? )?(?:sido )?(?:mencionad|menciona|registrad|indicad|considerad|incluid|contemplad|detallad|especificad)|nunca (?:se )?(?:mencion|indic|registr|habl)|no (?:aparece|figura|est[aá]) en (?:el|tu|lo) (?:contexto|registrad|plan)|sin haberlo? mencionado|no hab[ií]as? mencionado/u', $text);
+    $opposite = preg_match('/pero (?:indicaste|registraste|dijiste|se registr|el contexto|tu respuesta anterior)|en cambio|mientras que|a diferencia de|contradice|afirmaste|seg[uú]n lo registrado,? (?:es|son|ser[aá])/u', $text);
+
+    return (bool) $absence && !$opposite;
+}
+
+// El motivo compara una capacidad o un máximo con una meta, ventas o demanda menores (holgura)
+public static function isSlackNotContradiction(string $reason): bool
+{
+    $text = mb_strtolower($reason);
+    $limit = preg_match('/capacidad|m[aá]xim|aforo|l[ií]mite|hasta \d/u', $text);
+    $goal = preg_match('/meta|ventas|demanda|asistencia|esperad|proyectad|alquileres|atenci/u', $text);
+    $exceeds = preg_match('/supera(?:r[ií]a|s|n)? (?:la|tu|su) capacidad|excede|sobrepasa|m[aá]s de lo que (?:puede|puedes)|no (?:podr[ií]as?|puede|puedes) atender/u', $text);
+    if (!$limit || !$goal || $exceeds) {
+        return false;
+    }
+
+    // Con cifras: la de la capacidad (junto a "máximo", "capacidad", "hasta") frente a las de la meta (junto a "meta",
+    // "ventas"…). Si la capacidad alcanza para la meta, es holgura
+    $number = fn (string $s) => (float) str_replace([' ', ','], ['', '.'], $s);
+    $capacity = preg_match('/(?:capacidad|m[aá]xim[oa]|aforo|l[ií]mite|hasta)\D{0,40}?(\d[\d ,.]*)|(\d[\d ,.]*)\D{0,30}?(?:como m[aá]ximo|de capacidad|como l[ií]mite)/u', $text, $m)
+        ? $number($m[1] !== '' ? $m[1] : $m[2]) : null;
+    preg_match_all('/(?:meta|ventas|demanda|asistencia|esperad\w*|proyectad\w*)\D{0,60}?(\d[\d ,.]*)(?:\D{0,25}?(\d[\d ,.]*))?/u', $text, $goals, PREG_SET_ORDER);
+    $goalNumbers = [];
+    foreach ($goals as $g) {
+        foreach ([1, 2] as $k) {
+            if (isset($g[$k]) && $g[$k] !== '') {
+                $goalNumbers[] = $number($g[$k]);
+            }
+        }
+    }
+    if ($capacity !== null && $capacity > 0 && $goalNumbers) {
+        return $capacity >= max($goalNumbers);
+    }
+
+    // Sin cifras claras: por las palabras ("tu meta es mucho menor", "nunca alcanzarías")
+    return (bool) preg_match('/menor|mucho m[aá]s baj|por debajo|inferior|nunca alcanz|no alcanz|no llegar|lejos de|holgura|subutiliz|capacidad ociosa/u', $text);
 }
 }

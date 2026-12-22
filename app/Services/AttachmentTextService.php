@@ -12,6 +12,10 @@ class AttachmentTextService
         private OpenAIService $openAIService,
     ) {}
 
+    // Texto máximo de un documento adjunto (unas 10 páginas): uno más largo encarece la validación y puede pasar
+    // el límite del modelo, así que se pide adjuntar solo la parte que responde la pregunta
+    public const MAX_CARACTERES = 30000;
+
     public function extract(array $files): array
     {
         $documentContent = '';
@@ -38,6 +42,9 @@ class AttachmentTextService
             // Sin texto no se puede validar: no se acepta el documento
             if (trim((string) $extracted) === '') {
                 return $this->failure('No se pudo leer el documento. Revisa que tenga texto legible.');
+            }
+            if (mb_strlen(trim((string) $extracted)) > self::MAX_CARACTERES) {
+                return $this->failure('El documento es muy largo (más de unas 10 páginas). Adjunta solo la parte que responde a esta pregunta.');
             }
 
             $documentContent .= $extracted . "\n\n";
